@@ -34,4 +34,4 @@ Big data files; search them with `grep` or `node -e` if you must, never read the
 
 ## Before you finish
 
-Add or update a line in `docs/STATUS.md` for what you did, what's left, and anything you found broken. Keep it short: it's read at the start of every session.
+Add or update one line in `docs/STATUS.md` for what's still open: what's left, what needs a deploy, anything you found broken. At most about 300 characters a line. The details of finished work go in the commit and PR, not here; once a branch merges, cut its line down to what's still open or delete it. STATUS is read at the start of every session, so every line costs every thread.
