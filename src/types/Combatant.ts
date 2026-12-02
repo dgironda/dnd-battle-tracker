@@ -53,5 +53,15 @@ export interface Combatant {
    * 0 still counts there as a failed death save (two on a crit). See stampHit.
    */
   lastHit?: { amount: number; crit: boolean; at: number };
+
+  /* A monster's printed limits (see utils/statBlocks.ts). Each counts what
+     has been spent, so a combatant from before these existed, or one with no
+     stat block, is simply at full. */
+  /** Legendary actions spent since its last turn began; passTurn clears it. */
+  legendaryUsed?: number;
+  /** Legendary Resistance spent today. */
+  resistUsed?: number;
+  /** Actions with a recharge that are spent, by name, until a roll brings them back. */
+  spent?: string[];
 }
 

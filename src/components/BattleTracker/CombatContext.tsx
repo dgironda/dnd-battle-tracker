@@ -18,6 +18,8 @@ import { stampConditionRounds } from '../../utils/conditionRounds';
 import { monsterCombatant } from '../../utils/newCombatant';
 import { byInitiative, followTurn } from '../../utils/turnOrder';
 import { useMonsters } from "../../hooks/useMonsters";
+import type { FightSnapshot } from '../../utils/fightHistory';
+import { useFightHistory } from './useFightHistory';
 
 interface CombatContextType {
   combatants: Combatant[];
@@ -56,7 +58,10 @@ interface CombatContextType {
    * next battle's button.
    */
   clearBattleLog: () => void;
-  /** Clear the battle and wipe the saved copy. */
+  /** Whether the eraser has anything to take back. */
+  canUndo: boolean;
+  /** Put the fight back one step (see utils/fightHistory.ts). */
+  undo: () => void;
 }
 
 const CombatContext = createContext<CombatContextType | null>(null);
@@ -181,6 +186,22 @@ export function CombatProvider({ children }: { children: React.ReactNode }) {
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
   }, [setCombatants]);
+
+  /* The eraser (see useFightHistory). An undo is an ordinary change to the
+     fight: saved, and synced to dmOS, like any other. */
+  const { canUndo, undo } = useFightHistory(
+    { combatants, turnIndex: currentTurnIndex, round: roundNumber },
+    useCallback(
+      (step: FightSnapshot, detail: string) => {
+        lastLoggedRound.current = step.round;
+        setCombatants(step.combatants);
+        setCurrentTurnIndex(step.turnIndex);
+        setRoundNumber(step.round);
+        logEvent("undone", "", detail ? { detail } : undefined);
+      },
+      [setCombatants, logEvent],
+    ),
+  );
 
   // Persist on change.
   //
@@ -329,8 +350,12 @@ export function CombatProvider({ children }: { children: React.ReactNode }) {
       battleLog,
       logEvent,
       clearBattleLog,
+      canUndo,
+      undo,
     }),
     [
+      canUndo,
+      undo,
       combatants,
       setCombatants,
       currentTurnIndex,

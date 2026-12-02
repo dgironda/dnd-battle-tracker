@@ -11,6 +11,8 @@ import { AbilityStats } from "../AbilityStats";
 import { checkboxStyle, checkboxVariant } from "../../utils/handArt";
 import HeartIcon from "../../assets/draftsvgs_v2/icon_hp.svg";
 import ShieldIcon from "../../assets/draftsvgs_v2/icon_shield.svg";
+import { CopyToCampaignMenu } from "./CopyToCampaign";
+import { otherCampaigns } from "../../utils/copyMonster";
 
 interface MonsterManagerProps {
   onClose: () => void;
@@ -56,6 +58,10 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
   const battleRunning = combatants.length > 0;
 
   const [monstersData, setMonstersData] = useState<MonsterEntry[]>([]);
+  /* "Copy to campaign…", open on one monster: right-click its row or press
+     its copy button. Offered only when there is another campaign to copy to. */
+  const [copyMenu, setCopyMenu] = useState<{ monster: Monster; at: { x: number; y: number } } | null>(null);
+  const canCopy = useMemo(() => otherCampaigns().length > 0, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -271,7 +277,17 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
         <tbody className="monsterTableBody">
           {monsters.map((m) => (
             <React.Fragment key={m.id}>
-              <tr className="monsterManagerMonster">
+              <tr
+                className="monsterManagerMonster"
+                onContextMenu={
+                  canCopy
+                    ? (e) => {
+                        e.preventDefault();
+                        setCopyMenu({ monster: m, at: { x: e.clientX, y: e.clientY } });
+                      }
+                    : undefined
+                }
+              >
                 <td>
                   {/* The manager draws no pencil (fixes/monster-manager.css),
                       so a blank name needs something of its own to click. */}
@@ -326,6 +342,20 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
                       Join the Fray
                     </button>
                   )}
+                  {canCopy && (
+                    <button
+                      type="button"
+                      className="buttonCopyMonster"
+                      title="Copy to campaign…"
+                      aria-label={`Copy ${m.name} to another campaign`}
+                      onClick={(e) => {
+                        const r = e.currentTarget.getBoundingClientRect();
+                        setCopyMenu({ monster: m, at: { x: r.left, y: r.bottom + 4 } });
+                      }}
+                    >
+                      <Icon name="copy" color="currentColor" size={22} />
+                    </button>
+                  )}
                   <button
                     className="buttonDelete"
                     onClick={() => deleteMonster(m.id)}
@@ -355,6 +385,9 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
         </tbody>
       </table>
       </div>
+      {copyMenu && (
+        <CopyToCampaignMenu monster={copyMenu.monster} at={copyMenu.at} onClose={() => setCopyMenu(null)} />
+      )}
       </div>
     </div>
   );

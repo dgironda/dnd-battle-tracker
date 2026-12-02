@@ -25,7 +25,11 @@ export type LogKind =
   | "joined"
   | "left"
   | "down"
-  | "revived";
+  | "revived"
+  /** A recharge roll: `amount` rolled, `from` the lowest that brings `detail` back. */
+  | "recharge"
+  /** The eraser: the last change to the fight taken back. `detail` says what it was, when known. */
+  | "undone";
 
 export interface LogEntry {
   id: string;
@@ -113,6 +117,10 @@ export function describe(entry: LogEntry): string {
       return `${who} left the battle`;
     case "round":
       return `Round ${entry.round}`;
+    case "recharge":
+      return `${who} rolled ${amount} for ${detail}: ${(amount ?? 0) >= (from ?? 6) ? "recharged" : "not yet"}`;
+    case "undone":
+      return detail ? `Undone: ${detail}` : "Undid the last change";
     default:
       return who;
   }

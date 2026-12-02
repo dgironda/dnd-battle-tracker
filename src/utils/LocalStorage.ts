@@ -10,12 +10,15 @@ import type { LogEntry } from "./battleLog";
  * round. Import these constants instead of typing the strings again.
  *
  * Most of them belong to a campaign (see below), so they are getters: each one
- * names the active campaign's copy. The monster library and the settings are
- * shared by every campaign.
+ * names the active campaign's copy. The settings, saved monster attacks and
+ * typed-in conditions are shared by every campaign.
  */
 export const STORAGE_KEYS = {
   get heroes() { return activeKey("storedHeroes"); },
-  monsters: "storedMonsters",
+  /** The Monster Manager's library: each campaign has its own, so monsters
+      prepped for one game don't turn up in another. Monsters from before this
+      sit under the old key, which is the default campaign's. */
+  get monsters() { return activeKey("storedMonsters"); },
   get combatants() { return activeKey("storedCombatants"); },
   get round() { return activeKey("roundNumber"); },
   get turnIndex() { return activeKey("currentTurnIndex"); },
@@ -60,6 +63,7 @@ const CAMPAIGN_ID = /^[a-z0-9][a-z0-9-]{0,39}$/;
 /** The keys each campaign keeps its own copy of, by their unprefixed names. */
 const CAMPAIGN_SCOPED = [
   "storedHeroes",
+  "storedMonsters",
   "storedCombatants",
   "roundNumber",
   "currentTurnIndex",
@@ -92,6 +96,46 @@ export function readActiveCampaign(): CampaignRef | null {
 
 export function storeActiveCampaign(campaign: CampaignRef): void {
   writeKey(ACTIVE_CAMPAIGN_KEY, JSON.stringify(campaign));
+  /* Remembered by name, so "Copy to campaign…" can say which is which. */
+  const names = readJSON<Record<string, string>>(CAMPAIGN_NAMES_KEY, {});
+  if (names[campaign.id] !== campaign.name) {
+    writeKey(CAMPAIGN_NAMES_KEY, JSON.stringify({ ...names, [campaign.id]: campaign.name }));
+  }
+}
+
+const CAMPAIGN_NAMES_KEY = "campaignNames";
+/** What the default campaign is called: it is BattleTracker on its own, outside any dmOS campaign. */
+const DEFAULT_CAMPAIGN_NAME = "BattleTracker on its own";
+
+/**
+ * Every campaign this browser has data for, the default first: the ones dmOS
+ * has filled in here, named as dmOS last named them (or by id, for one never
+ * opened in this browser).
+ */
+export function knownCampaigns(): CampaignRef[] {
+  const names = readJSON<Record<string, string>>(CAMPAIGN_NAMES_KEY, {});
+  const ids = new Set<string>();
+  try {
+    for (const key of Object.keys(localStorage)) {
+      const id = key.match(/^campaign:([a-z0-9-]+):/)?.[1];
+      if (id && isCampaignId(id)) ids.add(id);
+    }
+  } catch {
+    /* Blocked storage: only the default. */
+  }
+  const active = readActiveCampaign();
+  if (active && active.id !== DEFAULT_CAMPAIGN_ID) ids.add(active.id);
+  ids.delete(DEFAULT_CAMPAIGN_ID);
+  return [
+    { id: DEFAULT_CAMPAIGN_ID, name: DEFAULT_CAMPAIGN_NAME },
+    ...[...ids].map((id) => ({ id, name: names[id] ?? id })).sort((a, b) => a.name.localeCompare(b.name)),
+  ];
+}
+
+/** The campaign this page is working in. */
+export function currentCampaignId(): string {
+  pinnedCampaignId ??= readActiveCampaign()?.id ?? DEFAULT_CAMPAIGN_ID;
+  return pinnedCampaignId;
 }
 
 /**
@@ -175,6 +219,15 @@ export function getCampaignHeroes(campaignId: string): Hero[] {
 
 export function storeCampaignHeroes(campaignId: string, heroes: Hero[]): void {
   writeKey(campaignKey("storedHeroes", campaignId), JSON.stringify(heroes));
+}
+
+/** Any campaign's monster library, for the bridge and "Copy to campaign…". */
+export function getCampaignMonsters(campaignId: string): Monster[] {
+  return readJSON<Monster[]>(campaignKey("storedMonsters", campaignId), []);
+}
+
+export function storeCampaignMonsters(campaignId: string, monsters: Monster[]): void {
+  writeKey(campaignKey("storedMonsters", campaignId), JSON.stringify(monsters));
 }
 
 /** Any campaign's fight in progress, for the bridge (dmOS's jFight acts on it). */

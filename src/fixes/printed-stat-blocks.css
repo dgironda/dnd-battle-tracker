@@ -1,0 +1,157 @@
+/* ==========================================================================
+   PRINTED STAT BLOCKS, LIMIT PIPS AND RECHARGE DICE
+
+   An SRD monster's full block in its side-car panel (PrintedStatBlock), the
+   pencil pips for legendary actions and Legendary Resistance on its row, the
+   little recharge die (MonsterLimits), and the HP window's damage type.
+   Ink colours only: these sit on the drawn paper in both themes.
+   ========================================================================== */
+
+/* --- the printed block, in the side-car scroll ---
+   After the ability scores (stat-block-scroll.css orders the panel). */
+.statHover .printedStatBlock { order: 4; }
+.printedStatBlock {
+  font-size: 0.92em;
+  line-height: 1.35;
+  text-align: left;
+}
+.printedStatBlock p { margin: 0.25em 0; }
+.printedKind { opacity: 0.8; }
+.printedDetails {
+  border-top: 2px solid var(--color-link);
+  border-bottom: 2px solid var(--color-link);
+  padding: 0.3em 0;
+  margin: 0.4em 0;
+}
+.printedSection h4 {
+  margin: 0.7em 0 0.2em;
+  font-size: 1.1em;
+  font-variant: small-caps;
+  color: var(--color-link);
+  border-bottom: 1px solid var(--color-link);
+}
+.printedIntro { font-style: italic; opacity: 0.85; }
+.printedEntry b i { font-weight: 700; }
+.printedCredit { margin-top: 0.8em !important; font-size: 0.8em; opacity: 0.6; }
+
+/* --- the pips on a monster's row ---
+   Pencil circles: filled when there is one left, open when spent. */
+/* Under the name, on a line of their own: the name cell is a centred flex
+   row, and wrapping lets the pips take the next line without touching names
+   that have none. */
+#battleTracker .combatantName { flex-wrap: wrap; }
+#battleTracker .combatantName > span.monsterLimits:not(.currentTurnIndicator) {
+  display: flex;
+  flex-basis: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0 0 0.3em;
+  margin-top: -0.5em;
+  font-size: 0.85em;
+}
+.limitPips { display: inline-flex; gap: 0.18em; }
+.limitPip {
+  color: inherit;
+  width: 0.8em;
+  height: 0.8em;
+  padding: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.9;
+}
+.limitPip.isFull { background: currentColor; }
+.limitPips.isResistance .limitPip { border-radius: 2px; transform: rotate(45deg) scale(0.85); }
+.limitPip:hover, .limitPip:focus-visible { opacity: 1; outline: 1px dotted currentColor; outline-offset: 2px; }
+
+/* --- the recharge die ---
+   A small square die with the numbers it needs; struck through once used. */
+.rechargeDie {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.rechargeDieFace {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 0.2em;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  font-size: 0.72em;
+  line-height: 1.3;
+  text-align: center;
+}
+.rechargeDie.isSpent .rechargeDieFace {
+  opacity: 0.55;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+.rechargeDie:hover .rechargeDieFace,
+.rechargeDie:focus-visible .rechargeDieFace { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
+.printedEntry .rechargeDie { margin-right: 0.35em; }
+
+/* --- the HP window's damage type --- */
+.damageTypeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  margin: 0.5em 0 0;
+}
+.damageTypeRow select { font: inherit; padding: 0.15em 0.3em; }
+.damageTypeWhy {
+  flex-basis: 100%;
+  margin: 0.2em 0 0;
+  text-align: center;
+  font-style: italic;
+  color: var(--color-link);
+}
+
+/* --- the eraser by the round number (undo) --- */
+#buttonUndo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+}
+#buttonUndo:disabled { opacity: 0.45; cursor: default; }
+#buttonUndo .undoIcon { width: 1.1em; height: 1.1em; }
+
+/* --- the Monster Manager's "Copy to campaign…" menu ---
+   A plain paper menu at the pointer, like any right-click menu. */
+.copyToCampaignMenu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 14em;
+  padding: 0.35em 0;
+  background: var(--color-roweven);
+  color: var(--color-fg);
+  border: 1px solid var(--color-shadow);
+  border-radius: 6px;
+  box-shadow: 2px 3px 10px rgb(0 0 0 / 0.3);
+  font-size: 1rem;
+}
+.copyToCampaignTitle { margin: 0 0 0.25em; padding: 0.2em 0.9em; font-size: 0.85em; opacity: 0.7; }
+.copyToCampaignMenu button {
+  display: block;
+  width: 100%;
+  padding: 0.35em 0.9em;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.copyToCampaignMenu button:hover, .copyToCampaignMenu button:focus-visible { background: color-mix(in srgb, var(--color-link) 18%, transparent); outline: none; }
+.buttonCopyMonster { background: transparent; border: 0; color: inherit; cursor: pointer; padding: 0.2em; opacity: 0.75; }
+.buttonCopyMonster:hover { opacity: 1; }

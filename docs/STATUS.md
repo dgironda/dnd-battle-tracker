@@ -8,14 +8,14 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## In flight
 
-- Nothing open. Last merged: #19 (old Firefox `:has()` split), #18 (damage at 0 matches the sheet; bridge v11).
+- `claude/bt-qol-dec1` (not merged): SRD stat blocks + pips/recharge dice + damage types, undo (20 steps, memory only), monster library per campaign + Copy to campaign. Bridge v12: needs the matching dmOS PR merged with it. Tests to write: statBlocks, fightHistory, copyMonster.
 
 ## Loose ends
 
 - HpChangeModal cognitive complexity 21 (fallow warning, not an error).
 - The old-Firefox `:has()` split (`src/fixes/`) is tested against the CSS only, never in a real Firefox before 121.
 - Bridge methods dmOS no longer calls: `saveHero`, `deleteHero`, `setVitals`, `setConditionRules` (dmOS writes whole parts with `putCampaignData` now). Check dmOS before removing; removing one is a bridge version bump.
-- The bestiaries hold only name, link, HP, AC, abilities, PP, init and CR: no actions, resistances or legendary actions.
+- Non-SRD monsters still have no actions, resistances or legendary actions (only the SRD ones do, assets/statblocks/, built by tools/build-statblocks.mjs).
 
 ## Old branches
 

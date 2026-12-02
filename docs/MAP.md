@@ -65,18 +65,23 @@ Files without a header comment show "(no header)": adding one is welcome.
 - `ConditionPicker.tsx`: The list's last entry: type a condition we don't ship.
 - `ConditionReminder.tsx`: (no header)
 - `ConditionsEditor.tsx`: (no header)
+- `DamageTypePicker.tsx`: The HP window's damage type, for a monster whose stat block resists, is immune to or is vulnerable to something.
 - `EditBattleDialog.tsx`: (no header)
 - `EndBattleButton.tsx`: End Battle: where Start the Battle sits while a fight runs.
 - `HeroStatBlockHover.tsx`: (no header)
 - `InitiativeDialog.tsx`: (no header)
 - `InitiativeTable.tsx`: One combatant waiting on an initiative.
-- `MonsterStatBlockHover.tsx`: (no header)
+- `MonsterLimits.tsx`: A monster's printed limits, marked like pencil ticks on a printed stat block: legendary action pips (they come back when its own turn starts, see passTurn), Le…
+- `MonsterStatBlockHover.tsx`: A monster's side-car stat panel: the live numbers off its row, and for an SRD monster the whole printed block below them (see PrintedStatBlock).
+- `PrintedStatBlock.tsx`: The rest of an SRD monster's stat block, laid out like the printed page: the details line, then traits, actions, bonus actions, reactions and legendary actions.
 - `RoundNumber.tsx`: (no header)
 - `StatPanel.tsx`: What the hero and monster side-car stat panels have in common.
+- `UndoButton.tsx`: The eraser by the round number: one step back for the last change to the fight, and Ctrl+Z (Cmd+Z) does the same whenever no text field has focus.
 - `statValues.ts`: Reading values off a hero or monster for the side-car stat panels (see StatPanel.tsx).
 - `useCombatantEdits.ts`: (no header)
 - `useConditionReminder.ts`: The condition reminder: a card that comes up for whoever's turn it is, when they have any conditions on them.
 - `useConditionTip.tsx`: (no header)
+- `useFightHistory.ts`: The eraser's memory: the fight as it stood before each change, newest last, in memory only (see utils/fightHistory.ts for the rules).
 - `useHeroEditsReachFight.ts`: Edits in the Hero Manager reach the hero who is already fighting.
 - `useHpWindow.ts`: (no header)
 - `usePlayerRolls.ts`: The initiative table's link to dmOS: while it's open, dmOS knows (and asks the party for initiative in dmDM), and each player's total fills their hero's box as…
@@ -92,6 +97,7 @@ Files without a header comment show "(no header)": adding one is welcome.
 
 ## src/components/MonsterManager/
 
+- `CopyToCampaign.tsx`: "Copy to campaign…": put a copy of a monster in another campaign's library, the way you'd copy a file to another folder.
 - `MonsterManager.tsx`: (no header)
 
 ## src/constants/
@@ -139,6 +145,7 @@ Files without a header comment show "(no header)": adding one is welcome.
 - `conditionRounds.ts`: How long a condition has been on somebody.
 - `conditionRules.ts`: A campaign's own list of conditions, set in dmOS's Rules Manager.
 - `consent.ts`: Whether we are allowed to measure anything.
+- `copyMonster.ts`: Copying a monster into another campaign's library ("Copy to campaign…" in the Monster Manager, components/MonsterManager/CopyToCampaign.tsx).
 - `crashRecovery.ts`: The way out of a crash that comes back every time you reload.
 - `customConditions.ts`: Conditions the DM makes up at the table.
 - `damage.ts`: Work out the result of applying `damage` to a combatant, temp HP first.
@@ -149,6 +156,7 @@ Files without a header comment show "(no header)": adding one is welcome.
 - `entityActions.ts`: (no header)
 - `errorReport.ts`: Turning a crash into something a DM can paste into Discord.
 - `experiments.ts`: Two ideas on trial.
+- `fightHistory.ts`: The eraser: the last few states of the fight, to step back through.
 - `handArt.ts`: The per-entity variation behind the hand-drawn art.
 - `imageCompression.ts`: (no header)
 - `initiative.ts`: The arithmetic behind both ways of asking for initiative: one combatant at a time (InitiativeDialog) and everyone at once in a table (InitiativeTable).
@@ -170,6 +178,7 @@ Files without a header comment show "(no header)": adding one is welcome.
 - `roster.ts`: Fill in every field a Hero is expected to have.
 - `searchRank.ts`: Relevance ranking for the monster name autocomplete.
 - `shortcuts.ts`: Whether a key press is a bare keyboard shortcut rather than typing.
+- `statBlocks.ts`: Full stat blocks for the SRD monsters, loaded on demand.
 - `telemetry.ts`: What we ask PostHog to remember, and the one place that decides it.
 - `turnOrder.ts`: The fight's order, and keeping the turn on the right person when that order changes underneath it.
 - `version.ts`: Which release this is: package.json's "version", stamped in at build time by vite.config.ts (see appVersion there for how to raise it).

@@ -56,12 +56,12 @@ describe('campaign storage keys', () => {
     expect(STORAGE_KEYS.monsters).toBe('storedMonsters');
   });
 
-  it('gives another campaign its own keys, but shares monsters and settings', () => {
+  it('gives another campaign its own keys, monsters included, but shares settings', () => {
     setActive('strahd');
     expect(STORAGE_KEYS.heroes).toBe('campaign:strahd:storedHeroes');
     expect(STORAGE_KEYS.combatants).toBe('campaign:strahd:storedCombatants');
     expect(STORAGE_KEYS.battleLog).toBe('campaign:strahd:battleLog');
-    expect(STORAGE_KEYS.monsters).toBe('storedMonsters');
+    expect(STORAGE_KEYS.monsters).toBe('campaign:strahd:storedMonsters');
     expect(STORAGE_KEYS.settings).toBe('appSettings');
   });
 
@@ -412,8 +412,8 @@ describe('dmOS bridge: the bestiary', () => {
 
   it('adds monsters to the library, numbered as the Monster Manager numbers them', () => {
     const goblin = { name: 'Goblin', hp: 7, ac: 15, dex: 14, link: 'https://5e.tools/bestiary.html#goblin_mm' };
-    handleRequest('addMonsters', { monster: goblin });
-    const res = handleRequest('addMonsters', { monster: goblin, count: 2 }) as { result: { added: string[] } };
+    handleRequest('addMonsters', { campaignId: 'default', monster: goblin });
+    const res = handleRequest('addMonsters', { campaignId: 'default', monster: goblin, count: 2 }) as { result: { added: string[] } };
     expect(res.result.added).toEqual(['Goblin 2', 'Goblin 3']);
     const library = JSON.parse(storage.getItem(STORAGE_KEYS.monsters)!);
     expect(library.map((m: { name: string }) => m.name)).toEqual(['Goblin 1', 'Goblin 2', 'Goblin 3']);
@@ -421,9 +421,10 @@ describe('dmOS bridge: the bestiary', () => {
   });
 
   it('keeps only safe links, and refuses a nameless monster', () => {
-    handleRequest('addMonsters', { monster: { name: 'Imp', link: 'javascript:alert(1)' } });
+    handleRequest('addMonsters', { campaignId: 'default', monster: { name: 'Imp', link: 'javascript:alert(1)' } });
     expect(JSON.parse(storage.getItem(STORAGE_KEYS.monsters)!)[0].link).toBe('');
-    expect(handleRequest('addMonsters', { monster: { name: ' ' } })).toHaveProperty('error');
+    expect(handleRequest('addMonsters', { campaignId: 'default', monster: { name: ' ' } })).toHaveProperty('error');
+    expect(handleRequest('addMonsters', { monster: { name: 'Imp' } })).toHaveProperty('error');
   });
 });
 

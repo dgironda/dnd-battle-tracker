@@ -5,6 +5,7 @@ import { ConcentrationCheckModal } from './concentrationCheck';
 import { useGlobalContext } from '../hooks/optionsContext';
 import { notify } from './notify';
 import { hitCombatant } from './damage';
+import { useDamageType } from '../components/BattleTracker/DamageTypePicker';
 import TempHpIcon from '../assets/draftsvgs_v2/icon_temphp.svg';
 
 const DAMAGE_LABEL: Record<string, string> = { true: 'Take Crit Damage', false: 'Take Damage' };
@@ -73,6 +74,7 @@ export function HpChangeModal({
   /** At 0 and still in it (dying, or a stable hero): a hit is a failed death save, not lost hit points. */
   const atZero = currentHp === 0 && !conditions.includes('Dead') && (isDying || type === 'hero');
   const [editingField, setEditingField] = useState<string | null>(null);
+  const damageType = useDamageType(combatant, amount);
 
   const addDeathSaveSuccess = () => {
     const newSaves = [...deathsaves, true];
@@ -170,8 +172,14 @@ export function HpChangeModal({
     if (after.conditions.includes('Dead')) onClose();
   };
 
+  /** The amount typed, after the monster's resistances (see useDamageType). */
+  const parseDamage = (): number | null => {
+    const typed = parseAmount();
+    return typed === null || typed < 0 ? typed : damageType.apply(typed);
+  };
+
   const handleDamage = () => {
-    const damageAmount = parseAmount();
+    const damageAmount = parseDamage();
     if (damageAmount === null) return;
     if (damageAmount < 0) {
       setError('Damage must be positive.');
@@ -198,13 +206,13 @@ export function HpChangeModal({
   };
 
   const handleConcentrationPass = () => {
-    const damageAmount = parseAmount();
+    const damageAmount = parseDamage();
     if (damageAmount === null) return;
     commitDamage(damageAmount, false);
   };
 
   const handleConcentrationFail = () => {
-    const damageAmount = parseAmount();
+    const damageAmount = parseDamage();
     if (damageAmount === null) return;
     commitDamage(damageAmount, true);
   };
@@ -357,6 +365,8 @@ export function HpChangeModal({
           aria-label="Amount of damage or healing"
           autoFocus
         />
+
+        {damageType.picker}
 
         {error && <p className="errorMsg">{error}</p>}
 

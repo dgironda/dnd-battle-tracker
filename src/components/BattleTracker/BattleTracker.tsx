@@ -30,6 +30,7 @@ import { useConditionReminder } from "./useConditionReminder";
 import { conditionDescriptionsFor, useConditionRules } from "../../utils/conditionRules";
 import { useHpWindow } from "./useHpWindow";
 import { EndBattleButton } from "./EndBattleButton";
+import { UndoButton } from "./UndoButton";
 
 /**
  * What the right-hand side of the page is for, right now.
@@ -281,6 +282,7 @@ const BattleTracker: React.FC = () => {
               1280 — the round, the timer and Edit Battle held the line and the
               log dropped underneath on its own, which read as a stray. */}
           <div className="roundActions">
+            <UndoButton />
             <button
               type="button"
               id="buttonEditBattle"

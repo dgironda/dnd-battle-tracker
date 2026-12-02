@@ -12,6 +12,9 @@ import { CROSS_OUT_SLAIN_MONSTERS } from "../../utils/experiments";
 import { HeroStatBlockHover } from "./HeroStatBlockHover";
 import { MonsterStatBlockHover } from "./MonsterStatBlockHover";
 import { ConditionsEditor } from "./ConditionsEditor";
+import { MonsterLimits } from "./MonsterLimits";
+import { useCombatantStatBlock } from "../../utils/statBlocks";
+import { useGlobalContext } from "../../hooks/optionsContext";
 import type { UpdateCombatant } from "./useCombatantEdits";
 import HeartIcon from "../../assets/draftsvgs_v2/icon_hp.svg";
 import TempHpIcon from "../../assets/draftsvgs_v2/icon_temphp.svg";
@@ -110,6 +113,8 @@ export function CombatantRow({
   removeCondition,
   onOpenHp,
 }: CombatantRowProps) {
+  const { settings } = useGlobalContext();
+  const block = useCombatantStatBlock(combatant, settings.version);
   const isDead = combatant.conditions.includes("Dead");
   const isDying = combatant.conditions.includes("Death Saves");
 
@@ -158,6 +163,7 @@ export function CombatantRow({
             <MonsterStatBlockHover
               monster={combatantToMonster(combatant)}
               currentHp={combatant.currHp}
+              block={block}
               updateCombatant={updateCombatant}
             >
               <span className={`combatantNameText${isDead ? " strike" : ""}`} title={combatant.name}>{combatant.name}</span>
@@ -165,6 +171,9 @@ export function CombatantRow({
           )
         ) : (
           <span className="combatantNameText" title={combatant.name}>{combatant.name}</span>
+        )}
+        {combatant.type === "monster" && !isSlain && (
+          <MonsterLimits combatant={combatant} block={block} updateCombatant={updateCombatant} />
         )}
       </td>
 
