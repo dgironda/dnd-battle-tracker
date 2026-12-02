@@ -5,11 +5,15 @@ import {
   campaignKey,
   clearCampaign,
   otherCampaignPhotoIds,
+  knownCampaigns,
   readActiveCampaign,
+  storeActiveCampaign,
   storeHeroes,
   unpinCampaign,
 } from '../src/utils/LocalStorage';
 import { answer, eventFor, handleRequest } from '../src/bridge';
+import { copyMonsterTo, otherCampaigns } from '../src/utils/copyMonster';
+import type { Monster } from '../src/types/index';
 import { conditionChoices, conditionDescriptionsFor } from '../src/utils/conditionRules';
 import { conditionOptions } from '../src/constants/Conditions';
 import { isAllowedOrigin, isSignInReturn, rememberDmosReturn, takeDmosReturn } from '../src/utils/dmos';
@@ -56,12 +60,12 @@ describe('campaign storage keys', () => {
     expect(STORAGE_KEYS.monsters).toBe('storedMonsters');
   });
 
-  it('gives another campaign its own keys, but shares monsters and settings', () => {
+  it('gives another campaign its own keys, monsters included, but shares settings', () => {
     setActive('strahd');
     expect(STORAGE_KEYS.heroes).toBe('campaign:strahd:storedHeroes');
     expect(STORAGE_KEYS.combatants).toBe('campaign:strahd:storedCombatants');
     expect(STORAGE_KEYS.battleLog).toBe('campaign:strahd:battleLog');
-    expect(STORAGE_KEYS.monsters).toBe('storedMonsters');
+    expect(STORAGE_KEYS.monsters).toBe('campaign:strahd:storedMonsters');
     expect(STORAGE_KEYS.settings).toBe('appSettings');
   });
 
@@ -412,8 +416,8 @@ describe('dmOS bridge: the bestiary', () => {
 
   it('adds monsters to the library, numbered as the Monster Manager numbers them', () => {
     const goblin = { name: 'Goblin', hp: 7, ac: 15, dex: 14, link: 'https://5e.tools/bestiary.html#goblin_mm' };
-    handleRequest('addMonsters', { monster: goblin });
-    const res = handleRequest('addMonsters', { monster: goblin, count: 2 }) as { result: { added: string[] } };
+    handleRequest('addMonsters', { campaignId: 'default', monster: goblin });
+    const res = handleRequest('addMonsters', { campaignId: 'default', monster: goblin, count: 2 }) as { result: { added: string[] } };
     expect(res.result.added).toEqual(['Goblin 2', 'Goblin 3']);
     const library = JSON.parse(storage.getItem(STORAGE_KEYS.monsters)!);
     expect(library.map((m: { name: string }) => m.name)).toEqual(['Goblin 1', 'Goblin 2', 'Goblin 3']);
@@ -421,9 +425,10 @@ describe('dmOS bridge: the bestiary', () => {
   });
 
   it('keeps only safe links, and refuses a nameless monster', () => {
-    handleRequest('addMonsters', { monster: { name: 'Imp', link: 'javascript:alert(1)' } });
+    handleRequest('addMonsters', { campaignId: 'default', monster: { name: 'Imp', link: 'javascript:alert(1)' } });
     expect(JSON.parse(storage.getItem(STORAGE_KEYS.monsters)!)[0].link).toBe('');
-    expect(handleRequest('addMonsters', { monster: { name: ' ' } })).toHaveProperty('error');
+    expect(handleRequest('addMonsters', { campaignId: 'default', monster: { name: ' ' } })).toHaveProperty('error');
+    expect(handleRequest('addMonsters', { monster: { name: 'Imp' } })).toHaveProperty('error');
   });
 });
 
@@ -475,5 +480,70 @@ describe('dmOS bridge: campaign conditions', () => {
 
   it('refuses rules that are not a list', () => {
     expect(handleRequest('setConditionRules', { campaignId: 'strahd', rules: { conditions: 'nope' } })).toHaveProperty('error');
+  });
+});
+
+describe('a monster library per campaign (claude/bt-qol-dec1)', () => {
+  const goblin = { name: 'Goblin', hp: 7, ac: 15, dex: 14, link: 'https://5e.tools/bestiary.html#goblin_mm' };
+  const names = (campaignId: string) =>
+    (handleRequest('getMonsters', { campaignId }) as { result: { name: string }[] }).result.map((m) => m.name);
+
+  it('keeps what dmOS adds to one campaign out of the others', () => {
+    handleRequest('addMonsters', { campaignId: 'strahd', monster: goblin, count: 2 });
+    handleRequest('addMonsters', { campaignId: 'ember-keep', monster: goblin });
+    expect(names('strahd')).toEqual(['Goblin 1', 'Goblin 2']);
+    expect(names('ember-keep')).toEqual(['Goblin']);
+    expect(names('default')).toEqual([]);
+    expect(storage.getItem('campaign:strahd:storedMonsters')).toContain('Goblin 2');
+  });
+
+  it("leaves monsters from before on the old key, as the default campaign's", () => {
+    storage.setItem('storedMonsters', JSON.stringify([{ ...goblin, id: 'g', name: 'Old Goblin' }]));
+    expect(names('default')).toEqual(['Old Goblin']);
+    expect(names('strahd')).toEqual([]);
+  });
+
+  it('refuses getMonsters without a campaign', () => {
+    expect(handleRequest('getMonsters', {})).toHaveProperty('error');
+  });
+
+  it("tells dmOS which campaign's library changed; the saved attacks belong to none", () => {
+    expect(eventFor('campaign:strahd:storedMonsters')).toEqual({ event: 'monstersChanged', campaignId: 'strahd' });
+    expect(eventFor('storedMonsters')).toEqual({ event: 'monstersChanged', campaignId: 'default' });
+    expect(eventFor('monsterAttacks')?.campaignId).toBeUndefined();
+  });
+
+  it('forgets a deleted campaign\'s monsters with the rest of it', () => {
+    handleRequest('addMonsters', { campaignId: 'strahd', monster: goblin });
+    handleRequest('deleteCampaign', { campaignId: 'strahd' });
+    expect(storage.getItem('campaign:strahd:storedMonsters')).toBeNull();
+  });
+});
+
+describe('Copy to campaign (claude/bt-qol-dec1)', () => {
+  const ogre = { id: 'o1', name: 'Ogre 2', link: '', hp: 59, maxHp: 59, currHp: 12, conditions: ['Prone'], ac: 11 } as unknown as Monster;
+
+  it('lists every campaign but this one, the default first, by the name dmOS last gave it', () => {
+    storeActiveCampaign({ id: 'strahd', name: 'Curse of Strahd' });
+    storeActiveCampaign({ id: 'ember-keep', name: 'Ember Keep' });
+    storage.setItem('campaign:strahd:storedHeroes', '[]');
+    storage.setItem('campaign:zz-never-named:storedHeroes', '[]');
+    expect(knownCampaigns().map((c) => c.name)).toEqual(['BattleTracker on its own', 'Curse of Strahd', 'Ember Keep', 'zz-never-named']);
+    expect(otherCampaigns().map((c) => c.id)).toEqual(['default', 'strahd', 'zz-never-named']);
+  });
+
+  it('copies fresh (full HP, no conditions, a new id), numbered as adding it there would number it', () => {
+    storage.setItem('campaign:strahd:storedMonsters', JSON.stringify([{ ...ogre, id: 'x', name: 'Ogre' }]));
+    expect(copyMonsterTo(ogre, 'strahd')).toBe('Ogre 2');
+    const there = JSON.parse(storage.getItem('campaign:strahd:storedMonsters')!);
+    expect(there.map((m: Monster) => m.name)).toEqual(['Ogre 1', 'Ogre 2']);
+    expect(there[1]).toMatchObject({ currHp: 59, conditions: [], hp: 59 });
+    expect(there[1].id).not.toBe('o1');
+  });
+
+  it('into an empty library: plain name, and the library here is untouched', () => {
+    storage.setItem('storedMonsters', JSON.stringify([ogre]));
+    expect(copyMonsterTo(ogre, 'ember-keep')).toBe('Ogre');
+    expect(JSON.parse(storage.getItem('storedMonsters')!)).toEqual([ogre]);
   });
 });

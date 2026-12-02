@@ -66,6 +66,8 @@ export function passTurn(combatants: readonly Combatant[], nextId: string, isNew
       if (isNewRound) next = { ...next, action: false, bonus: false, move: false };
       if (startsTurn(c, nextId)) {
         next = { ...next, reaction: false };
+        /* Legendary actions come back at the start of the monster's own turn. */
+        if (next.legendaryUsed) next = { ...next, legendaryUsed: 0 };
         if (next.conditions.includes(READIED_CONDITION)) {
           next = { ...next, conditions: next.conditions.filter((x) => x !== READIED_CONDITION) };
         }

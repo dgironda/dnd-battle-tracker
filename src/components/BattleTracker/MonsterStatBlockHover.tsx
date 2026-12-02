@@ -3,10 +3,19 @@ import { useCombat } from './CombatContext';
 import { statBlockLink } from '../../utils/links';
 import { StatConditions, StatNotes, StatPanel } from './StatPanel';
 import { abilityModifier, orDefault } from './statValues';
+import type { StatBlock } from '../../utils/statBlocks';
+import { PrintedStatBlock } from './PrintedStatBlock';
+
+/**
+ * A monster's side-car stat panel: the live numbers off its row, and for an
+ * SRD monster the whole printed block below them (see PrintedStatBlock).
+ */
 
 interface MonsterStatBlockHoverProps {
   monster: Monster;
   currentHp?: number;
+  /** The SRD stat block, when there is one (utils/statBlocks.ts). */
+  block?: StatBlock | null;
   children: React.ReactNode;
   updateCombatant: (
     combatantID: string,
@@ -15,7 +24,7 @@ interface MonsterStatBlockHoverProps {
   ) => void;
 }
 
-export function MonsterStatBlockHover({ monster, currentHp, children, updateCombatant }: MonsterStatBlockHoverProps) {
+export function MonsterStatBlockHover({ monster, currentHp, block, children, updateCombatant }: MonsterStatBlockHoverProps) {
   // Combatants come from the shared combat context. This used to be a private
   // copy seeded from localStorage on mount, so the notes shown here drifted out
   // of step with the tracker.
@@ -88,9 +97,13 @@ export function MonsterStatBlockHover({ monster, currentHp, children, updateComb
         ))}
       </div>
 
-      <div className='monsterStatPP'>
-        <span>Passive Perception {pp}</span>
-      </div>
+      {block ? (
+        <PrintedStatBlock block={block} combatant={inFight} updateCombatant={updateCombatant} />
+      ) : (
+        <div className='monsterStatPP'>
+          <span>Passive Perception {pp}</span>
+        </div>
+      )}
       <StatConditions
         className='monsterStatConditions'
         conditions={monster.conditions}

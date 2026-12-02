@@ -116,7 +116,7 @@ export default function AboutPanel({ onClose }: AboutPanelProps) {
           <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noreferrer">
             5.2
           </a>{" "}
-          by Wizards of the Coast LLC, licensed under{" "}
+          by Wizards of the Coast LLC (the monster stat blocks come from these), licensed under{" "}
           <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noreferrer">
             CC BY 4.0
           </a>

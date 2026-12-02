@@ -16,7 +16,7 @@
  *   dmOS -> bridge  { dmos: 1, id, method, params }
  *   bridge -> dmOS  { dmos: 1, id, result } or { dmos: 1, id, error }
  *   bridge -> dmOS  { dmos: 1, event: "heroesChanged" | "battleChanged" | "rulesChanged", campaignId, at }
- *   bridge -> dmOS  { dmos: 1, event: "monstersChanged" }
+ *   bridge -> dmOS  { dmos: 1, event: "monstersChanged", campaignId? } (no campaignId: saved monster attacks, shared by all)
  *
  * The initiative paper players see is worked out here, by Battle Link's own
  * rule, from a fight dmOS hands over (toFightPaper); dmOS sends it on to the
@@ -69,7 +69,7 @@ import {
   getCampaignHeroes,
   getCampaignStamps,
   getMonsterAttacks,
-  getMonsters,
+  getCampaignMonsters,
   isCampaignId,
   MONSTER_ATTACKS_KEY,
   monsterKind,
@@ -82,7 +82,7 @@ import {
   storeCampaignHeroes,
   storeCampaignTurn,
   storeMonsterAttacks,
-  storeMonsters,
+  storeCampaignMonsters,
   type CampaignPart,
 } from "./utils/LocalStorage";
 import { putRolls, readRollsParam, readTable, TABLE_KEY } from "./utils/initiativeCall";
@@ -97,7 +97,9 @@ import { byInitiative, nextTurn, passTurn, readiedLapsing } from "./utils/turnOr
  * events. (8, never released, handed out a Battle Link URL instead.)
  * 10: the initiativeTable event, and setInitiativeRolls.
  */
-export const BRIDGE_VERSION = 11;
+/* v12: getMonsters and addMonsters take a campaignId, and monstersChanged
+   carries it, since each campaign has its own monster library. */
+export const BRIDGE_VERSION = 12;
 
 /** Open to everyone, so dmOS can tell a stranger what it is. */
 const OPEN_METHODS = new Set(["hello", "getSupporter"]);
@@ -384,8 +386,8 @@ const METHODS: Record<string, (params: Params) => unknown> = {
     return { combatants, round, turnIndex: turn.index };
   },
 
-  /** The monster library (shared by every campaign). */
-  getMonsters: () => getMonsters(),
+  /** A campaign's monster library (each campaign has its own since v12). */
+  getMonsters: (params) => getCampaignMonsters(campaignParam(params)),
 
   /**
    * One edition's bestiary, every entry: `edition` is "2014" or "2024", or
@@ -403,14 +405,15 @@ const METHODS: Record<string, (params: Params) => unknown> = {
    * library and the names given to the new ones.
    */
   addMonsters: (params) => {
+    const campaignId = campaignParam(params);
     const monster = monsterParam(params);
-    const library = getMonsters();
+    const library = getCampaignMonsters(campaignId);
     const plan = planMonsterNames(library.map((m) => m.name), monster.name, whole(params.count, 1, 1, 50));
     const renamed = library.map((m) =>
       plan.renameFrom !== null && m.name === plan.renameFrom ? { ...m, name: plan.renameTo as string } : m,
     );
     const added = plan.newNames.map((name) => ({ ...monster, id: crypto.randomUUID(), name }));
-    storeMonsters([...renamed, ...added]);
+    storeCampaignMonsters(campaignId, [...renamed, ...added]);
     return { monsters: [...renamed, ...added], added: plan.newNames };
   },
 
@@ -522,7 +525,9 @@ export function eventFor(key: string | null): { event: string; campaignId?: stri
   }
   const rules = keyCampaign(key, "conditionRules");
   if (rules) return { event: "rulesChanged", campaignId: rules, at: getCampaignStamps(rules).rules };
-  if (key === MONSTER_ATTACKS_KEY || key === STORAGE_KEYS.monsters) return { event: "monstersChanged" };
+  const monsters = keyCampaign(key, "storedMonsters");
+  if (monsters) return { event: "monstersChanged", campaignId: monsters };
+  if (key === MONSTER_ATTACKS_KEY) return { event: "monstersChanged" };
   return null;
 }
 
@@ -567,8 +572,8 @@ export function changeReporter(
 
   return (key) => {
     const change = eventFor(key);
-    if (change && !change.campaignId) {
-      // The monster library: one key, nothing to wait for.
+    if (change && (!change.campaignId || !(change.event in PART_OF_EVENT))) {
+      // A monster library or the saved attacks: one key, no stamp, nothing to wait for.
       post(change);
       return;
     }

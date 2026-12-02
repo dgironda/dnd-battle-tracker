@@ -56,6 +56,7 @@
 /* An experiment (utils/experiments.ts): delete this line and the file to end it. */
 @import "./mark-the-slain.css";
 @import "./battle-log.css";
+@import "./printed-stat-blocks.css";
 @import "./error-cards.css";
 @import "./pencil-and-eraser.css";
 @import "./cookie-bar.css";

@@ -243,8 +243,8 @@ describe('the initiative paper', () => {
 });
 
 describe('the bridge', () => {
-  it("is version 11 (applyDamage's crit, and every hit kept as lastHit), and still no longer hands out a Battle Link URL", () => {
-    expect(BRIDGE_VERSION).toBe(11);
+  it("is version 12 (each campaign's own monster library), and still no longer hands out a Battle Link URL", () => {
+    expect(BRIDGE_VERSION).toBe(12);
     expect(handleRequest('getFightPaper', { campaignId: 'ember-keep' })).toEqual({
       error: 'Unknown method getFightPaper.',
     });
@@ -295,7 +295,7 @@ describe('the bridge', () => {
     report('storedMonsters');
 
     expect(post).toHaveBeenCalledTimes(1);
-    expect(post).toHaveBeenCalledWith({ event: 'monstersChanged' });
+    expect(post).toHaveBeenCalledWith({ event: 'monstersChanged', campaignId: 'default' });
     expect(post).not.toHaveBeenCalledWith(expect.objectContaining({ event: 'battleChanged' }));
 
     vi.advanceTimersByTime(50);
