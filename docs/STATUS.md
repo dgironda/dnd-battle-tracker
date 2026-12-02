@@ -8,7 +8,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## In flight
 
-- `claude/bt-qol-dec1` (not merged): SRD stat blocks + pips/recharge dice + damage types, undo (20 steps, memory only), monster library per campaign + Copy to campaign. Bridge v12: needs the matching dmOS PR merged with it. Tests to write: statBlocks, fightHistory, copyMonster.
+- `claude/bt-qol-dec1`: tested, in PR with dmOS's `claude/dmos-monster-library-per-campaign` (bridge v12; merge and deploy together). Each dmOS campaign starts with an empty monster library: old monsters stay under "BattleTracker on its own"; Copy to campaign moves them.
 
 ## Loose ends
 

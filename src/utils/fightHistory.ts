@@ -33,6 +33,17 @@ export function remember(history: readonly FightSnapshot[], before: FightSnapsho
   return next.length > UNDO_LIMIT ? next.slice(next.length - UNDO_LIMIT) : next;
 }
 
+const ticksOf = (c: Combatant) => [c.action, c.bonus, c.move, c.reaction].join();
+
+/** What changed in one combatant between `old` and `now`, the first that applies, or empty for nothing. */
+function whatChanged(old: Combatant, now: Combatant): string {
+  if (old.currHp !== now.currHp || old.tHp !== now.tHp) return `${old.name}'s HP back to ${old.currHp}`;
+  if (old.conditions.join() !== now.conditions.join()) return `${old.name}'s conditions`;
+  if (ticksOf(old) !== ticksOf(now)) return `${old.name}'s ticks`;
+  if (old.initiative !== now.initiative) return `${old.name}'s initiative`;
+  return JSON.stringify(old) !== JSON.stringify(now) ? old.name : '';
+}
+
 /**
  * What an undo takes back, in a few words for the battle log: "Goblin 1's HP",
  * "the turn". Empty when nothing it knows about changed.
@@ -47,12 +58,8 @@ export function describeUndo(from: FightSnapshot, to: FightSnapshot): string {
       parts.push(`${c.name} joining`);
       continue;
     }
-    if (old.currHp !== c.currHp || old.tHp !== c.tHp) parts.push(`${old.name}'s HP back to ${old.currHp}`);
-    else if (old.conditions.join() !== c.conditions.join()) parts.push(`${old.name}'s conditions`);
-    else if (old.action !== c.action || old.bonus !== c.bonus || old.move !== c.move || old.reaction !== c.reaction)
-      parts.push(`${old.name}'s ticks`);
-    else if (old.initiative !== c.initiative) parts.push(`${old.name}'s initiative`);
-    else if (JSON.stringify(old) !== JSON.stringify(c)) parts.push(old.name);
+    const what = whatChanged(old, c);
+    if (what) parts.push(what);
   }
   for (const c of to.combatants) if (!now.has(c.id)) parts.push(`${c.name} leaving`);
   if (from.turnIndex !== to.turnIndex || from.round !== to.round) parts.push('the turn');

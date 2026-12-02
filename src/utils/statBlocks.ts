@@ -78,7 +78,7 @@ function loadBook(edition: Edition): Promise<Book> {
 const SOURCE = /_([a-z0-9]+)$/i;
 
 /** Where to look a monster up: which edition's file, under which name. */
-function statBlockKey(
+export function statBlockKey(
   link: string | undefined,
   name: string,
   fallback: Edition,
