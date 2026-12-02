@@ -135,6 +135,16 @@ describe('turn order', () => {
     await waitFor(() => expect(whoseTurn()).toContain('Cressa'));
   });
 
+  it('stays put, without looping, when the one who died on their turn was the last one standing', async () => {
+    const dead = (c: typeof ALDRIC) => ({ ...c, conditions: ['Dead'], action: true, bonus: true, move: true });
+    localStorage.setItem('storedCombatants', JSON.stringify([dead(ALDRIC), dead(BRANNOC), dead(CRESSA)]));
+    localStorage.setItem('currentTurnIndex', '1');
+    renderTracker();
+    await screen.findByRole('table');
+    await new Promise((done) => setTimeout(done, 300));
+    expect(whoseTurn()).toContain('Brannoc');
+  });
+
   it("gives a reaction back at the start of its owner's turn, not at the top of the round", async () => {
     renderTracker();
     await screen.findByRole('table');

@@ -4,11 +4,11 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## Release
 
-- 0.6.5 (2026-11-19). Live: battletracker.simulacrumtechnologies.com. Bridge v11.
+- 0.6.6 (2026-12-02). Live: battletracker.simulacrumtechnologies.com. Bridge v12.
 
 ## In flight
 
-- `claude/bt-qol-dec1`: tested, in PR with dmOS's `claude/dmos-monster-library-per-campaign` (bridge v12; merge and deploy together). Each dmOS campaign starts with an empty monster library: old monsters stay under "BattleTracker on its own"; Copy to campaign moves them.
+- `claude/bt-dead-turn-advances`: tested, in PR. A combatant killed on their own turn now passes the turn (it used to stall there). Merge and release wait on thacko.
 
 ## Loose ends
 
