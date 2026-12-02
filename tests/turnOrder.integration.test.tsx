@@ -125,6 +125,16 @@ describe('turn order', () => {
     vi.unstubAllGlobals();
   });
 
+  it('moves on from a combatant who died on their own turn', async () => {
+    /* Aldric has acted; it's Brannoc's turn, and Brannoc has just died: all three boxes get ticked
+       for them, and the turn has to go on to Cressa rather than sit there. */
+    localStorage.setItem('storedCombatants', JSON.stringify([{ ...ALDRIC, action: true, bonus: true, move: true }, { ...BRANNOC, conditions: ['Dead'] }, CRESSA]));
+    localStorage.setItem('currentTurnIndex', '1');
+    renderTracker();
+    await screen.findByRole('table');
+    await waitFor(() => expect(whoseTurn()).toContain('Cressa'));
+  });
+
   it("gives a reaction back at the start of its owner's turn, not at the top of the round", async () => {
     renderTracker();
     await screen.findByRole('table');
