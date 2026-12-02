@@ -90,9 +90,13 @@ export function useTurnFlow({
 
   // Advance turn when action, bonus, and move are all checked. Not for an
   // ally's ticks: it never holds a turn to end (see below).
+  //
+  // The dead too: dying on your own turn ticks all three (above), and the turn
+  // has to move on from there. Leaving them out here is what left the turn
+  // stuck on a monster killed on its own turn, boxes ticked, nobody next.
   useEffect(() => {
     if (!activeCombatant || hpWindowOpen) return;
-    if (activeCombatant.conditions.includes("Dead") || activeCombatant.noTurn) return;
+    if (activeCombatant.noTurn) return;
 
     if (activeCombatant.action && activeCombatant.bonus && activeCombatant.move) {
       handleNextTurn();
