@@ -36,6 +36,18 @@ describe('the initiative table, for dmOS', () => {
     expect(readTable()).toMatchObject({ open: false, heroes: [] });
   });
 
+  it("says the DM's own boxes again with the same opening time, so dmOS knows it's no new table", () => {
+    announceTable(true, ['hero-mira'], 1234, { 'hero-mira': 17 });
+    expect(readTable()).toMatchObject({ open: true, at: 1234, typed: { 'hero-mira': 17 } });
+    announceTable(true, ['hero-mira'], 1234);
+    expect(readTable()?.typed ?? {}).toEqual({});
+  });
+
+  it('drops typed boxes that are not whole-number totals', () => {
+    storage.setItem('dmosInitiativeTable', JSON.stringify({ campaignId: 'sunless-vale', open: true, heroes: ['hero-mira'], at: 5, typed: { 'hero-mira': 'seventeen' } }));
+    expect(readTable()?.typed ?? {}).not.toHaveProperty('hero-mira');
+  });
+
   it("takes the players' totals dmOS sends, for this campaign and since the table opened", () => {
     const opened = Date.now() - 1000;
     expect(handleRequest('setInitiativeRolls', { campaignId: 'sunless-vale', rolls: { 'hero-mira': 17, 'hero-tobin': 4 } })).toEqual({ result: null });
