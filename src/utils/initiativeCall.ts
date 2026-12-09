@@ -17,6 +17,8 @@ export interface TableCall {
   open: boolean;
   heroes: string[];
   at: number;
+  /** Heroes' boxes the DM typed or rolled in (not a player's own roll), by hero id: dmOS answers dmDM's ask with them as they change. */
+  typed?: Record<string, number>;
 }
 
 /** Players' totals from dmDM for the open table, by hero id. */
@@ -48,16 +50,21 @@ function write(key: string, value: object): void {
 const isIds = (value: unknown): value is string[] => Array.isArray(value) && value.length <= 60 && value.every((id) => typeof id === "string" && id.length <= 80);
 const isTotal = (value: unknown): value is number => typeof value === "number" && Number.isInteger(value) && value >= -10 && value <= 60;
 
-/** The table opened (waiting on these heroes) or closed, in this page's campaign. */
-export function announceTable(open: boolean, heroes: string[]): void {
-  write(TABLE_KEY, { campaignId: campaignNow(), open, heroes, at: Date.now() } satisfies TableCall);
+/**
+ * The table opened (waiting on these heroes) or closed, in this page's
+ * campaign. Said again with the same `at` while it's open, as the DM types:
+ * dmOS tells an update from a new opening by it.
+ */
+export function announceTable(open: boolean, heroes: string[], at = Date.now(), typed: Record<string, number> = {}): void {
+  write(TABLE_KEY, { campaignId: campaignNow(), open, heroes, at, typed } satisfies TableCall);
 }
 
 /** What the table last said, if it reads. */
 export function readTable(): TableCall | null {
   const v = readJson(TABLE_KEY);
   if (!v || !isCampaignId(v.campaignId) || typeof v.open !== "boolean" || !isIds(v.heroes) || typeof v.at !== "number") return null;
-  return { campaignId: v.campaignId, open: v.open, heroes: v.heroes, at: v.at };
+  const typed = readRollsParam(v.typed);
+  return { campaignId: v.campaignId, open: v.open, heroes: v.heroes, at: v.at, ...(typed ? { typed } : {}) };
 }
 
 /** dmOS: the players' totals so far, for the campaign's open table. */

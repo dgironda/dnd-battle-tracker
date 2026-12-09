@@ -56,7 +56,7 @@ export function InitiativeTable({ groups, onSubmit, onCancel }: InitiativeTableP
   const entries = useMemo(() => groups.flat(), [groups]);
   const [values, setValues] = useState<Record<string, string>>({});
   const startRef = useRef<HTMLButtonElement>(null);
-  const players = usePlayerRolls(entries, setValues);
+  const players = usePlayerRolls(entries, values, setValues);
 
   /* Escape backs out of starting the battle, as it does from the single
      prompt. A click outside does not: here it would throw away a whole
