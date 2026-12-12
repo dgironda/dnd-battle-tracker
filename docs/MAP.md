@@ -84,7 +84,7 @@ Files without a header comment show "(no header)": adding one is welcome.
 - `useFightHistory.ts`: The eraser's memory: the fight as it stood before each change, newest last, in memory only (see utils/fightHistory.ts for the rules).
 - `useHeroEditsReachFight.ts`: Edits in the Hero Manager reach the hero who is already fighting.
 - `useHpWindow.ts`: (no header)
-- `usePlayerRolls.ts`: The initiative table's link to dmOS: while it's open, dmOS knows (and asks the party for initiative in dmDM), and each player's total fills their hero's box as…
+- `usePlayerRolls.ts`: How long after the DM's last keystroke their boxes are said to dmOS.
 - `useStatPanel.ts`: Open/closed state for a combatant's stat panel.
 - `useTurnFlow.ts`: (no header)
 - `useTurnShortcuts.ts`: A, S and D tick Action, Bonus and Move for whoever's turn it is — never for somebody dead or rolling death saves, who has nothing to spend.
