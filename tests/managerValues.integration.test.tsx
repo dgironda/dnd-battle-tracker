@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { render, screen, fireEvent, within, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import type { Hero, Monster } from '../src/types/index';
 import { GlobalProvider } from '../src/hooks/optionsContext';
@@ -194,6 +194,73 @@ describe('manager values without the pencil', () => {
 
       expect(drawingAfterValue('icon_hp.svg')).toEqual({ value: '546', drawingIsNext: true });
       expect(drawingAfterValue('icon_shield.svg')).toEqual({ value: '22', drawingIsNext: true });
+    });
+  });
+
+  describe('Monster Manager search keys', { timeout: 20_000 }, () => {
+    /** What the roster holds, by name: [hp, ac]. */
+    const stored = () =>
+      Object.fromEntries((JSON.parse(localStorage.getItem('storedMonsters') ?? '[]') as Monster[]).map((m) => [m.name, [m.maxHp, m.ac]]));
+
+    /** Monster Manager open with nobody in it, `text` typed, and (for a bestiary name) its list up. */
+    async function typed(text: string) {
+      seed([], []);
+      renderIn(<MonsterManager onClose={() => {}} />);
+      const box = screen.getByPlaceholderText('Search');
+      // The bestiary loads after the first render; type until it answers.
+      await waitFor(
+        () => {
+          fireEvent.change(box, { target: { value: '' } });
+          fireEvent.change(box, { target: { value: text } });
+          if (text !== 'Zorblax') expect(screen.getByRole('listbox')).toBeInTheDocument();
+        },
+        { timeout: 15_000 },
+      );
+      return box;
+    }
+
+    it('Down lights a suggestion and Enter adds that monster with its stats, not the half-typed name at 0 HP', async () => {
+      const box = await typed('gobl');
+      const second = screen.getAllByRole('option')[1].textContent!;
+      fireEvent.keyDown(box, { key: 'ArrowDown' });
+      fireEvent.keyDown(box, { key: 'ArrowDown' });
+      expect(screen.getByRole('option', { name: second })).toHaveAttribute('aria-selected', 'true');
+      expect(box).toHaveAttribute('aria-activedescendant', 'monsterSuggestion-1');
+      fireEvent.keyDown(box, { key: 'Enter' });
+      await waitFor(() => expect(Object.keys(stored())).toEqual([second]));
+      expect(stored()[second][0]).toBeGreaterThan(0);
+    });
+
+    it('Up from nothing lights the last suggestion', async () => {
+      const box = await typed('gobl');
+      const options = screen.getAllByRole('option');
+      fireEvent.keyDown(box, { key: 'ArrowUp' });
+      expect(options.at(-1)).toHaveAttribute('aria-selected', 'true');
+    });
+
+    it('an exact bestiary name in any case adds that monster, as many as the count box says', async () => {
+      const box = await typed('GOBLIN');
+      fireEvent.change(screen.getByLabelText('How many to add'), { target: { value: '2' } });
+      fireEvent.keyDown(box, { key: 'Enter' });
+      await waitFor(() => expect(Object.keys(stored())).toHaveLength(2));
+      for (const [hp, ac] of Object.values(stored())) expect([hp, ac]).toEqual([7, 15]);
+    });
+
+    it('a made-up name still adds at 0 HP and 0 AC', async () => {
+      const box = await typed('Zorblax');
+      fireEvent.keyDown(box, { key: 'Enter' });
+      await waitFor(() => expect(stored()).toEqual({ Zorblax: [0, 0] }));
+    });
+
+    it('Esc closes only the list: the typing stays and nothing outside hears it', async () => {
+      const box = await typed('gobl');
+      const outside = vi.fn();
+      document.addEventListener('keydown', outside);
+      fireEvent.keyDown(box, { key: 'Escape' });
+      document.removeEventListener('keydown', outside);
+      expect(screen.queryByRole('listbox')).toBeNull();
+      expect(box).toHaveValue('gobl');
+      expect(outside).not.toHaveBeenCalled();
     });
   });
 });
