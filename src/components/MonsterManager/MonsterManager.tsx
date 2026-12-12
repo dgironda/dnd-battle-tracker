@@ -105,6 +105,10 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
   const [duplicateCount, setDuplicateCount] = useState(1);
   const [filteredSuggestions, setFilteredSuggestions] = useState<string[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
+  /* The suggestion lit by the arrow keys (or the pointer), -1 for none. Enter
+     adds that one. Before, Down did nothing and Enter added whatever had been
+     typed ("Gobl") as a made-up monster with 0 HP and 0 AC. */
+  const [highlighted, setHighlighted] = useState(-1);
   const [editingField, setEditingField] = useState<string | null>(null);
 
   const handleDuplicateCountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -136,23 +140,24 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
 
     setFilteredSuggestions(matches);
     setShowSuggestions(matches.length > 0);
+    setHighlighted(-1);
+  };
+
+  /** The bestiary monster called `name`, ready to add; null when there is none. */
+  const fromBestiary = (name: string): Omit<Monster, "id"> | null => {
+    const selected = monstersData.find((m) => m.name === name);
+    return selected ? { ...blankMonster, ...selected, currHp: selected.hp, maxHp: selected.hp } : null;
   };
 
   const handleSelectSuggestion = (name: string) => {
-    const selected = monstersData.find((m) => m.name === name);
-    if (selected) {
-      setNewMonster({
-        ...blankMonster,
-        ...selected,
-        currHp: selected.hp,
-        maxHp: selected.hp,
-      });
-    }
+    const picked = fromBestiary(name);
+    if (picked) setNewMonster(picked);
     setShowSuggestions(false);
+    setHighlighted(-1);
   };
 
-  const addMonsters = (count: number) => {
-    const baseName = newMonster.name.trim();
+  const addMonsters = (count: number, monster: Omit<Monster, "id"> = newMonster) => {
+    const baseName = monster.name.trim();
     if (!baseName) return;
 
     const howMany = Math.min(Math.max(count, 1), MAX_DUPLICATES);
@@ -162,7 +167,7 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
     const plan = planMonsterNames(monsters.map((m) => m.name), baseName, howMany);
 
     const newMonsters: Monster[] = plan.newNames.map((name) => ({
-      ...newMonster,
+      ...monster,
       id: crypto.randomUUID(),
       name,
     }));
@@ -178,6 +183,7 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
     setNewMonster(blankMonster);
     setFilteredSuggestions([]);
     setShowSuggestions(false);
+    setHighlighted(-1);
     setDuplicateCount(1);
   };
 
@@ -200,10 +206,35 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
   const updateMonster = createUpdateMonster(setMonsters);
   const deleteMonster = createDeleteMonster(monsters, setMonsters);
 
+  /* What Enter adds: the lit suggestion; else, when the name typed is a
+     bestiary monster's own (any case) and wasn't picked from the list, that
+     monster with its stats; else the name as it stands (a made-up monster,
+     or one already picked). */
+  const monsterForEnter = (): Omit<Monster, "id"> => {
+    const lit = showSuggestions ? filteredSuggestions[highlighted] : undefined;
+    if (lit) return fromBestiary(lit) ?? newMonster;
+    if (newMonster.maxHp > 0) return newMonster;
+    const typed = newMonster.name.trim().toLowerCase();
+    const exact = monstersData.find((m) => m.name.toLowerCase() === typed);
+    return (exact && fromBestiary(exact.name)) || newMonster;
+  };
+
   const keyDownAddMonster = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Enter") {
+    const count = filteredSuggestions.length;
+    if ((event.key === "ArrowDown" || event.key === "ArrowUp") && count > 0) {
       event.preventDefault();
-      addMonsters(1);
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      setShowSuggestions(true);
+      setHighlighted((h) => (h < 0 && step < 0 ? count - 1 : (h + step + count) % count));
+    } else if (event.key === "Escape" && showSuggestions) {
+      // Closes the list only; a second Esc is for whatever holds the manager.
+      event.preventDefault();
+      event.stopPropagation();
+      setShowSuggestions(false);
+      setHighlighted(-1);
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      addMonsters(duplicateCount, monsterForEnter());
     }
   };
 
@@ -225,11 +256,24 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
           onKeyDown={keyDownAddMonster}
           onChange={handleNameChange}
           autoComplete="off"
+          role="combobox"
+          aria-expanded={showSuggestions}
+          aria-controls="monsterSuggestions"
+          aria-autocomplete="list"
+          aria-activedescendant={showSuggestions && highlighted >= 0 ? `monsterSuggestion-${highlighted}` : undefined}
         />
         {showSuggestions && (
-          <ul className="suggestion-list">
-            {filteredSuggestions.map((s) => (
-              <li key={s} onClick={() => handleSelectSuggestion(s)} className="filteredSuggestions">
+          <ul className="suggestion-list" id="monsterSuggestions" role="listbox">
+            {filteredSuggestions.map((s, i) => (
+              <li
+                key={s}
+                id={`monsterSuggestion-${i}`}
+                role="option"
+                aria-selected={i === highlighted}
+                onClick={() => handleSelectSuggestion(s)}
+                onMouseEnter={() => setHighlighted(i)}
+                className={i === highlighted ? "filteredSuggestions isHighlighted" : "filteredSuggestions"}
+              >
                 {s}
               </li>
             ))}

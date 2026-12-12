@@ -299,7 +299,8 @@
   background-color: transparent;
 }
 
-.filteredSuggestions:hover {
+.filteredSuggestions:hover,
+.filteredSuggestions.isHighlighted {
   background-color: rgba(126, 23, 23, 0.14);
 }
 
