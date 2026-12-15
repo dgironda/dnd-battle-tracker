@@ -132,6 +132,22 @@ describe('BattleTracker + HpChangeModal (integration)', () => {
     expect(hpAfter).toHaveTextContent(/20\s*\/\s*30/);
   });
 
+  it('Esc in the empty amount box closes only the HP box, not a manager or stat panel open beside it', async () => {
+    // The app's Esc (App.tsx) and the stat panels' listen on window.
+    const heardByWindow = vi.fn();
+    window.addEventListener('keydown', heardByWindow);
+    try {
+      renderBattleTracker();
+      fireEvent.click(await screen.findByTitle('Click to change HP'));
+      await waitFor(() => expect(document.querySelector('.hpChangeModalInner')).toBeTruthy());
+      fireEvent.keyDown(getOpenHpModal().getByPlaceholderText('Enter amount'), { key: 'Escape' });
+      await waitFor(() => expect(document.querySelector('.hpChangeModalInner')).toBeNull());
+      expect(heardByWindow).not.toHaveBeenCalled();
+    } finally {
+      window.removeEventListener('keydown', heardByWindow);
+    }
+  });
+
   it('shows validation error when Take Damage is clicked with an empty amount', async () => {
     renderBattleTracker();
 
