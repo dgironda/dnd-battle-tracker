@@ -760,7 +760,7 @@ const BattleManager: React.FC<BattleManagerProps> = ({ onClose }) => {
           </div>
           <div className="dataRow">
             <button id="buttonMonsterShareURL" onClick={shareRoster}>
-              Share encounter
+              Send to a DM
             </button>
             <span className="dataNote">
               Names your Monster Manager roster and copies a link to it. Whoever opens it gets the

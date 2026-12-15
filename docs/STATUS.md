@@ -8,6 +8,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## In flight
 
+- `claude/project-thread-tg7c2x` (to the tests thread): UI/UX batch. Bestiary pp filled from 5e.tools (tools/add-passive-perception.mjs; monsters already in a roster keep their old 0), Share buttons renamed, Esc closes managers/stat panel from an empty box, turn-box hints.
 - 2026-12-12 · Monster Manager search keys (arrows, Enter, Esc, exact names): tested. Needs a release. A made-up name still adds at 0 HP / 0 AC on purpose.
 - `claude/dec8-initiative-typed` (untested, to the tests thread): the initiative table re-announces itself with the DM's own boxes (`typed`), so dmOS answers dmDM for them. Ships with dmOS batch 3; no bridge version bump (an optional field on the table event).
 - `claude/bt-dead-turn-advances`: tested, in PR. A combatant killed on their own turn now passes the turn (it used to stall there). Merge and release wait on thacko.

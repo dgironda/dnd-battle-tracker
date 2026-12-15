@@ -6,7 +6,7 @@ import { notify, confirmDialog, promptDialog } from '../../utils/notify';
  * The Battle Manager's "Your Players" section: sharing the live fight with the
  * table.
  *
- * Not to be confused with Share encounter under Your Data, which sends a set of
+ * Not to be confused with "Send to a DM" (it was "Share encounter") under Your Data, which sends a set of
  * monsters for another DM to run. This one gives players a page that follows
  * the battle as it happens — see hooks/usePlayerLink.
  */
@@ -91,7 +91,7 @@ export default function ShareWithPlayers() {
       <h3>Your Players</h3>
       <div className="dataRow">
         <button type="button" className="drawnBtn isCutout isGreen" onClick={() => share(link)}>
-          Share encounter with players
+          Link for your players
         </button>
         <span className="dataNote" aria-live="polite">
           <Note link={link} />

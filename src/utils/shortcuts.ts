@@ -18,3 +18,18 @@ export function isShortcut(e: KeyboardEvent): boolean {
   }
   return !(e.ctrlKey || e.shiftKey || e.altKey || e.metaKey);
 }
+
+/**
+ * Whether Escape should put away what's open (a manager, the stat panel).
+ * As a shortcut, and also from an empty text box: the managers put the cursor
+ * in their search or name box, so a bare shortcut test let Esc do nothing
+ * there. A box with something typed in it keeps the key, so Esc never throws
+ * away what somebody is writing.
+ */
+export function isEscapeToClose(e: KeyboardEvent): boolean {
+  if (e.key !== "Escape" || e.defaultPrevented) return false;
+  if (e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return false;
+  const target = e.target as HTMLElement | null;
+  if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return target.value === "";
+  return isShortcut(e);
+}

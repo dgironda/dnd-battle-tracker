@@ -5,7 +5,7 @@ import { RosterProvider } from "./hooks/rosterContext";
 import PatreonOverlay from "./components/PatreonOverlay";
 import { DEVMODE, TOUR_ENABLED } from "./utils/devmode";
 import { DISCORD_URL } from "./utils/links";
-import { isShortcut } from "./utils/shortcuts";
+import { isEscapeToClose, isShortcut } from "./utils/shortcuts";
 import AdSlot from "./components/AdSlot";
 import { useGlobalContext } from "./hooks/optionsContext";
 import monsterShareURL from "./utils/monsterShareURL";
@@ -186,6 +186,10 @@ function App() {
   // Manager Keyboard shortcuts
   useEffect(() => {
     const handleKeyPress = (e: KeyboardEvent) => {
+      if (isEscapeToClose(e)) {
+        setOpenPanel(null);
+        return;
+      }
       if (!isShortcut(e)) return;
 
       switch (e.key.toLowerCase()) {
@@ -197,9 +201,6 @@ function App() {
           break;
         case "r":
           togglePanel("battle");
-          break;
-        case "escape":
-          setOpenPanel(null);
           break;
       }
     };
