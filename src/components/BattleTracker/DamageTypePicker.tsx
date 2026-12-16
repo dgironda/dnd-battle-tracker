@@ -17,10 +17,17 @@ import {
   type DamageType,
 } from '../../utils/statBlocks';
 
+/** How a hit landed, as the hero's sheet reads it (dmOS protocol's HitKind). */
+export const HIT_KINDS = ['attack', 'save', 'effect'] as const;
+export type HitKind = (typeof HIT_KINDS)[number];
+const KIND_WORDS: Record<HitKind, string> = { attack: 'Attack roll', save: 'Saving throw', effect: 'Other' };
+
 export function useDamageType(combatant: Combatant, typedAmount: string) {
   const { settings } = useGlobalContext();
   const block = useCombatantStatBlock(combatant, settings.version);
   const [type, setType] = useState<DamageType | ''>('');
+  // How a hero was hit (full battle item 10): their sheet offers Uncanny Dodge and Deflect only on an attack, Evasion only on a save.
+  const [kind, setKind] = useState<HitKind | ''>('');
   // A hero's too: the type goes to a linked sheet with the hit (lastHit), for Absorb Elements.
   const shown = hasDamageTraits(block) || combatant.type === 'hero';
   const preview = typedDamage(Number(typedAmount) || 0, type, block);
@@ -43,6 +50,15 @@ export function useDamageType(combatant: Combatant, typedAmount: string) {
           );
         })}
       </select>
+      {combatant.type === 'hero' && (
+        <div className="damageKindRow" role="radiogroup" aria-label="How it landed">
+          {HIT_KINDS.map((k) => (
+            <label key={k}>
+              <input type="radio" name="hpHitKind" value={k} checked={kind === k} onChange={() => setKind(k)} /> {KIND_WORDS[k]}
+            </label>
+          ))}
+        </div>
+      )}
       {preview.why && (
         <p className="damageTypeWhy" role="status">
           {typedAmount.trim() ? `${preview.amount} damage, ` : ''}
@@ -52,5 +68,5 @@ export function useDamageType(combatant: Combatant, typedAmount: string) {
     </div>
   ) : null;
 
-  return { picker, apply, type };
+  return { picker, apply, type, kind };
 }

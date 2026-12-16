@@ -51,8 +51,8 @@ export function stampHit(amount: number, crit: boolean, at = Date.now(), words: 
   return { amount: Math.min(Math.max(0, Math.trunc(amount)), MAX_HIT), crit, at, ...known };
 }
 
-/** A hit's damage type (as picked in the HP window) and who dealt it (whose turn it was). */
-type HitWords = { type?: string; by?: string };
+/** A hit's damage type (as picked in the HP window), who dealt it (whose turn it was), and how it landed (an attack roll, a save, an effect). */
+type HitWords = { type?: string; by?: string; kind?: 'attack' | 'save' | 'effect' };
 
 /**
  * Damage to a hero already at 0 and dying: one failed death save, two for a
