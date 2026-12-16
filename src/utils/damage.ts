@@ -43,11 +43,16 @@ const MAX_HIT = 9999;
  * A hit as it was dealt, before temp HP and 0 took their share, stamped with
  * when (ms). It sits on the combatant (Combatant.lastHit) so dmOS can pass it
  * to a linked sheet with the vitals it changed: a hit on a hero already at 0
- * changes no hit points, and is still a failed death save there.
+ * changes no hit points, and is still a failed death save there. `words`:
+ * its damage type and who dealt it, each kept only when known.
  */
-export function stampHit(amount: number, crit: boolean, at = Date.now()): { amount: number; crit: boolean; at: number } {
-  return { amount: Math.min(Math.max(0, Math.trunc(amount)), MAX_HIT), crit, at };
+export function stampHit(amount: number, crit: boolean, at = Date.now(), words: HitWords = {}): NonNullable<Combatant['lastHit']> {
+  const known = Object.fromEntries(Object.entries(words).filter(([, w]) => typeof w === 'string' && w.trim() !== '')) as HitWords;
+  return { amount: Math.min(Math.max(0, Math.trunc(amount)), MAX_HIT), crit, at, ...known };
 }
+
+/** A hit's damage type (as picked in the HP window) and who dealt it (whose turn it was). */
+type HitWords = { type?: string; by?: string };
 
 /**
  * Damage to a hero already at 0 and dying: one failed death save, two for a

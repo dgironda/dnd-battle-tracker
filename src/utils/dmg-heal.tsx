@@ -38,7 +38,7 @@ interface HpChangeModalProps {
   onUpdateBoth: (newHp: number, newtHp: number, newConditions: string[]) => void;
   onUpdateDeathSaves: (saves: boolean[]) => void;
   /** Every hit, as dealt (before temp HP and 0), even one that changes no hit points. */
-  onHit?: (amount: number, crit: boolean) => void;
+  onHit?: (amount: number, crit: boolean, type?: string) => void;
   onClose: () => void;
   updateCombatant: (
     combatantId: string,
@@ -135,9 +135,12 @@ export function HpChangeModal({
     }
   };
 
+  /** The hit, as dealt, with its damage type when one was picked. */
+  const reportHit = (damage: number) => (damageType.type ? onHit(damage, crit, damageType.type) : onHit(damage, crit));
+
   /** Commit a damage result and close. Shared by all three damage paths. */
   const commitDamage = (damage: number, dropConcentration: boolean) => {
-    onHit(damage, crit);
+    reportHit(damage);
     const after = hitOutcome(damage);
     const finalConditions = dropConcentration
       ? after.conditions.filter(c => c !== 'Concentrating')
@@ -163,7 +166,7 @@ export function HpChangeModal({
    * again, and a hit of at least their maximum hit points kills them.
    */
   const hitWhileDown = (damageAmount: number) => {
-    onHit(damageAmount, crit);
+    reportHit(damageAmount);
     const after = hitOutcome(damageAmount);
     onUpdateDeathSaves(after.deathsaves);
     if (after.conditions !== conditions) onUpdateBoth(after.currHp, after.tHp, after.conditions);

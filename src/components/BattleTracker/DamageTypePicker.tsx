@@ -2,7 +2,8 @@
  * The HP window's damage type, for a monster whose stat block resists, is
  * immune to or is vulnerable to something. Default none, so nothing changes
  * unless the DM picks one; once picked, the window says what happened and why
- * ("halved: resistant to fire") under the amount.
+ * ("halved: resistant to fire") under the amount. A hero's window has it
+ * too, with nothing to halve: the type picked is kept on the hit for their sheet.
  */
 import { useState } from 'react';
 import type { Combatant } from '../../types/index';
@@ -20,7 +21,8 @@ export function useDamageType(combatant: Combatant, typedAmount: string) {
   const { settings } = useGlobalContext();
   const block = useCombatantStatBlock(combatant, settings.version);
   const [type, setType] = useState<DamageType | ''>('');
-  const shown = hasDamageTraits(block);
+  // A hero's too: the type goes to a linked sheet with the hit (lastHit), for Absorb Elements.
+  const shown = hasDamageTraits(block) || combatant.type === 'hero';
   const preview = typedDamage(Number(typedAmount) || 0, type, block);
 
   /** The damage that lands, from the damage typed. */
@@ -50,5 +52,5 @@ export function useDamageType(combatant: Combatant, typedAmount: string) {
     </div>
   ) : null;
 
-  return { picker, apply };
+  return { picker, apply, type };
 }
