@@ -32,6 +32,9 @@ import { useHpWindow } from "./useHpWindow";
 import { EndBattleButton } from "./EndBattleButton";
 import { UndoButton } from "./UndoButton";
 
+/** Who dealt a hit, for its lastHit: whoever's turn it is, unless that's the one hit. Unknown outside a turn. */
+const hitBy = (active: Combatant | undefined, hit: Combatant): string | undefined => (active && active.id !== hit.id ? active.name : undefined);
+
 /**
  * What the right-hand side of the page is for, right now.
  *
@@ -44,9 +47,6 @@ import { UndoButton } from "./UndoButton";
  * DM three rounds into a fight can easily have an empty monster roster, and
  * must not be told to go and add one.
  */
-/** Who dealt a hit, for its lastHit: whoever's turn it is, unless that's the one hit. Unknown outside a turn. */
-const hitBy = (active: Combatant | undefined, hit: Combatant): string | undefined => (active && active.id !== hit.id ? active.name : undefined);
-
 function battleStageOf(combatants: number, heroes: number, monsters: number): "prompt" | "ready" | "running" {
   if (combatants > 0) return "running";
   return heroes > 0 && monsters > 0 ? "ready" : "prompt";

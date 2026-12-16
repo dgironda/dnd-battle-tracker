@@ -93,4 +93,9 @@ describe('stampHit', () => {
     expect(stampHit(-2, false, 5).amount).toBe(0);
     expect(stampHit(50_000, false, 5).amount).toBe(9999);
   });
+
+  it('keeps its damage type and who dealt it, only when known (a sheet offers Absorb Elements by type)', () => {
+    expect(stampHit(6, false, 5, { type: 'fire', by: 'Goblin Boss' })).toEqual({ amount: 6, crit: false, at: 5, type: 'fire', by: 'Goblin Boss' });
+    expect(stampHit(6, false, 5, { type: '', by: undefined })).toEqual({ amount: 6, crit: false, at: 5 });
+  });
 });
