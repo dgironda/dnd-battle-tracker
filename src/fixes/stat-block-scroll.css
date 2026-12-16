@@ -517,7 +517,7 @@
 .statHover .heroStatAbility > div > div:nth-of-type(3n + 1),
 .statHover .monsterStatAbility > div > div:nth-of-type(odd) {
   grid-column: 1 / -1;
-  font-size: 0.84em;
+  font-size: max(12px, 0.84em);
   font-variant: small-caps;
   letter-spacing: 0.5px;
   font-weight: 700;
