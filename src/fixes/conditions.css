@@ -31,7 +31,7 @@
   /* Deliberately not scaled with the row: the type around them went up 1.42x
      and these read better small. 0.55em of the larger row is the size they
      were at 0.78em of the smaller one. */
-  font-size: 0.55em;
+  font-size: max(12px, 0.55em);
   line-height: 1.25;
   font-weight: 700;
   white-space: nowrap;
@@ -281,7 +281,7 @@
   background-color: rgba(150, 97, 45, 0.16);
   color: #5c3a17;
   font-family: 'Caudex', serif;
-  font-size: 0.48em;
+  font-size: max(12px, 0.48em);
   font-weight: 700;
   cursor: pointer;
 }
@@ -293,7 +293,7 @@
   background-color: #6b4824;
   color: #f6efe3;
   font-family: 'Caudex', serif;
-  font-size: 0.48em;
+  font-size: max(12px, 0.48em);
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.13s ease;
@@ -319,6 +319,10 @@
   color: FieldText;
 }
 
+/* A readable floor (Dec 11 UI/UX audit, U9): the picker, Done, the name box
+   and the first chips never go below 12px. Only the step-downs for a crowd of
+   conditions (3, 5, 7, 9 and more, above) go under it, so the last chip still fits. */
+
 /* --- naming one we don't ship ---------------------------------------------
    "New condition…" at the bottom of the list swaps the picker for a text box
    of the same shape: a chip waiting to be written in. It wears the picker's
@@ -336,7 +340,7 @@
   background-color: rgba(150, 97, 45, 0.3);
   color: #5c3a17;
   font-family: 'Caudex', serif;
-  font-size: 0.48em;
+  font-size: max(12px, 0.48em);
   font-weight: 700;
   line-height: 1.25;
 }

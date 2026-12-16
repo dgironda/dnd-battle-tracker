@@ -8,6 +8,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## In flight
 
+- 2026-12-16 · UI/UX type floor (branch claude/uiux-batch3): condition picker, chips and stat panel labels at 12px or more; crowded-condition step-downs still go smaller on purpose. Waiting on tests; needs a release.
 - UI/UX batch (tested, PR open): bestiary pp filled (monsters already in a roster keep their old 0), Share buttons renamed, Esc closes managers/stat panel from an empty box, turn-box hints. pp was pulled from a 5e.tools mirror: SRD monsters match the SRD exactly; non-SRD values come with the non-SRD bestiary (launch blocker). Needs a release.
 - 2026-12-12 · Monster Manager search keys (arrows, Enter, Esc, exact names): tested. Needs a release. A made-up name still adds at 0 HP / 0 AC on purpose.
 - `claude/dec8-initiative-typed` (untested, to the tests thread): the initiative table re-announces itself with the DM's own boxes (`typed`), so dmOS answers dmDM for them. Ships with dmOS batch 3; no bridge version bump (an optional field on the table event).
