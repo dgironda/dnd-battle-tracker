@@ -58,7 +58,7 @@ Files without a header comment show "(no header)": adding one is welcome.
 
 - `BattleLogDialog.tsx`: (no header)
 - `BattlePrompt.tsx`: Where each one gets added.
-- `BattleTracker.tsx`: What the right-hand side of the page is for, right now.
+- `BattleTracker.tsx`: Who dealt a hit, for its lastHit: whoever's turn it is, unless that's the one hit.
 - `CombatContext.tsx`: (no header)
 - `CombatantRow.tsx`: Build the Monster shape the hover card expects from a combatant row.
 - `ConditionMark.tsx`: (no header)

@@ -51,8 +51,10 @@ export interface Combatant {
    * The last hit taken, as dealt (before temp HP and 0), and when (ms). dmOS
    * passes it to a linked sheet with the vitals, so a hit on a hero already at
    * 0 still counts there as a failed death save (two on a crit). See stampHit.
+   * `type`: the damage type picked in the HP window; `by`: the name of the
+   * combatant whose turn it was, when not the one hit. Absent: not known.
    */
-  lastHit?: { amount: number; crit: boolean; at: number };
+  lastHit?: { amount: number; crit: boolean; at: number; type?: string; by?: string };
 
   /* A monster's printed limits (see utils/statBlocks.ts). Each counts what
      has been spent, so a combatant from before these existed, or one with no

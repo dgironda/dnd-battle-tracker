@@ -32,6 +32,9 @@ import { useHpWindow } from "./useHpWindow";
 import { EndBattleButton } from "./EndBattleButton";
 import { UndoButton } from "./UndoButton";
 
+/** Who dealt a hit, for its lastHit: whoever's turn it is, unless that's the one hit. Unknown outside a turn. */
+const hitBy = (active: Combatant | undefined, hit: Combatant): string | undefined => (active && active.id !== hit.id ? active.name : undefined);
+
 /**
  * What the right-hand side of the page is for, right now.
  *
@@ -371,8 +374,8 @@ const BattleTracker: React.FC = () => {
           onUpdateDeathSaves={(saves) => {
             patchCombatant(hpModalCombatant.id, { deathsaves: saves });
           }}
-          onHit={(amount, crit) => {
-            patchCombatant(hpModalCombatant.id, { lastHit: stampHit(amount, crit) });
+          onHit={(amount, crit, type) => {
+            patchCombatant(hpModalCombatant.id, { lastHit: stampHit(amount, crit, Date.now(), { type, by: hitBy(activeCombatant, hpModalCombatant) }) });
           }}
           onClose={() => closeHpWindow(handleNextTurn)}
         />
