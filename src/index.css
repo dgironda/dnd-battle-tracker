@@ -804,7 +804,7 @@ sup {
 }
 
 .heroStatACInit>div div:nth-of-type(odd) {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: bold;
   color: var(--color-hero-brdr1);
   text-transform: uppercase;
@@ -816,6 +816,7 @@ sup {
   color: var(--color-hero-fg1);
 }
 
+/* Stat panel labels: 12px at the least (Dec 11 UI/UX audit, U9). */
 .heroStatAbility {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -831,7 +832,7 @@ sup {
 }
 
 .heroStatAbility>div div:nth-of-type(3n + 1) {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: bold;
   color: var(--color-hero-brdr1);
   margin-bottom: 2px;
@@ -914,7 +915,7 @@ sup {
 }
 
 .monsterStatLink {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--color-monster-fg2);
   margin-top: 2px;
   font-style: italic;
@@ -946,13 +947,13 @@ sup {
   gap: .25rem;
   margin-bottom: .5rem;
   text-align: center;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .monsterStatAbility>div div:nth-of-type(odd) {
   font-weight: bold;
   color: var(--color-monster-brdr1);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .monsterStatAbility>div div:nth-of-type(even) {
