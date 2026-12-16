@@ -101,7 +101,11 @@ import { byInitiative, nextTurn, passTurn, readiedLapsing } from "./utils/turnOr
    carries it, since each campaign has its own monster library. */
 export const BRIDGE_VERSION = 12;
 
-/** Open to everyone, so dmOS can tell a stranger what it is. */
+/**
+ * Always answered, whatever `allowed` says. dmOS is free for everyone now
+ * (thacko, Dec 16), so by default every method is: only a stand-in `allowed`
+ * (the tests') refuses the rest.
+ */
 const OPEN_METHODS = new Set(["hello", "getSupporter"]);
 
 const NOT_A_SUPPORTER = "dmOS is for Simulacrum Technologies patrons. Sign in with Patreon to use it.";
@@ -114,7 +118,8 @@ function supporterState(fresh = false): Promise<SupporterState> {
   return supporter;
 }
 
-const isSupporter = async () => (await supporterState()).isSupporter;
+
+const everyone = () => Promise.resolve(true);
 
 type Params = Record<string, unknown>;
 
@@ -483,13 +488,15 @@ export function handleRequest(method: unknown, params: unknown): { result: unkno
 
 /**
  * Run one request from dmOS, waiting for it if it answers later
- * (getBestiary), and only for a supporter unless it's one of the open ones.
- * `allowed` is the supporter check; the tests stand it in.
+ * (getBestiary). dmOS's desktop is free (Dec 16): what costs money (hosting a
+ * campaign room, the cloud copy, portraits) is checked by dmOS's own server,
+ * so every method answers anyone. `allowed` is kept so a test can stand in a
+ * refusal for the non-open methods.
  */
 export async function answer(
   method: unknown,
   params: unknown,
-  allowed: () => Promise<boolean> = isSupporter,
+  allowed: () => Promise<boolean> = everyone,
 ): Promise<{ result: unknown } | { error: string }> {
   if (!OPEN_METHODS.has(String(method)) && !(await allowed())) return { error: NOT_A_SUPPORTER };
   const reply = handleRequest(method, params);

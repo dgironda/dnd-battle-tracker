@@ -373,7 +373,7 @@ describe('dmOS bridge: ending turns', () => {
   });
 });
 
-describe('dmOS bridge: patrons only', () => {
+describe('dmOS bridge: free for everyone (Dec 16)', () => {
   const yes = async () => true;
   const no = async () => false;
 
@@ -383,6 +383,10 @@ describe('dmOS bridge: patrons only', () => {
     });
     expect(await answer('hello', {}, no)).toHaveProperty('result');
     expect(await answer('getHeroes', { campaignId: 'default' }, yes)).toEqual({ result: [] });
+  });
+
+  it('answers anyone by default: what costs money is checked by dmOS, not here', async () => {
+    expect(await answer('getHeroes', { campaignId: 'default' })).toEqual({ result: [] });
   });
 });
 
