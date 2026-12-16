@@ -9,7 +9,7 @@ import { roundsHeld } from '../../utils/conditionRounds';
 import { useGlobalContext } from '../../hooks/optionsContext';
 import { useConditionTip } from './useConditionTip';
 import { conditionDescriptionsFor, useConditionRules } from '../../utils/conditionRules';
-import { isShortcut } from '../../utils/shortcuts';
+import { isEscapeToClose, isShortcut } from '../../utils/shortcuts';
 
 /**
  * What the hero and monster side-car stat panels have in common.
@@ -40,11 +40,11 @@ export function StatPanel({
 }) {
   const { rootRef, isOpen, close, toggle, onMouseEnter, onMouseLeave } = useStatPanel();
 
-  /* X closes it, unless somebody is typing. Driven through state: an older
+  /* X or Esc closes it, unless somebody is typing. Driven through state: an older
      version wrote inline styles onto the panel, which React overwrote on the
      next render. */
   const closeOnX = useCallback((event: KeyboardEvent) => {
-    if (isShortcut(event) && event.key.toLowerCase() === 'x') close();
+    if ((isShortcut(event) && event.key.toLowerCase() === 'x') || isEscapeToClose(event)) close();
   }, [close]);
 
   useEffect(() => {

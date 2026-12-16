@@ -246,6 +246,8 @@ export function HpChangeModal({
     if (e.key === 'Enter') {
       handleDamage(); // Default to damage on Enter
     } else if (e.key === 'Escape') {
+      // This box's own Escape: it doesn't also put away an open manager or stat panel.
+      e.stopPropagation();
       onClose();
     }
   };

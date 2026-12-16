@@ -314,7 +314,7 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
             <th>HP</th>
             <th>AC</th>
             <th title="Hidden from the party">Hiding</th>
-            <th title="Ready for the next battle">Ready</th>
+            <th title="Ticked monsters join the next battle">Ready</th>
             <th><span className="visuallyHidden">Actions</span></th>
           </tr>
         </thead>

@@ -146,6 +146,35 @@ describe("the stat panels", () => {
     expect(panel).not.toHaveClass("isOpen");
   });
 
+  it("Esc closes it too, also from an empty box, but not from one with something typed in it", () => {
+    render(providers(
+      <>
+        <input aria-label="A field" />
+        <HeroStatBlockHover hero={hero}>
+          <span>Gerwin name</span>
+        </HeroStatBlockHover>
+      </>,
+    ));
+    const trigger = screen.getByText("Gerwin name");
+    const panel = panelOf(trigger);
+    const field = screen.getByLabelText("A field") as HTMLInputElement;
+
+    fireEvent.click(trigger);
+    fireEvent.change(field, { target: { value: "half a note" } });
+    fireEvent.keyDown(field, { key: "Escape" });
+    expect(panel).toHaveClass("isOpen");
+    fireEvent.keyDown(document.body, { key: "Escape", shiftKey: true });
+    expect(panel).toHaveClass("isOpen");
+
+    fireEvent.change(field, { target: { value: "" } });
+    fireEvent.keyDown(field, { key: "Escape" });
+    expect(panel).not.toHaveClass("isOpen");
+
+    fireEvent.click(trigger);
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(panel).not.toHaveClass("isOpen");
+  });
+
   it("closes from its own X button", () => {
     render(providers(
       <MonsterStatBlockHover monster={monster()} updateCombatant={() => {}}>

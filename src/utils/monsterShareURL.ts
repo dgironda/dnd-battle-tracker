@@ -39,7 +39,7 @@ export async function shareEncounter(
   }
 
   const name = await promptDialog("What do you want to call this encounter?", {
-    title: "Share encounter",
+    title: "Send these monsters to a DM",
     placeholder: "Goblin Ambush",
     initial: options.suggestedName ?? "",
     maxLength: MAX_ENCOUNTER_NAME,

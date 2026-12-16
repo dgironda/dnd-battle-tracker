@@ -313,9 +313,9 @@ const BattleTracker: React.FC = () => {
                 <th role="columnheader" className="thFirst" title="Hero/Monster Name">Name</th>
                 <th role="columnheader" className="thMiddle" title="Initiative, either input or rolled">Initiative</th>
                 <th role="columnheader" className="thMiddle" title="Current HP / Maximum HP">HP</th>
-                <th role="columnheader" className="thMiddle" title="Check if this combatant is using, passing, or holding their action">Action<sup className="colKey" data-key="a">(a)</sup></th>
-                <th role="columnheader" className="thMiddle" title="Check if this combatant is using or passing their bonus action">Bonus<sup className="colKey" data-key="s">(s)</sup></th>
-                <th role="columnheader" className="thMiddle" title="Check if this combatant is using or passing their movement">Move<sup className="colKey" data-key="d">(d)</sup></th>
+                <th role="columnheader" className="thMiddle" title="Tick when they use, pass or hold their action (key A). Ticking Action, Bonus and Move ends the turn.">Action<sup className="colKey" data-key="a">(a)</sup></th>
+                <th role="columnheader" className="thMiddle" title="Tick when they use or pass their bonus action (key S). Ticking Action, Bonus and Move ends the turn.">Bonus<sup className="colKey" data-key="s">(s)</sup></th>
+                <th role="columnheader" className="thMiddle" title="Tick when they use or pass their move (key D). Ticking Action, Bonus and Move ends the turn.">Move<sup className="colKey" data-key="d">(d)</sup></th>
                 <th role="columnheader" className="thMiddle" title="Check if this combatant has used their reaction, resets on their next turn">Reaction</th>
                 <th role="columnheader" className="thLast" title="Input any conditions as they come up, hover over their name for a reminder of the effects.">Conditions</th>
               </tr>

@@ -87,7 +87,7 @@ describe("sharing the battle with players", () => {
 
   it("copies a player link, connects to the room and proves the key", async () => {
     renderManager();
-    fireEvent.click(await screen.findByRole("button", { name: "Share encounter with players" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Link for your players" }));
 
     await waitFor(() => expect(clipboard).toHaveBeenCalledTimes(1));
     const code = storage.getItem("playerRoomCode");
@@ -111,7 +111,7 @@ describe("sharing the battle with players", () => {
 
   it("pressed again, copies the same link rather than opening a second room", async () => {
     renderManager();
-    const button = await screen.findByRole("button", { name: "Share encounter with players" });
+    const button = await screen.findByRole("button", { name: "Link for your players" });
     fireEvent.click(button);
     await waitFor(() => expect(clipboard).toHaveBeenCalledTimes(1));
     fireEvent.click(button);
@@ -123,7 +123,7 @@ describe("sharing the battle with players", () => {
 
   it("stopping tells the room and forgets the link", async () => {
     renderManager();
-    fireEvent.click(await screen.findByRole("button", { name: "Share encounter with players" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Link for your players" }));
     await waitFor(() => expect(socket()).toBeDefined());
     act(() => {
       socket().readyState = 1;
@@ -146,7 +146,7 @@ describe("sharing the battle with players", () => {
     vi.stubGlobal("prompt", prompt);
     renderManager();
 
-    fireEvent.click(await screen.findByRole("button", { name: "Share encounter with players" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Link for your players" }));
     await waitFor(() => expect(prompt).toHaveBeenCalled());
     const code = storage.getItem("playerRoomCode");
     expect(prompt).toHaveBeenCalledWith(expect.any(String), `${window.location.origin}/play/${code}`);

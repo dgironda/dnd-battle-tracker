@@ -120,7 +120,7 @@ export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
 
         <h3>If you share a battle with your players</h3>
         <p>
-          <em>Share encounter with players</em> sends what your players&apos; page
+          <em>Link for your players</em> sends what your players&apos; page
           shows to our server: each combatant&apos;s name, place in the turn order,
           conditions and a rough band for how hurt they look. Never hit point
           numbers, armour class, stats or notes, and nothing at all about a monster
