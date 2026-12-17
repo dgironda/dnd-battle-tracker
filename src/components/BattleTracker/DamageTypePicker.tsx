@@ -18,8 +18,8 @@ import {
 } from '../../utils/statBlocks';
 
 /** How a hit landed, as the hero's sheet reads it (dmOS protocol's HitKind). */
-export const HIT_KINDS = ['attack', 'save', 'effect'] as const;
-export type HitKind = (typeof HIT_KINDS)[number];
+const HIT_KINDS = ['attack', 'save', 'effect'] as const;
+type HitKind = (typeof HIT_KINDS)[number];
 const KIND_WORDS: Record<HitKind, string> = { attack: 'Attack roll', save: 'Saving throw', effect: 'Other' };
 
 export function useDamageType(combatant: Combatant, typedAmount: string) {
