@@ -54,7 +54,9 @@ export interface Combatant {
    * `type`: the damage type picked in the HP window; `by`: the name of the
    * combatant whose turn it was, when not the one hit. Absent: not known.
    */
-  lastHit?: { amount: number; crit: boolean; at: number; type?: string; by?: string };
+  lastHit?: { amount: number; crit: boolean; at: number; type?: string; by?: string; kind?: 'attack' | 'save' | 'effect' };
+  /** A linked druid's Wild Shape, put here by dmOS from their sheet: the beast's name, AC and (2014) its own hit points. */
+  form?: { name: string; ac: number; hp: number | null; maxHp: number | null };
 
   /* A monster's printed limits (see utils/statBlocks.ts). Each counts what
      has been spent, so a combatant from before these existed, or one with no

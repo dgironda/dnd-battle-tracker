@@ -374,8 +374,8 @@ const BattleTracker: React.FC = () => {
           onUpdateDeathSaves={(saves) => {
             patchCombatant(hpModalCombatant.id, { deathsaves: saves });
           }}
-          onHit={(amount, crit, type) => {
-            patchCombatant(hpModalCombatant.id, { lastHit: stampHit(amount, crit, Date.now(), { type, by: hitBy(activeCombatant, hpModalCombatant) }) });
+          onHit={(amount, crit, type, kind) => {
+            patchCombatant(hpModalCombatant.id, { lastHit: stampHit(amount, crit, Date.now(), { type, kind, by: hitBy(activeCombatant, hpModalCombatant) }) });
           }}
           onClose={() => closeHpWindow(handleNextTurn)}
         />

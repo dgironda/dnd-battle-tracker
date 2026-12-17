@@ -528,6 +528,16 @@
   flex: 0 0 auto;
 }
 
+/* A druid's Wild Shape under their own HP (CombatantRow): the beast that's hit first. */
+#battleTracker .combatantHP .hpForm {
+  display: block;
+  flex-basis: 100%;
+  font-size: 0.75em;
+  line-height: 1.1;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
 #battleTracker .combatantHP .hpHeart {
   height: 0.95em;
   width: auto;

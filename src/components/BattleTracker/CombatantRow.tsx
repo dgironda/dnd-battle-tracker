@@ -230,6 +230,14 @@ export function CombatantRow({
             {combatant.currHp} / {combatant.maxHp}
           </span>
           <img src={HeartIcon} alt="" aria-hidden="true" className="hpHeart" />
+          {/* A linked druid in Wild Shape (full battle item 6): the beast, whose own hit points a hit takes first on their sheet. */}
+          {combatant.form && (
+            <span className="hpForm" title={`In Wild Shape: ${combatant.form.name}, AC ${combatant.form.ac}. A hit comes off the beast first.`}>
+              🐾 {combatant.form.name}
+              {combatant.form.hp !== null && combatant.form.maxHp !== null && ` ${combatant.form.hp} / ${combatant.form.maxHp}`}
+              {` · AC ${combatant.form.ac}`}
+            </span>
+          )}
         </button>
       </td>
 

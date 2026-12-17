@@ -8,6 +8,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## In flight
 
+- 2026-12-16 · Full battle playthrough (claude/full-battle-tests): tested, PR open, awaiting the battle playthrough replay, then merge. The HP window asks a hero's hit kind (attack, save, other); a druid's Wild Shape beast shows on their row. Release after the rooms Worker and dmOS, before Sheets.
 - 2026-12-16 · Battle pass 2 tested (PR from claude/battle-pass2-tests), not merged: lastHit keeps type and by (whose turn); the HP window's damage-type picker now shows for heroes too. No bridge bump. Release after the rooms Worker and dmOS, before Sheets.
 - 2026-12-16 · Bridge answers everyone + 12px type floor: merged, not released. Release with dmOS's free desktop (Pages Functions too). Condition chips at 12px not seen on screen.
 - UI/UX batch (tested, PR open): bestiary pp filled (monsters already in a roster keep their old 0), Share buttons renamed, Esc closes managers/stat panel from an empty box, turn-box hints. pp was pulled from a 5e.tools mirror: SRD monsters match the SRD exactly; non-SRD values come with the non-SRD bestiary (launch blocker). Needs a release.
