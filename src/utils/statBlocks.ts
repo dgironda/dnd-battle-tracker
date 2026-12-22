@@ -98,7 +98,7 @@ function cachedStatBlock(edition: Edition, key: string): StatBlock | null | unde
   return book ? book[key] ?? null : undefined;
 }
 
-async function getStatBlock(edition: Edition, key: string): Promise<StatBlock | null> {
+export async function getStatBlock(edition: Edition, key: string): Promise<StatBlock | null> {
   return (await loadBook(edition))[key] ?? null;
 }
 
