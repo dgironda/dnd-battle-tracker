@@ -8,6 +8,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## In flight
 
+- 2026-12-22 · Rules quick wins (`claude/rules-quick-wins-tests`): bridge v13, getStatBlocks for dmOS's prompts. Tested, not merged. Release this before dmOS deploys (an older bridge only means dmOS shows no stat block help).
 - 2026-12-17 · Full battle playthrough: live. The HP window's hit kind not yet clicked end to end in a real fight.
 - 2026-12-16 · Battle pass 2 tested (PR from claude/battle-pass2-tests), not merged: lastHit keeps type and by (whose turn); the HP window's damage-type picker now shows for heroes too. No bridge bump. Release after the rooms Worker and dmOS, before Sheets.
 - 2026-12-16 · Bridge answers everyone + 12px type floor: merged, not released. Release with dmOS's free desktop (Pages Functions too). Condition chips at 12px not seen on screen.

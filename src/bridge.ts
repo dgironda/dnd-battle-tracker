@@ -85,6 +85,7 @@ import {
   storeCampaignMonsters,
   type CampaignPart,
 } from "./utils/LocalStorage";
+import { getStatBlock, statBlockKey, type StatBlock } from "./utils/statBlocks";
 import { putRolls, readRollsParam, readTable, TABLE_KEY } from "./utils/initiativeCall";
 import { planMonsterNames } from "./utils/monsterNaming";
 import { fetchSupporterState, type SupporterState } from "./utils/patreonSession";
@@ -99,7 +100,8 @@ import { byInitiative, nextTurn, passTurn, readiedLapsing } from "./utils/turnOr
  */
 /* v12: getMonsters and addMonsters take a campaignId, and monstersChanged
    carries it, since each campaign has its own monster library. */
-export const BRIDGE_VERSION = 12;
+/* v13: getStatBlocks. */
+export const BRIDGE_VERSION = 13;
 
 /**
  * Always answered, whatever `allowed` says. dmOS is free for everyone now
@@ -172,6 +174,20 @@ function settingsEdition(): Edition {
     return settings?.version === "twentyTwentyFour" ? "2024" : "2014";
   } catch {
     return "2014";
+  }
+}
+
+/** The most monsters one getStatBlocks answers for: far past any fight. */
+const MAX_BLOCKS = 100;
+
+/** One monster's printed block, found as its stat panel finds it; null for one the SRD doesn't have, or that can't be read. */
+async function blockFor(monster: unknown): Promise<StatBlock | null> {
+  const m = (monster ?? {}) as Params;
+  try {
+    const { edition, key } = statBlockKey(text(m.link, 500), text(m.name, 80), settingsEdition());
+    return await getStatBlock(edition, key);
+  } catch {
+    return null;
   }
 }
 
@@ -402,6 +418,16 @@ const METHODS: Record<string, (params: Params) => unknown> = {
     const edition: Edition = params.edition === "2014" || params.edition === "2024" ? params.edition : settingsEdition();
     const monsters = (await BESTIARIES[edition]()).default;
     return { edition, settingsEdition: settingsEdition(), monsters };
+  },
+
+  /**
+   * The printed stat blocks (saves, traits, resistances) for `monsters:
+   * [{ name, link }]`, at most 100, in the order asked: null for a monster
+   * without one (only the SRD's have them).
+   */
+  getStatBlocks: (params) => {
+    if (!Array.isArray(params.monsters)) throw new Error("monsters must be a list of names and links.");
+    return Promise.all(params.monsters.slice(0, MAX_BLOCKS).map(blockFor));
   },
 
   /**

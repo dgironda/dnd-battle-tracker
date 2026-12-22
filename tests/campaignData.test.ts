@@ -243,11 +243,21 @@ describe('the initiative paper', () => {
 });
 
 describe('the bridge', () => {
-  it("is version 12 (each campaign's own monster library), and still no longer hands out a Battle Link URL", () => {
-    expect(BRIDGE_VERSION).toBe(12);
+  it('is version 13 (getStatBlocks), and still no longer hands out a Battle Link URL', () => {
+    expect(BRIDGE_VERSION).toBe(13);
     expect(handleRequest('getFightPaper', { campaignId: 'ember-keep' })).toEqual({
       error: 'Unknown method getFightPaper.',
     });
+  });
+
+  it("answers each monster's stat block in the order asked, null for one it has none for", async () => {
+    const { result } = handleRequest('getStatBlocks', {
+      monsters: [{ name: 'Snarl', link: 'https://5e.tools/bestiary.html#goblin_mm' }, { name: 'Homebrew', link: '' }, null, { name: 'x', link: 'https://5e.tools/bestiary.html#%_mm' }, { name: 'y', link: 'https://5e.tools/bestiary.html#adult%20red%20dragon_mm' }],
+    }) as { result: Promise<({ legendaryResist?: number; saves?: string } | null)[]> };
+    const blocks = await result;
+    expect(blocks.map((b) => b && (b.legendaryResist ?? 0))).toEqual([0, null, null, null, 3]);
+    expect(blocks[4]!.saves).toContain('Dex +6');
+    expect(handleRequest('getStatBlocks', {})).toMatchObject({ error: expect.stringContaining('list') });
   });
 
   it('reads, writes and draws through its methods', () => {
