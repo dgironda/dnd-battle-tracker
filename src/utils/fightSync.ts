@@ -8,7 +8,15 @@
  * (BattleSync), and every other tracker takes it from there: the latest edit
  * wins. dmOS's bridge announces its changes the same way.
  */
-import { currentCampaignId, STORAGE_KEYS, storeCampaignBattleSync, type BattleSync } from "./LocalStorage";
+import {
+  currentCampaignId,
+  STORAGE_KEYS,
+  storeBattleLog,
+  storeCampaignBattleSync,
+  storeCombatants,
+  storeTurnIndex,
+  type BattleSync,
+} from "./LocalStorage";
 
 type Listener = (sync: BattleSync) => void;
 const listeners = new Set<Listener>();
@@ -33,6 +41,13 @@ function readStored(): BattleSync | null {
   }
 }
 
+/**
+ * Two trackers changed at the same moment pass each other's news: taking both
+ * would swap their fights over. So the one that spoke last keeps its own. Only
+ * for a moment, so a computer's clock set back doesn't stop them listening.
+ */
+const crossed = (sync: BattleSync): boolean => sync.at < lastAt && lastAt - sync.at < 1000;
+
 function hear(sync: BattleSync): void {
   lastAt = sync.at;
   for (const listener of listeners) listener(sync);
@@ -44,7 +59,7 @@ function onStorage(e: StorageEvent): void {
      it, or save the old boxes back. */
   if (e.key !== STORAGE_KEYS.battleSync) return;
   const sync = parse(e.newValue);
-  if (sync) hear(sync);
+  if (sync && !crossed(sync)) hear(sync);
 }
 
 /** A tab the browser had put to sleep isn't told what it missed, so it looks when it comes back. */
@@ -72,9 +87,15 @@ export function onFightFromElsewhere(listener: Listener): () => void {
   };
 }
 
-/** Announce the fight as this tracker has just saved it. */
-export function announceFight(): void {
+/**
+ * Announce this tracker's fight. It's saved again first: another tracker may
+ * have saved its own since, and the one announced must be the one shown here.
+ */
+export function announceFight({ combatants, turnIndex, round, log }: Pick<BattleSync, "combatants" | "turnIndex" | "round" | "log">): void {
   try {
+    storeTurnIndex(turnIndex);
+    storeCombatants(combatants, round);
+    storeBattleLog(log);
     storeCampaignBattleSync(currentCampaignId(), "tracker");
     lastAt = readStored()?.at ?? lastAt;
   } catch (error) {

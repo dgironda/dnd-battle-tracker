@@ -24,7 +24,9 @@ const contentOf = ({ combatants, turnIndex, round, log }: SharedFight) =>
  * elsewhere to `take`.
  *
  * `heard`: the fight shown came from elsewhere and is untouched, so it's saved
- * already. Saving it again here could land on top of the next change.
+ * already. Saving it again here could land on top of the next change. Unless a
+ * change made here hadn't been announced yet: that one was saved, maybe over
+ * the fight just heard, so the heard one is saved again.
  *
  * `following`: it came from another tracker, which is the one to finish what
  * its change began. If both passed the turn on, it would pass while the other
@@ -36,10 +38,12 @@ export function useSharedFight(
   take: (fight: SharedFight) => void,
 ): { heard: boolean; following: boolean } {
   const { combatants, turnIndex, round, log } = now;
-  const [last, setLast] = useState<(SharedFight & { from?: "tracker" }) | null>(null);
+  const [last, setLast] = useState<(SharedFight & { from?: "tracker"; overOurs: boolean }) | null>(null);
   /** The fight as last announced or heard, by content, so hearing one isn't a change to announce. */
   const known = useRef<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  /** The change `timer` is waiting to announce. */
+  const waiting = useRef(now);
 
   useEffect(
     () =>
@@ -51,7 +55,7 @@ export function useSharedFight(
           log: sync.log,
         };
         known.current = contentOf(fight);
-        setLast({ ...fight, from: sync.from });
+        setLast({ ...fight, from: sync.from, overOurs: timer.current !== undefined });
         take(fight);
       }),
     [take],
@@ -64,10 +68,11 @@ export function useSharedFight(
     clearTimeout(timer.current);
     timer.current = undefined;
     if (content === known.current) return;
+    waiting.current = { combatants, turnIndex, round, log };
     timer.current = setTimeout(() => {
       timer.current = undefined;
       known.current = content;
-      announceFight();
+      announceFight(waiting.current);
     }, SETTLE_MS);
   }, [combatants, turnIndex, round, log]);
 
@@ -77,7 +82,7 @@ export function useSharedFight(
       if (timer.current === undefined) return;
       clearTimeout(timer.current);
       timer.current = undefined;
-      announceFight();
+      announceFight(waiting.current);
     };
     window.addEventListener("pagehide", flush);
     return () => {
@@ -86,11 +91,11 @@ export function useSharedFight(
     };
   }, []);
 
-  const heard =
+  const shown =
     last !== null &&
     last.combatants === combatants &&
     last.turnIndex === turnIndex &&
     last.round === round &&
     last.log === log;
-  return { heard, following: heard && last.from === "tracker" };
+  return { heard: shown && !last.overOurs, following: shown && last.from === "tracker" };
 }
