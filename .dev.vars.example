@@ -26,5 +26,6 @@ PATREON_CAMPAIGN_ID=
 # who make the tracker. Needed for the campaign's own creator account, which has
 # no pledge to itself and so never passes the check. Comma-separated. Not a
 # secret: sign in, open /api/patreon/session, and it is the number in personId
-# (the "patreon:" prefix may be left on).
+# (the "patreon:" prefix may be left on). Only the owners need to go here:
+# everyone else is added and removed at dmos.simulacrumtechnologies.com/dashboard.
 PATREON_TEAM_USER_IDS=

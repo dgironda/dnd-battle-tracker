@@ -174,29 +174,29 @@ suite("who counts as a patron", () => {
 suite("who else gets the perks", () => {
   const creator = { userId: "4471239", isSupporter: false };
 
-  it("lets a team member in without a pledge", () => {
-    expect(countsAsSupporter(creator, { PATREON_TEAM_USER_IDS: "4471239" })).toBe(true);
+  it("lets a team member in without a pledge", async () => {
+    expect(await countsAsSupporter(creator, { PATREON_TEAM_USER_IDS: "4471239" })).toBe(true);
   });
 
-  it("reads a list the way people will type it", () => {
+  it("reads a list the way people will type it", async () => {
     /* Spaces after the commas, and ids pasted straight out of
        /api/patreon/session with their prefix still on. */
-    expect(countsAsSupporter(creator, { PATREON_TEAM_USER_IDS: "10, patreon:4471239 ,22" })).toBe(true);
+    expect(await countsAsSupporter(creator, { PATREON_TEAM_USER_IDS: "10, patreon:4471239 ,22" })).toBe(true);
   });
 
-  it("still asks everybody else for a pledge", () => {
+  it("still asks everybody else for a pledge", async () => {
     const stranger = { userId: "555", isSupporter: false };
-    expect(countsAsSupporter(stranger, { PATREON_TEAM_USER_IDS: "4471239" })).toBe(false);
-    expect(countsAsSupporter(stranger, {})).toBe(false);
+    expect(await countsAsSupporter(stranger, { PATREON_TEAM_USER_IDS: "4471239" })).toBe(false);
+    expect(await countsAsSupporter(stranger, {})).toBe(false);
     /* An empty entry must not match an empty id. */
-    expect(countsAsSupporter({ userId: "", isSupporter: false }, { PATREON_TEAM_USER_IDS: "1,,2" })).toBe(false);
+    expect(await countsAsSupporter({ userId: "", isSupporter: false }, { PATREON_TEAM_USER_IDS: "1,,2" })).toBe(false);
   });
 
-  it("does not match part of an id", () => {
-    expect(countsAsSupporter(creator, { PATREON_TEAM_USER_IDS: "447123" })).toBe(false);
+  it("does not match part of an id", async () => {
+    expect(await countsAsSupporter(creator, { PATREON_TEAM_USER_IDS: "447123" })).toBe(false);
   });
 
-  it("changes nothing for a patron", () => {
-    expect(countsAsSupporter({ userId: "555", isSupporter: true }, {})).toBe(true);
+  it("changes nothing for a patron", async () => {
+    expect(await countsAsSupporter({ userId: "555", isSupporter: true }, {})).toBe(true);
   });
 });
