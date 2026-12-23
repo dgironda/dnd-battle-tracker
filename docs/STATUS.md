@@ -8,7 +8,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## In flight
 
-- 2026-12-23 · Safari drew the Hero and Monster Manager banners at a third of their size: fixed (#35), tested in Chromium, waiting to merge; then needs a release. Look at it once in Safari.
+- 2026-12-23 · Safari drew the Hero and Monster Manager banners at a third of their size, and no About button in a tall window: fixed (#35), tested in Chromium, waiting to merge; then needs a release. Look at it once in Safari.
 - 2026-12-23 · Button pass (#34): dmOS-era buttons in the drawn style, round focus rings, Copy to campaign opens at the click. Merged, needs a release. Not tried in Safari or Firefox.
 - 2026-12-22 · Rules quick wins: merged (#33), bridge v13. Release this before dmOS deploys (with an older bridge dmOS only shows no stat block help).
 - 2026-12-16 · Battle pass 2 tested (PR from claude/battle-pass2-tests), not merged: lastHit keeps type and by (whose turn); the HP window's damage-type picker now shows for heroes too. No bridge bump. Release after the rooms Worker and dmOS, before Sheets.
