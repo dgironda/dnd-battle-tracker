@@ -8,9 +8,8 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## In flight
 
-- 2026-12-23 · Button pass (`claude/project-thread-f7tm1x`): dmOS-era buttons in the drawn style, round focus rings, Copy to campaign opens at the click. Seen in Chromium only, not Safari or Firefox. Needs a release.
-- 2026-12-22 · Rules quick wins (`claude/rules-quick-wins-tests`): bridge v13, getStatBlocks for dmOS's prompts. Tested, not merged. Release this before dmOS deploys (an older bridge only means dmOS shows no stat block help).
-- 2026-12-17 · Full battle playthrough: live. The HP window's hit kind not yet clicked end to end in a real fight.
+- 2026-12-23 · Button pass (#34): dmOS-era buttons in the drawn style, round focus rings, Copy to campaign opens at the click. Tested, waiting to merge; then needs a release. Not tried in Safari or Firefox.
+- 2026-12-22 · Rules quick wins: merged (#33), bridge v13. Release this before dmOS deploys (with an older bridge dmOS only shows no stat block help).
 - 2026-12-16 · Battle pass 2 tested (PR from claude/battle-pass2-tests), not merged: lastHit keeps type and by (whose turn); the HP window's damage-type picker now shows for heroes too. No bridge bump. Release after the rooms Worker and dmOS, before Sheets.
 - 2026-12-16 · Bridge answers everyone + 12px type floor: merged, not released. Release with dmOS's free desktop (Pages Functions too). Condition chips at 12px not seen on screen.
 - UI/UX batch (tested, PR open): bestiary pp filled (monsters already in a roster keep their old 0), Share buttons renamed, Esc closes managers/stat panel from an empty box, turn-box hints. pp was pulled from a 5e.tools mirror: SRD monsters match the SRD exactly; non-SRD values come with the non-SRD bestiary (launch blocker). Needs a release.

@@ -43,12 +43,17 @@ export function CopyToCampaignMenu({
     const away = (e: MouseEvent) => {
       if (!ref.current?.contains(e.target as Node)) onClose();
     };
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    // Taken before the manager hears it, or Esc would shut that as well.
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      onClose();
+    };
     document.addEventListener('mousedown', away);
-    document.addEventListener('keydown', esc);
+    document.addEventListener('keydown', esc, true);
     return () => {
       document.removeEventListener('mousedown', away);
-      document.removeEventListener('keydown', esc);
+      document.removeEventListener('keydown', esc, true);
     };
   }, [onClose]);
 
