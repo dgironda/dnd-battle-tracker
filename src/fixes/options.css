@@ -104,10 +104,7 @@
 }
 
 #options li > button:hover,
-#options li > button:focus-visible,
-.editBattleDone:focus-visible,
-.editBattleClear:focus-visible,
-#buttonEditBattle:focus-visible {
+#options li > button:focus-visible {
   background-color: rgba(107, 72, 36, 0.3);
   filter: none;
 }

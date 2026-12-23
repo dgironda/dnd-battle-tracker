@@ -76,7 +76,7 @@ Files without a header comment show "(no header)": adding one is welcome.
 - `PrintedStatBlock.tsx`: The rest of an SRD monster's stat block, laid out like the printed page: the details line, then traits, actions, bonus actions, reactions and legendary actions.
 - `RoundNumber.tsx`: (no header)
 - `StatPanel.tsx`: What the hero and monster side-car stat panels have in common.
-- `UndoButton.tsx`: The eraser by the round number: one step back for the last change to the fight, and Ctrl+Z (Cmd+Z) does the same whenever no text field has focus.
+- `UndoButton.tsx`: Undo, by the round number: one step back for the last change to the fight, and Ctrl+Z (Cmd+Z) does the same whenever no text field has focus.
 - `statValues.ts`: Reading values off a hero or monster for the side-car stat panels (see StatPanel.tsx).
 - `useCombatantEdits.ts`: (no header)
 - `useConditionReminder.ts`: The condition reminder: a card that comes up for whoever's turn it is, when they have any conditions on them.

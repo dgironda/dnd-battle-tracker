@@ -18,14 +18,15 @@
 /* The round and the timer keep the middle; this sits out at the end of the
    line so it reads as a tool rather than as part of the readout.
 
-   It takes the CUTOUT art rather than the rounded one every other button in
-   the app uses: it is the only drawn button that sits on the bare page instead
-   of inside a panel, and the notched shape tells it apart. The art carries its
+   The buttons on this row take the CUTOUT art rather than the rounded one the
+   panels use: they are the only drawn buttons that sit on the bare page, and
+   the notched shape tells them apart. The art carries its
    own ground, so it reads on the dark paper as well as the light ones with
    nothing theme-specific here. */
-/* Both buttons on the round row take the same size. The row's own type is
+/* The buttons on the round row all take the same size. The row's own type is
    large (it is the round number and the timer), and a button set at that size
    is a slab — 0.72em brings them back to a control. */
+#buttonUndo,
 #buttonEditBattle,
 #buttonBattleLog {
   --btn-h: 2em;

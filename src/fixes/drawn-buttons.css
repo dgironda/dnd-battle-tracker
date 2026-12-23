@@ -82,7 +82,9 @@
   border-image-slice: var(--btn-slice-y) var(--btn-slice-x) fill;
   border-image-width: var(--btn-edge-y) var(--btn-edge-x);
   border-image-repeat: stretch;
-  border-radius: 0;
+  /* Nothing is clipped by this: it is only the shape the focus ring follows.
+     Square, the ring read as a box behind a round button. */
+  border-radius: var(--btn-edge-y);
 
   background: none;
   background-color: transparent;
@@ -115,6 +117,7 @@
   --btn-slice-y: 25%;
   --btn-edge-x: calc(var(--btn-h) * 36 / 120);
   --btn-edge-y: calc(var(--btn-h) * 30 / 120);
+  border-radius: 0.15em;
 }
 
 .drawnBtn.isRed,
@@ -136,6 +139,18 @@
   --btn-ink: #23301a;
 }
 
+/* The focus ring takes the button's ink, which works on a panel; a red one's
+   ink is cream, and disappears there. The buttons on the bare page take the
+   page's own ring, which suits the light papers and the dark one. */
+.drawnBtn.isRed,
+.hpChangeModalDmgButton,
+.btn-delete,
+.editBattleClear { --btn-ring: var(--panel-ink, currentColor); }
+#buttonEndBattle,
+#buttonUndo,
+#buttonEditBattle,
+#buttonBattleLog { --btn-ring: var(--color-chk2); }
+
 /* The cutout art is a separate set of files, so a cutout button has to name
    its colour again rather than inheriting the rounded one. */
 .drawnBtn.isCutout.isRed { --btn-art: url('../assets/draftsvgs_v2/button_cutout-red-med.svg'); }
@@ -144,7 +159,8 @@
 #buttonEditBattle { --btn-art: url('../assets/draftsvgs_v2/button_cutout-green-med.svg'); }
 .drawnBtn.isCutout.isBeige,
 #inputImportData,
-#buttonMonsterShareURL { --btn-art: url('../assets/draftsvgs_v2/button_cutout-beige-med.svg'); }
+#buttonMonsterShareURL,
+#buttonBattleLog { --btn-art: url('../assets/draftsvgs_v2/button_cutout-beige-med.svg'); }
 
 /* `button:hover { filter: brightness(130%) }` in index.css washes the drawn
    art out — the red goes pink and the beige goes white — so the hover is a
@@ -167,6 +183,7 @@
 #options li > button:hover,
 .editBattleDone:hover,
 .editBattleClear:hover,
+#buttonBattleLog:hover,
 #buttonEditBattle:hover {
   filter: brightness(1.07) saturate(1.05);
   transform: translateY(-1px);
@@ -192,6 +209,7 @@
 #options li > button:active,
 .editBattleDone:active,
 .editBattleClear:active,
+#buttonBattleLog:active,
 #buttonEditBattle:active {
   filter: brightness(0.94);
   transform: translateY(1px);
@@ -212,8 +230,13 @@
 #buttonDownloadData:focus-visible,
 #inputImportData:focus-visible,
 #buttonMonsterShareURL:focus-visible,
-#options li > button:focus-visible {
-  outline: 2px solid currentColor;
+#options li > button:focus-visible,
+.editBattleDone:focus-visible,
+.editBattleClear:focus-visible,
+#buttonBattleLog:focus-visible,
+#buttonEditBattle:focus-visible {
+  background: none;
+  outline: 2px solid var(--btn-ring, currentColor);
   outline-offset: 3px;
   filter: brightness(1.07) saturate(1.05);
 }
@@ -245,6 +268,7 @@
   #options li > button,
   .editBattleDone,
   .editBattleClear,
+  #buttonBattleLog,
   #buttonEditBattle {
     transition: none;
     transform: none !important;

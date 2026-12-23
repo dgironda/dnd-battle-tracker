@@ -14,7 +14,7 @@ export function EndBattleButton({ onEnd }: { onEnd: () => void }) {
   const confirmEnd = async () => {
     const typed = await promptDialog("Type END to end the current battle.", {
       title: "End the battle",
-      tone: "warning",
+      tone: "danger",
       confirmLabel: "End Battle",
       placeholder: "END",
       maxLength: 10,

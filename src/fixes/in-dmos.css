@@ -18,3 +18,11 @@
     grid-template-columns: 3.7rem auto minmax(0, 1fr);
   }
 }
+
+/* In a tall dmOS window the three battle buttons stack up into the corner the
+   campaign's name sits in, so they start below it. */
+@media (orientation: portrait) {
+  :root[data-host="dmos"] .roundActions {
+    margin-top: 1.7rem;
+  }
+}
