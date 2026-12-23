@@ -1212,11 +1212,12 @@ sup {
   }
   #heroManagerButton {
     grid-area: hmbutt;
-    max-height: fit-content;
+    /* No `max-height: fit-content` here, or on the monster button below: these
+       are sized by aspect-ratio (gfx.css), and Safari takes fit-content as the
+       height of the text inside, which drew both at a third of their size. */
   }
   #monsterManagerButton {
     grid-area: mmbutt;
-    max-height: fit-content;
     /* Was 2rem, which set the monster scroll apart from the battle sign for no
        reason — they are siblings in the same list — and cost the rail 20px it
        does not have on a short screen. */
@@ -1405,7 +1406,8 @@ sup {
   }
   #aboutButton {
     grid-area: about;
-    max-height: fit-content;
+    /* No `max-height: fit-content` (see #heroManagerButton): its label is in the
+       art, so Safari made it nothing tall, and it vanished. */
     width: fit-content;
     font-size: 1rem;
     padding-left: .2rem;

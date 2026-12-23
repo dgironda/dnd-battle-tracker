@@ -244,4 +244,29 @@ describe('turn order', () => {
     expect(box('to-a', 'reaction').checked).toBe(false);
     expect(whoseTurn()).toContain('Brannoc');
   });
+
+  it("opens no condition reminder over a dying hero's death save, and the next one's once that window is clicked away", async () => {
+    const settings = JSON.parse(localStorage.getItem('appSettings')!);
+    localStorage.setItem('appSettings', JSON.stringify({ ...settings, conditionReminderOn: true }));
+    const dying: Combatant = { ...BRANNOC, type: 'hero', currHp: 0, conditions: ['Death Saves', 'Unconscious'] };
+    localStorage.setItem('storedCombatants', JSON.stringify([ALDRIC, dying, { ...CRESSA, conditions: ['Poisoned'] }]));
+    renderTracker();
+    await screen.findByRole('table');
+    const reminder = () => document.getElementById('conditionReminderContent')?.textContent;
+
+    endTurn('to-a');
+    const window = await screen.findByRole('dialog');
+    expect(window.textContent).toMatch(/Success/);
+    expect(reminder()).toBeUndefined();
+
+    /* The whole press, as a mouse makes it: the reminder listens for a click
+       anywhere to go away, and this one mustn't take Cressa's with it. */
+    const outside = window.parentElement!;
+    fireEvent.mouseDown(outside);
+    fireEvent.mouseUp(outside);
+    fireEvent.click(outside);
+    await waitFor(() => expect(whoseTurn()).toContain('Cressa'));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(reminder()).toContain('Cressa');
+  });
 });
