@@ -51,6 +51,12 @@ export interface PatreonEnv {
    * countsAsSupporter for why this has to exist.
    */
   PATREON_TEAM_USER_IDS?: string;
+  /**
+   * Optional. The rest of the team, added and removed on dmOS's owner's
+   * dashboard: the KV namespace dmOS keeps them in (its functions/_lib/people.ts),
+   * one entry a person. Sheets asks us, so this is how it knows them too.
+   */
+  TEAM_LIST?: KVNamespace;
   /* The build-time client vars are the same values, so they are accepted as a
      fallback: a Pages project that already has them set does not need them
      entered twice. The secret is never among these — it has no VITE_ twin and
@@ -78,19 +84,34 @@ export function redirectUri(env: PatreonEnv): string | undefined {
  * get offered the sign-in again.
  *
  * Asked each time the answer is given rather than baked into the cookie, which
- * keeps the pledge as it stood at sign-in. So an id added to the list applies
- * on the next page load without signing in again, and one taken off stops
- * applying just as fast.
+ * keeps the pledge as it stood at sign-in. So someone added to the team gets
+ * the perks without signing in again, and someone taken off loses them, within
+ * a minute or so (KV's own delay).
  */
-export function countsAsSupporter(
+export async function countsAsSupporter(
   session: Pick<PatreonSession, "userId" | "isSupporter">,
   env: PatreonEnv,
-): boolean {
+): Promise<boolean> {
   if (session.isSupporter) return true;
-  return (env.PATREON_TEAM_USER_IDS ?? "")
+  const owner = (env.PATREON_TEAM_USER_IDS ?? "")
     .split(",")
     .map((id) => id.trim().replace(/^patreon:/, ""))
     .some((id) => id !== "" && id === session.userId);
+  return owner || onTeamList(session.userId, env.TEAM_LIST);
+}
+
+/** Keep in step with dmOS's functions/_lib/people.ts. */
+const TEAM_KEY = "team:person:";
+
+/** Whether dmOS's dashboard has this person on the team. If the list can't be read, it hasn't. */
+async function onTeamList(userId: string, list: KVNamespace | undefined): Promise<boolean> {
+  if (!list || !userId) return false;
+  try {
+    return (await list.get(TEAM_KEY + userId)) !== null;
+  } catch (error) {
+    console.error("[patreon] the team list could not be read:", error);
+    return false;
+  }
 }
 
 /* ------------------------------------------------------------------------ */
