@@ -59,7 +59,7 @@ Files without a header comment show "(no header)": adding one is welcome.
 - `BattleLogDialog.tsx`: (no header)
 - `BattlePrompt.tsx`: Where each one gets added.
 - `BattleTracker.tsx`: Who dealt a hit, for its lastHit: whoever's turn it is, unless that's the one hit.
-- `CombatContext.tsx`: (no header)
+- `CombatContext.tsx`: The fight in progress (who, whose turn, which round, the log), shared with the whole app, saved on every change.
 - `CombatantRow.tsx`: Build the Monster shape the hover card expects from a combatant row.
 - `ConditionMark.tsx`: (no header)
 - `ConditionPicker.tsx`: The list's last entry: type a condition we don't ship.
@@ -83,10 +83,11 @@ Files without a header comment show "(no header)": adding one is welcome.
 - `useConditionTip.tsx`: (no header)
 - `useFightHistory.ts`: The eraser's memory: the fight as it stood before each change, newest last, in memory only (see utils/fightHistory.ts for the rules).
 - `useHeroEditsReachFight.ts`: Edits in the Hero Manager reach the hero who is already fighting.
-- `useHpWindow.ts`: (no header)
+- `useHpWindow.ts`: The HP window: who it is open on, and opening by itself for a dying hero's turn.
 - `usePlayerRolls.ts`: How long after the DM's last keystroke their boxes are said to dmOS.
+- `useSharedFight.ts`: Keeps this tracker and every other open one on the same fight, announcing its own changes and taking theirs.
 - `useStatPanel.ts`: Open/closed state for a combatant's stat panel.
-- `useTurnFlow.ts`: (no header)
+- `useTurnFlow.ts`: Moving the turn along: ending it, passing it on by itself, and keeping it on the right person when somebody leaves.
 - `useTurnShortcuts.ts`: A, S and D tick Action, Bonus and Move for whoever's turn it is — never for somebody dead or rolling death saves, who has nothing to spend.
 - `useTurnTimer.ts`: How long the current turn has been going, written into the span the ref is given (RoundNumberSpan's) once a second.
 
@@ -157,6 +158,7 @@ Files without a header comment show "(no header)": adding one is welcome.
 - `errorReport.ts`: Turning a crash into something a DM can paste into Discord.
 - `experiments.ts`: Two ideas on trial.
 - `fightHistory.ts`: The eraser: the last few states of the fight, to step back through.
+- `fightSync.ts`: Keeping every open BattleTracker on the same fight.
 - `handArt.ts`: The per-entity variation behind the hand-drawn art.
 - `imageCompression.ts`: (no header)
 - `initiative.ts`: The arithmetic behind both ways of asking for initiative: one combatant at a time (InitiativeDialog) and everyone at once in a table (InitiativeTable).

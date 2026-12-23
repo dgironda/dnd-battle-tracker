@@ -26,7 +26,7 @@ export const STORAGE_KEYS = {
   settings: "appSettings",
   get savedBattles() { return activeKey("savedBattles"); },
   get battleLog() { return activeKey("battleLog"); },
-  /** The whole fight in one value, written by the dmOS bridge: see BattleSync. */
+  /** The whole fight in one value, announced to every open tracker: see BattleSync. */
   get battleSync() { return activeKey("battleSync"); },
   /** Names of the conditions people typed in — see utils/customConditions.ts.
       Shared by every campaign, like the monster library. */
@@ -244,14 +244,14 @@ export function storeCampaignCombatants(campaignId: string, combatants: Combatan
 }
 
 /**
- * The fight as the dmOS bridge just left it, in one value.
+ * The fight as the dmOS bridge or an open tracker just left it, in one value.
  *
- * The bridge writes the fight's keys one by one, and another tab hears about
- * them one by one too, over a channel that can deliver them some time apart.
- * A tracker that reloaded on the first of them could read the new turn with
- * the old combatants, and then save those back over the bridge's work. So the
- * bridge also writes this, last, and an open tracker takes the fight from it
- * alone: one value, so it always arrives whole.
+ * Each writes the fight's keys one by one, and another tab hears about them
+ * one by one too, over a channel that can deliver them some time apart. A
+ * tracker that reloaded on the first of them could read the new turn with the
+ * old combatants, and then save those back over the newer fight. So whoever
+ * changed it also writes this, last, and an open tracker takes the fight from
+ * it alone (utils/fightSync.ts): one value, so it always arrives whole.
  */
 export interface BattleSync {
   combatants: Combatant[];
@@ -261,9 +261,11 @@ export interface BattleSync {
   log: LogEntry[];
   /** When it was written, so writing the same fight twice still announces it. */
   at: number;
+  /** Who changed it. The bridge leaves this out. */
+  from?: "tracker";
 }
 
-export function storeCampaignBattleSync(campaignId: string): void {
+export function storeCampaignBattleSync(campaignId: string, from?: BattleSync["from"]): void {
   const battle = getCampaignBattle(campaignId);
   const startedAt = readInt(campaignKey("turnStartedAt", campaignId), 0);
   const sync: BattleSync = {
@@ -271,6 +273,7 @@ export function storeCampaignBattleSync(campaignId: string): void {
     turnStartedAt: startedAt > 0 ? startedAt : null,
     log: getCampaignBattleLog(campaignId),
     at: Date.now(),
+    from,
   };
   writeKey(campaignKey("battleSync", campaignId), JSON.stringify(sync));
 }

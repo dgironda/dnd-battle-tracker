@@ -1,3 +1,4 @@
+/** Moving the turn along: ending it, passing it on by itself, and keeping it on the right person when somebody leaves. */
 import { useCallback, useEffect, useRef } from "react";
 import type { Combatant } from "../../types/index";
 import { READIED_CONDITION } from "../../constants/Conditions";
@@ -19,6 +20,8 @@ interface TurnFlow
   activeCombatant: Combatant | undefined;
   /** While the HP window is open the turn waits for it. */
   hpWindowOpen: boolean;
+  /** While another open tracker sees its own change through, the turn waits for that (useSharedFight). */
+  following: boolean;
   /** Restarts the turn timer. */
   setLastRun: (startedAt: number | null) => void;
   patchCombatant: (combatantId: string, patch: Partial<Combatant>) => void;
@@ -43,9 +46,13 @@ export function useTurnFlow({
   safeTurnIndex,
   activeCombatant,
   hpWindowOpen,
+  following,
   setLastRun,
   patchCombatant,
 }: TurnFlow) {
+  /* Nothing moves the turn by itself in the meantime. */
+  const waiting = hpWindowOpen || following;
+
   const handleNextTurn = useCallback(() => {
     setLastRun(Date.now());
 
@@ -95,13 +102,13 @@ export function useTurnFlow({
   // has to move on from there. Leaving them out here is what left the turn
   // stuck on a monster killed on its own turn, boxes ticked, nobody next.
   useEffect(() => {
-    if (!activeCombatant || hpWindowOpen) return;
+    if (!activeCombatant || waiting) return;
     if (activeCombatant.noTurn) return;
 
     if (activeCombatant.action && activeCombatant.bonus && activeCombatant.move) {
       handleNextTurn();
     }
-  }, [activeCombatant, hpWindowOpen, handleNextTurn]);
+  }, [activeCombatant, waiting, handleNextTurn]);
 
   /* An ally that acts on its hero's turn (noTurn) never holds one. When the
      turn lands on one anyway (it sorts first as the fight starts, or whoever
@@ -111,9 +118,9 @@ export function useTurnFlow({
      condition reminder and the death-save window skip allies too, so neither
      comes up for the moment the turn rests on one. */
   useEffect(() => {
-    if (!activeCombatant?.noTurn || hpWindowOpen) return;
+    if (!activeCombatant?.noTurn || waiting) return;
     if (nextTurn(sortedCombatants, safeTurnIndex)) handleNextTurn();
-  }, [activeCombatant, hpWindowOpen, sortedCombatants, safeTurnIndex, handleNextTurn]);
+  }, [activeCombatant, waiting, sortedCombatants, safeTurnIndex, handleNextTurn]);
 
   /* Unchecking a box hands the turn back to that combatant, when they come
      before whoever is acting: the DM taking a turn back to put it right.
