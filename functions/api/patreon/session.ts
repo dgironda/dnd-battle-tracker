@@ -51,7 +51,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   if (!session) return json(ANONYMOUS);
 
   return json({
-    isSupporter: countsAsSupporter(session, env),
+    isSupporter: await countsAsSupporter(session, env),
     personId: `patreon:${session.userId}`,
   });
 };

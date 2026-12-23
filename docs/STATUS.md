@@ -9,6 +9,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 ## In flight
 
 - 2026-12-23 · Two open BattleTrackers undid each other's changes, the turn included. Each now follows the others (utils/fightSync.ts). In PR, to the tests thread; not tried in Safari. No bridge bump. Needs a release.
+- 2026-12-23 · The team list from dmOS's dashboard (KV binding TEAM_LIST): tested with dmOS in wrangler dev (#36), merged. Needs a release before dmOS deploys, or people added there get dmOS's perks only.
 - 2026-12-23 · Safari's shrunken Hero and Monster Manager banners and missing About button, and the reminder over a death save's Success button (#35): merged, needs a release. Look at the banners once in Safari.
 - 2026-12-23 · Button pass (#34): dmOS-era buttons in the drawn style, round focus rings, Copy to campaign opens at the click. Merged, needs a release. Not tried in Safari or Firefox.
 - 2026-12-22 · Rules quick wins: merged (#33), bridge v13. Release this before dmOS deploys (with an older bridge dmOS only shows no stat block help).

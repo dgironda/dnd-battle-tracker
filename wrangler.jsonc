@@ -23,7 +23,10 @@
 				"script_name": "battle-tracker-rooms"
 			}
 		]
-	}
+	},
+	/* The team, as kept from dmOS's owner's dashboard (server/patreon.ts,
+	   countsAsSupporter): dmOS's KV namespace "dmos-portraits". Read only here. */
+	"kv_namespaces": [{ "binding": "TEAM_LIST", "id": "c14ea7cc9aac4e08b1fc79a4ab48facb" }]
 	/**
 	 * Smart Placement
 	 * Docs: https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
