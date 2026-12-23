@@ -1,4 +1,4 @@
-import { describe as suite, it, expect } from "vitest";
+import { describe as suite, it, expect, vi } from "vitest";
 import {
   clearedCookie,
   cookieFrom,
@@ -198,5 +198,29 @@ suite("who else gets the perks", () => {
 
   it("changes nothing for a patron", async () => {
     expect(await countsAsSupporter({ userId: "555", isSupporter: true }, {})).toBe(true);
+  });
+
+  /* dmOS writes the list from its dashboard (functions/_lib/people.ts), so the
+     key is spelled out here: if it moves there, people quietly lose this site. */
+  const listOf = (get: (key: string) => Promise<string | null>) =>
+    ({ TEAM_LIST: { get } as unknown as KVNamespace });
+  const onList = listOf(async (key) => (key === "team:person:4471239" ? '{"id":"4471239"}' : null));
+
+  it("lets in whoever dmOS's dashboard added, and nobody it didn't", async () => {
+    expect(await countsAsSupporter(creator, onList)).toBe(true);
+    expect(await countsAsSupporter({ userId: "555", isSupporter: false }, onList)).toBe(false);
+    const everything = listOf(async () => "{}");
+    expect(await countsAsSupporter({ userId: "", isSupporter: false }, everything)).toBe(false);
+  });
+
+  it("falls back to pledges and the owners when the list can't be read", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const down = listOf(async () => {
+      throw new Error("KV is down");
+    });
+    expect(await countsAsSupporter(creator, down)).toBe(false);
+    expect(await countsAsSupporter({ ...creator, isSupporter: true }, down)).toBe(true);
+    expect(await countsAsSupporter(creator, { ...down, PATREON_TEAM_USER_IDS: "4471239" })).toBe(true);
+    vi.restoreAllMocks();
   });
 });

@@ -8,7 +8,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## In flight
 
-- 2026-12-23 · The team list from dmOS's dashboard (KV binding TEAM_LIST): tried in wrangler dev with dmOS, in a PR for the testing thread. Needs a release before dmOS deploys, or people added there get dmOS's perks only.
+- 2026-12-23 · The team list from dmOS's dashboard (KV binding TEAM_LIST): tested with dmOS in wrangler dev (#36), waiting to merge. Needs a release before dmOS deploys, or people added there get dmOS's perks only.
 - 2026-12-23 · Button pass (#34): dmOS-era buttons in the drawn style, round focus rings, Copy to campaign opens at the click. Tested, waiting to merge; then needs a release. Not tried in Safari or Firefox.
 - 2026-12-22 · Rules quick wins: merged (#33), bridge v13. Release this before dmOS deploys (with an older bridge dmOS only shows no stat block help).
 - 2026-12-16 · Battle pass 2 tested (PR from claude/battle-pass2-tests), not merged: lastHit keeps type and by (whose turn); the HP window's damage-type picker now shows for heroes too. No bridge bump. Release after the rooms Worker and dmOS, before Sheets.
