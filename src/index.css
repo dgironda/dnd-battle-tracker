@@ -1530,7 +1530,7 @@ sup {
   padding: 0.12rem 1rem 0.2rem;
   overflow: hidden;
   border: 0 solid transparent;
-  border-image: url('./assets/draftsvgs_v2/table_item-card.svg') 16% 12% fill / 4px 9px stretch;
+  border-image: url('./assets/draftsvgs_v2/container_monster-manager.svg') 6% fill / 7px 12px stretch;
   color: #5b0f00;
   font-family: 'Caudex', serif;
   font-size: 0.95rem;
