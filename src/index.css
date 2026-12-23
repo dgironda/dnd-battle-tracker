@@ -1519,21 +1519,23 @@ sup {
 
 
 /* The campaign dmOS picked (components/CampaignBadge.tsx). Small and out of
-   the way: it labels the page, it isn't something to work with. */
+   the way: it labels the page, it isn't something to work with. So it is a
+   torn strip of paper with writing on it, not another button in the corner. */
 #campaignBadge {
   position: fixed;
-  top: 0.35rem;
+  top: 0.3rem;
   right: 0.5rem;
   z-index: 1000;
   max-width: 40vw;
-  padding: 0.15rem 0.7rem;
+  padding: 0.12rem 1rem 0.2rem;
   overflow: hidden;
-  border: 1px solid var(--color-btn1);
-  border-radius: 0.3rem;
-  background: var(--color-hl1);
-  color: var(--color-hl2);
-  font-family: 'Germania One', 'Caudex', serif;
-  font-size: 1rem;
+  border: 0 solid transparent;
+  border-image: url('./assets/draftsvgs_v2/container_monster-manager.svg') 6% fill / 7px 12px stretch;
+  color: #5b0f00;
+  font-family: 'Caudex', serif;
+  font-size: 0.95rem;
+  font-variant: small-caps;
+  letter-spacing: 0.4px;
   white-space: nowrap;
   text-overflow: ellipsis;
   pointer-events: none;

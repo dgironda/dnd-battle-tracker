@@ -65,9 +65,16 @@
     justify-self: start;
   }
 
+  /* Clear of the campaign's name in the corner above (#campaignBadge). */
   .roundActions {
     grid-area: actions;
     justify-self: end;
+    margin-top: 0.4rem;
+  }
+
+  /* Off the round number beside it, which its edge used to touch. */
+  #buttonEndBattle {
+    margin-right: 0.8rem;
   }
 
   /* A card-layout control. In the rail there is room for the masthead and no

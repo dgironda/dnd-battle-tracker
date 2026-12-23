@@ -53,7 +53,7 @@ export function useDamageType(combatant: Combatant, typedAmount: string) {
       {combatant.type === 'hero' && (
         <div className="damageKindRow" role="radiogroup" aria-label="How it landed">
           {HIT_KINDS.map((k) => (
-            <label key={k}>
+            <label key={k} className={kind === k ? 'isPicked' : undefined}>
               <input type="radio" name="hpHitKind" value={k} checked={kind === k} onChange={() => setKind(k)} /> {KIND_WORDS[k]}
             </label>
           ))}

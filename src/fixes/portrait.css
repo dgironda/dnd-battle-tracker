@@ -184,6 +184,7 @@
     margin: 0;
   }
 
+  #buttonUndo,
   #buttonEditBattle,
   #buttonBattleLog {
     width: 100%;
@@ -400,6 +401,7 @@
     /* End Battle is the same drawn button as these two, not a ribbon, so it
        takes their width rather than the ribbon's. */
     #page:has(#mastheadToggle[aria-expanded="false"]) #buttonEndBattle,
+    #page:has(#mastheadToggle[aria-expanded="false"]) #buttonUndo,
     #page:has(#mastheadToggle[aria-expanded="false"]) #buttonEditBattle,
     #page:has(#mastheadToggle[aria-expanded="false"]) #buttonBattleLog {
       width: min(100%, 21rem);
@@ -491,6 +493,7 @@
     }
 
     #page:has(#mastheadToggle[aria-expanded="false"]) #buttonEndBattle,
+    #page:has(#mastheadToggle[aria-expanded="false"]) #buttonUndo,
     #page:has(#mastheadToggle[aria-expanded="false"]) #buttonEditBattle,
     #page:has(#mastheadToggle[aria-expanded="false"]) #buttonBattleLog {
       width: min(84vw, 15rem);

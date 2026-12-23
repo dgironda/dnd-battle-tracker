@@ -44,7 +44,8 @@
   border-image-slice: var(--btn-slice-y) var(--btn-slice-x) fill;
   border-image-width: var(--btn-edge-y) var(--btn-edge-x);
   border-image-repeat: stretch;
-  border-radius: 0;
+  /* The shape the focus ring follows, as in drawn-buttons.css. */
+  border-radius: var(--btn-edge-y);
 
   background: none;
   background-color: transparent;
@@ -67,6 +68,16 @@
 .appDialogConfirm {
   --btn-art: url('../assets/draftsvgs_v2/button_rounded-green-med.svg');
   --btn-ink: #23301a;
+}
+
+/* A yes that throws something away is red, not go-green. */
+.tone-danger .appDialogConfirm {
+  --btn-art: url('../assets/draftsvgs_v2/button_rounded-red-med.svg');
+  --btn-ink: #fbf3e7;
+}
+
+.tone-danger .appDialogConfirm:focus-visible {
+  outline-color: var(--panel-ink, currentColor);
 }
 
 /* The Patreon calls to action have their own drawn button now

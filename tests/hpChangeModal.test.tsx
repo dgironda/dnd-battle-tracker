@@ -197,4 +197,16 @@ describe('HpChangeModal', () => {
     expect(stable.onUpdateDeathSaves).toHaveBeenCalledWith([false, false]);
     expect(stable.onUpdateBoth).toHaveBeenCalledWith(0, 0, ['Death Saves']);
   });
+
+  it('says how damage to a hero landed, for their sheet, and never for a monster', () => {
+    const cbs = renderModal({ type: 'hero', combatant: makeCombatant({ type: 'hero' }) });
+    fireEvent.change(screen.getByLabelText('How much?'), { target: { value: '7' } });
+    fireEvent.click(screen.getByRole('radio', { name: 'Saving throw' }));
+    expect(screen.getByRole('radio', { name: 'Saving throw' })).toBeChecked();
+    fireEvent.click(screen.getByRole('button', { name: 'Take Damage' }));
+    expect(cbs.onHit).toHaveBeenCalledWith(7, false, undefined, 'save');
+    cleanup();
+    renderModal();
+    expect(screen.queryByRole('radio')).toBeNull();
+  });
 });
