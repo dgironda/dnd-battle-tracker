@@ -79,7 +79,7 @@ Files without a header comment show "(no header)": adding one is welcome.
 - `UndoButton.tsx`: Undo, by the round number: one step back for the last change to the fight, and Ctrl+Z (Cmd+Z) does the same whenever no text field has focus.
 - `statValues.ts`: Reading values off a hero or monster for the side-car stat panels (see StatPanel.tsx).
 - `useCombatantEdits.ts`: (no header)
-- `useConditionReminder.ts`: The condition reminder: a card that comes up for whoever's turn it is, when they have any conditions on them.
+- `useConditionReminder.ts`: The condition reminder: a card that comes up for whoever's turn it is, when they have any conditions on them (a dying hero gets the death save window instead).
 - `useConditionTip.tsx`: (no header)
 - `useFightHistory.ts`: The eraser's memory: the fight as it stood before each change, newest last, in memory only (see utils/fightHistory.ts for the rules).
 - `useHeroEditsReachFight.ts`: Edits in the Hero Manager reach the hero who is already fighting.
