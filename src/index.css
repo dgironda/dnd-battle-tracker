@@ -1406,7 +1406,8 @@ sup {
   }
   #aboutButton {
     grid-area: about;
-    max-height: fit-content;
+    /* No `max-height: fit-content` (see #heroManagerButton): its label is in the
+       art, so Safari made it nothing tall, and it vanished. */
     width: fit-content;
     font-size: 1rem;
     padding-left: .2rem;
