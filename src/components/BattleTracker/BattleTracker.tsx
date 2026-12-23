@@ -6,7 +6,8 @@ import {
 } from "../../constants/Conditions";
 import { HpChangeModal } from "../../utils/dmg-heal";
 import { stampHit } from "../../utils/damage";
-import { getTurnStart, storeTurnStart, STORAGE_KEYS, type BattleSync } from "../../utils/LocalStorage";
+import { getTurnStart, storeTurnStart } from "../../utils/LocalStorage";
+import { onFightFromElsewhere } from "../../utils/fightSync";
 import { useHeroes } from "../../hooks/useHeroes";
 import { useMonsters } from "../../hooks/useMonsters";
 import { useCombat } from "./CombatContext";
@@ -76,6 +77,7 @@ const BattleTracker: React.FC = () => {
     battleLog,
     logEvent,
     clearBattleLog,
+    following,
   } = useCombat();
 
   const [isBattleLogOpen, setIsBattleLogOpen] = useState(false);
@@ -92,20 +94,9 @@ const BattleTracker: React.FC = () => {
     storeTurnStart(startedAt);
   }, []);
 
-  /* A turn can also start from outside this page: dmOS's jFight ends turns
-     through the bridge. Keep the timer on whichever turn that began. */
-  useEffect(() => {
-    const onStorage = (e: StorageEvent) => {
-      if (e.key !== STORAGE_KEYS.battleSync || !e.newValue) return;
-      try {
-        setLastRunState((JSON.parse(e.newValue) as BattleSync).turnStartedAt);
-      } catch {
-        // A snapshot that won't parse changes nothing.
-      }
-    };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, []);
+  /* A turn can also start from outside this page: in another open tracker, or
+     from dmOS's jFight. Keep the timer on whichever turn that began. */
+  useEffect(() => onFightFromElsewhere((sync) => setLastRunState(sync.turnStartedAt)), []);
 
   const { settings } = useGlobalContext();
   const timerRef = useTurnTimer(lastRun);
@@ -235,6 +226,7 @@ const BattleTracker: React.FC = () => {
     safeTurnIndex,
     activeCombatant,
     hpWindowOpen: hpModalCombatant !== null,
+    following,
     setLastRun,
     patchCombatant,
   });

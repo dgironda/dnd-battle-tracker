@@ -8,6 +8,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## In flight
 
+- 2026-12-23 · Two open BattleTrackers undid each other's changes, the turn included. Each now follows the others (`claude/one-fight-every-tab`, utils/fightSync.ts). Not tested yet, not tried in Safari; no bridge bump. Goes up for review after #35 merges, then needs a release.
 - 2026-12-23 · Safari drew the Hero and Monster Manager banners at a third of their size, and no About button in a tall window: fixed (#35), tested in Chromium, waiting to merge; then needs a release. Look at it once in Safari.
 - 2026-12-23 · A dying hero's turn no longer brings up the condition reminder, which covered the death save's Success button (#35): tested, waiting to merge; then needs a release.
 - 2026-12-23 · Button pass (#34): dmOS-era buttons in the drawn style, round focus rings, Copy to campaign opens at the click. Merged, needs a release. Not tried in Safari or Firefox.

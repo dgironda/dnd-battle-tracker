@@ -1,3 +1,4 @@
+/** The fight in progress (who, whose turn, which round, the log), shared with the whole app, saved on every change. */
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { InitiativeDialog } from './InitiativeDialog';
 import { InitiativeTable, type InitiativeEntry } from './InitiativeTable';
@@ -10,8 +11,6 @@ import {
   storeTurnIndex,
   getBattleLog,
   storeBattleLog,
-  STORAGE_KEYS,
-  type BattleSync,
 } from '../../utils/LocalStorage';
 import { appendEntry, makeEntry, type LogEntry, type LogKind } from '../../utils/battleLog';
 import { stampConditionRounds } from '../../utils/conditionRounds';
@@ -20,6 +19,7 @@ import { byInitiative, followTurn } from '../../utils/turnOrder';
 import { useMonsters } from "../../hooks/useMonsters";
 import type { FightSnapshot } from '../../utils/fightHistory';
 import { useFightHistory } from './useFightHistory';
+import { useSharedFight, type SharedFight } from './useSharedFight';
 
 interface CombatContextType {
   combatants: Combatant[];
@@ -62,6 +62,8 @@ interface CombatContextType {
   canUndo: boolean;
   /** Put the fight back one step (see utils/fightHistory.ts). */
   undo: () => void;
+  /** The fight shown is another open tracker's doing: see useSharedFight. */
+  following: boolean;
 }
 
 const CombatContext = createContext<CombatContextType | null>(null);
@@ -140,10 +142,6 @@ export function CombatProvider({ children }: { children: React.ReactNode }) {
 
   const clearBattleLog = useCallback(() => setBattleLog([]), []);
 
-  useEffect(() => {
-    storeBattleLog(battleLog);
-  }, [battleLog]);
-
   /* A heading whenever the round turns over.
      `lastLoggedRound` starts at whatever was restored, so reloading mid-fight
      does not stamp the round you are already in a second time. Round 0 is the
@@ -159,33 +157,6 @@ export function CombatProvider({ children }: { children: React.ReactNode }) {
     }
     lastLoggedRound.current = roundNumber;
   }, [roundNumber, logEvent]);
-
-  /* The fight can change from outside this page: dmOS's jFight applies damage
-     through the bridge, which writes storage directly. Pick that up, the way
-     the roster picks up hero edits. Writing it back afterwards changes
-     nothing, so this can't loop. */
-  useEffect(() => {
-    const onStorage = (e: StorageEvent) => {
-      /* From the bridge's snapshot only, never its separate keys: they can
-         arrive apart, and a tracker that saw the new turn with the old boxes
-         would act on it, or save the old boxes back. See BattleSync. The
-         bridge logs any new round itself, so the heading isn't added again. */
-      if (e.key !== STORAGE_KEYS.battleSync || !e.newValue) return;
-      let sync: BattleSync;
-      try {
-        sync = JSON.parse(e.newValue) as BattleSync;
-      } catch {
-        return;
-      }
-      lastLoggedRound.current = sync.round;
-      setRoundNumber(sync.round);
-      setCurrentTurnIndex(sync.turnIndex);
-      setCombatants(sync.combatants);
-      setBattleLog(sync.log);
-    };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, [setCombatants]);
 
   /* The eraser (see useFightHistory). An undo is an ordinary change to the
      fight: saved, and synced to dmOS, like any other. */
@@ -203,6 +174,22 @@ export function CombatProvider({ children }: { children: React.ReactNode }) {
     ),
   );
 
+  /* Every other open tracker, and dmOS, change this same fight. Whoever
+     changed it logs any new round, so the heading isn't added again here. */
+  const { heard, following } = useSharedFight(
+    { combatants, turnIndex: currentTurnIndex, round: roundNumber, log: battleLog },
+    useCallback(
+      (fight: SharedFight) => {
+        lastLoggedRound.current = fight.round;
+        setRoundNumber(fight.round);
+        setCurrentTurnIndex(fight.turnIndex);
+        setCombatants(fight.combatants);
+        setBattleLog(fight.log);
+      },
+      [setCombatants],
+    ),
+  );
+
   // Persist on change.
   //
   // The `combatants.length === 0` guard that used to sit here was described in
@@ -213,9 +200,14 @@ export function CombatProvider({ children }: { children: React.ReactNode }) {
   // Nothing needs the guard: `combatants` is seeded FROM storage, so the first
   // run after mount writes back exactly what it read either way.
   useEffect(() => {
+    if (heard) return;
     storeTurnIndex(currentTurnIndex);
     storeCombatants(combatants, roundNumber);
-  }, [combatants, currentTurnIndex, roundNumber]);
+  }, [heard, combatants, currentTurnIndex, roundNumber]);
+
+  useEffect(() => {
+    if (!heard) storeBattleLog(battleLog);
+  }, [heard, battleLog]);
 
   const cancelInitiative = useCallback(() => {
     const reject = initiativeRejecter.current;
@@ -352,8 +344,10 @@ export function CombatProvider({ children }: { children: React.ReactNode }) {
       clearBattleLog,
       canUndo,
       undo,
+      following,
     }),
     [
+      following,
       canUndo,
       undo,
       combatants,

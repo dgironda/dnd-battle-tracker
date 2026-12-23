@@ -1,3 +1,4 @@
+/** The HP window: who it is open on, and opening by itself for a dying hero's turn. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Combatant } from "../../types/index";
 import { DEVMODE } from "../../utils/devmode";
@@ -38,9 +39,21 @@ export function useHpWindow({ combatants, activeCombatant, totalTurns, patchComb
     if (activeCombatant.conditions.includes("Death Saves")) {
       setHpModalId(activeCombatant.id);
       processedTurnRef.current = totalTurns;
+      openedForRef.current = activeCombatant.id;
       if (DEVMODE) console.log(activeCombatant.name, "needs to make a death saving throw.");
     }
   }, [activeCombatant, hpModalCombatant, totalTurns]);
+
+  /* A death save made in another open tracker moves the turn on under the
+     window this one opened for it, so it goes too. */
+  const openedForRef = useRef<string | null>(null);
+  const activeId = activeCombatant?.id;
+  useEffect(() => {
+    if (openedForRef.current === null || openedForRef.current === activeId) return;
+    const stale = openedForRef.current;
+    openedForRef.current = null;
+    setHpModalId((open) => (open === stale ? null : open));
+  }, [activeId]);
 
   const dismissHpWindow = useCallback(() => setHpModalId(null), []);
 
