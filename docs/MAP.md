@@ -7,7 +7,7 @@ Files without a header comment show "(no header)": adding one is welcome.
 
 - `exchange.ts`: POST /api/patreon/exchange { code } → { isSupporter, personId } The redirect lands the browser back here with `?code=…`.
 - `health.ts`: GET /api/patreon/health → which pieces of the Patreon gate are configured.
-- `session.ts`: GET /api/patreon/session → { isSupporter, personId } DELETE /api/patreon/session → signs out This is what makes the gate real.
+- `session.ts`: GET /api/patreon/session → { isSupporter, personId, team?
 
 ## functions/api/room/[code]/
 

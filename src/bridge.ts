@@ -45,7 +45,7 @@
 import { READIED_CONDITION } from "./constants/Conditions";
 import type { Attack, Hero, Monster } from "./types/index";
 import { appendEntry, makeEntry, type LogEntry } from "./utils/battleLog";
-import { hitCombatant } from "./utils/damage";
+import { hitCombatant, hurtBy } from "./utils/damage";
 import {
   cleanConditionRules,
   getCampaignConditionRules,
@@ -315,13 +315,8 @@ const METHODS: Record<string, (params: Params) => unknown> = {
     const add = (...entry: Parameters<typeof makeEntry>) => {
       log = appendEntry(log, makeEntry(...entry));
     };
-    if (result.newHp < target.currHp) {
-      add("damage", target.name, battle.round, {
-        amount: target.currHp - result.newHp,
-        from: target.currHp,
-        to: result.newHp,
-        detail: note,
-      });
+    for (const { who, ...lost } of hurtBy(target, amount, updated)) {
+      add("damage", who, battle.round, { ...lost, detail: note });
     }
     if (result.newtHp !== target.tHp) add("temp-hp", target.name, battle.round, { amount: result.newtHp });
     if (target.currHp > 0 && result.newHp <= 0) add("down", target.name, battle.round);
