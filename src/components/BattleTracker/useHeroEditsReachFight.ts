@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import type { Combatant, Hero } from "../../types/index";
+import { HERO_STATS } from "../../utils/fightHistory";
 
 /**
  * Edits in the Hero Manager reach the hero who is already fighting.
@@ -41,8 +42,7 @@ export function useHeroEditsReachFight(
         // Only ever downwards, and only when they are over the new ceiling.
         if (c.currHp > maxHp) patch.currHp = maxHp;
 
-        const stats = ["ac", "str", "dex", "con", "int", "wis", "cha", "pp", "init"] as const;
-        for (const key of stats) {
+        for (const key of HERO_STATS) {
           const value = hero[key];
           if (typeof value === "number" && value !== c[key]) patch[key] = value;
         }

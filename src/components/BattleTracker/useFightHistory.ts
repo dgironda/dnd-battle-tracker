@@ -8,7 +8,7 @@
  * ending one forgets it.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { describeUndo, remember, sameFight, UNDO_COALESCE_MS, type FightSnapshot } from '../../utils/fightHistory';
+import { describeUndo, onlyHeroStats, remember, sameFight, UNDO_COALESCE_MS, type FightSnapshot } from '../../utils/fightHistory';
 
 export function useFightHistory(now: FightSnapshot, restore: (step: FightSnapshot, detail: string) => void) {
   const history = useRef<FightSnapshot[]>([]);
@@ -27,6 +27,7 @@ export function useFightHistory(now: FightSnapshot, restore: (step: FightSnapsho
       setCanUndo(false);
       return;
     }
+    if (onlyHeroStats(before, current)) return;
     const at = Date.now();
     if (at - lastChangeAt.current > UNDO_COALESCE_MS || history.current.length === 0) {
       history.current = remember(history.current, before);

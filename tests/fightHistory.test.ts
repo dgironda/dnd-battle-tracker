@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import type { Combatant } from '../src/types/index';
-import { describeUndo, isUndoKey, remember, sameFight, type FightSnapshot } from '../src/utils/fightHistory';
+import { describeUndo, isUndoKey, onlyHeroStats, remember, sameFight, type FightSnapshot } from '../src/utils/fightHistory';
 import { describe as describeLog } from '../src/utils/battleLog';
 import { passTurn } from '../src/utils/turnOrder';
 
@@ -24,6 +24,13 @@ describe('the history', () => {
     expect(sameFight(fight([who('a')]), fight([who('a')]))).toBe(true);
     expect(sameFight(fight([who('a')]), fight([who('a', { currHp: 3 })]))).toBe(false);
     expect(sameFight(fight([who('a')], 0, 1), fight([who('a')], 0, 2))).toBe(false);
+  });
+
+  it("a hero's AC from their sheet is no step of its own; a hit is, and so is a monster's AC", () => {
+    const druid = (over: Partial<Combatant>) => fight([who('Druid', { type: 'hero', ac: 11, ...over })]);
+    expect(onlyHeroStats(druid({}), druid({ ac: 15 }))).toBe(true);
+    expect(onlyHeroStats(druid({}), druid({ ac: 15, currHp: 14 }))).toBe(false);
+    expect(onlyHeroStats(fight([who('Ogre', { ac: 11 })]), fight([who('Ogre', { ac: 12 })]))).toBe(false);
   });
 });
 

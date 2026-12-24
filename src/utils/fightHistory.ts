@@ -27,6 +27,20 @@ export function sameFight(a: FightSnapshot, b: FightSnapshot): boolean {
   );
 }
 
+/** A hero's numbers that come from the Hero Manager and their sheet (useHeroEditsReachFight). */
+export const HERO_STATS = ['ac', 'str', 'dex', 'con', 'int', 'wis', 'cha', 'pp', 'init'] as const;
+
+const withoutStats = (fight: FightSnapshot): FightSnapshot => ({
+  ...fight,
+  combatants: fight.combatants.map((c) => (c.type === 'hero' ? { ...c, ...Object.fromEntries(HERO_STATS.map((key) => [key, 0])) } : c)),
+});
+
+/**
+ * Whether all that changed is a hero's own numbers: their sheet's doing (a druid's AC back once the beast is gone),
+ * not the fight's, so it isn't a step to undo. As one, it stood between the eraser and the hit that broke the form.
+ */
+export const onlyHeroStats = (a: FightSnapshot, b: FightSnapshot): boolean => sameFight(withoutStats(a), withoutStats(b));
+
 /** The history once `before` has been replaced; the newest step last. */
 export function remember(history: readonly FightSnapshot[], before: FightSnapshot): FightSnapshot[] {
   const next = [...history, before];

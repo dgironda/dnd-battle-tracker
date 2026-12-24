@@ -528,14 +528,21 @@
   flex: 0 0 auto;
 }
 
-/* A druid's Wild Shape under their own HP (CombatantRow): the beast that's hit first. */
+/* A druid's Wild Shape under their own HP (CombatantRow): the beast that's hit first. The button is a nowrap row of
+   one height, which cut the druid's own HP off; with a beast in it, it wraps and grows. */
+#battleTracker .combatantHP .hpButton:has(.hpForm) {
+  flex-wrap: wrap;
+  height: auto;
+  max-height: none;
+}
+
 #battleTracker .combatantHP .hpForm {
   display: block;
   flex-basis: 100%;
-  font-size: 0.75em;
-  line-height: 1.1;
+  font-size: 0.55em;
+  line-height: 1.15;
   opacity: 0.85;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 #battleTracker .combatantHP .hpHeart {
