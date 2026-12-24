@@ -162,6 +162,16 @@ describe("/api/patreon/session", () => {
     expect(response.headers.get("Cache-Control")).toContain("no-store");
   });
 
+  it("says who's on our own team, and says nothing of it for anyone else, a patron or not", async () => {
+    patreon({ pledged: false });
+    const cookie = cookieOf(await post(JSON.stringify({ code: "the-code" })));
+    const listed = { get: async (key: string) => (key.endsWith("12345") ? "{}" : null) };
+    const team = { isSupporter: true, personId: "patreon:12345", team: true };
+    expect(await (await get(cookie, { ...ENV, PATREON_TEAM_USER_IDS: "7, 12345" })).json()).toEqual(team);
+    expect(await (await get(cookie, { ...ENV, TEAM_LIST: listed })).json()).toEqual(team);
+    expect(await (await get(cookie, { ...ENV, PATREON_TEAM_USER_IDS: "7" })).json()).toEqual({ isSupporter: false, personId: "patreon:12345" });
+  });
+
   it("treats no cookie as an anonymous visitor", async () => {
     expect(await (await get()).json()).toEqual({ isSupporter: false, personId: null, available: true });
   });

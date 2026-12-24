@@ -8,8 +8,8 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## In flight
 
-- 2026-12-24 · /api/patreon/session says `team: true` for our own team, so Sheets can keep the team's visits apart (claude/project-thread-jmyivw). Release before Sheets.
-- 2026-12-24 · Sign-in no longer asks Patreon for the person's name (the privacy page said it didn't). Tested (#38), waiting to merge; needs a release. Not tried against the real Patreon: sign in once after the release.
+- 2026-12-24 · /api/patreon/session says `team: true` for our own team, so Sheets can keep the team's visits apart (#39, tested). Release before Sheets.
+- 2026-12-24 · Sign-in no longer asks Patreon for the person's name (the privacy page said it didn't). Merged (#38); needs a release. Not tried against the real Patreon: sign in once after the release.
 - 2026-12-23 · Two open BattleTrackers undid each other's changes, the turn included. Each now follows the others (utils/fightSync.ts). Tested (#37) in Chromium, Firefox and Safari's engine, not the Safari app; merged. No bridge bump. Needs a release.
 - 2026-12-23 · The team list from dmOS's dashboard (KV binding TEAM_LIST): tested with dmOS in wrangler dev (#36), merged. Needs a release before dmOS deploys, or people added there get dmOS's perks only.
 - 2026-12-23 · Safari's shrunken Hero and Monster Manager banners and missing About button, and the reminder over a death save's Success button (#35): merged, needs a release. Look at the banners once in Safari.
