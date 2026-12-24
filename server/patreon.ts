@@ -92,12 +92,16 @@ export async function countsAsSupporter(
   session: Pick<PatreonSession, "userId" | "isSupporter">,
   env: PatreonEnv,
 ): Promise<boolean> {
-  if (session.isSupporter) return true;
+  return session.isSupporter || (await onTheTeam(session.userId, env));
+}
+
+/** Whether this person is one of the owners, or on the team list the owners keep on dmOS's dashboard. */
+export async function onTheTeam(userId: string, env: PatreonEnv): Promise<boolean> {
   const owner = (env.PATREON_TEAM_USER_IDS ?? "")
     .split(",")
     .map((id) => id.trim().replace(/^patreon:/, ""))
-    .some((id) => id !== "" && id === session.userId);
-  return owner || onTeamList(session.userId, env.TEAM_LIST);
+    .some((id) => id !== "" && id === userId);
+  return owner || onTeamList(userId, env.TEAM_LIST);
 }
 
 /** Keep in step with dmOS's functions/_lib/people.ts. */

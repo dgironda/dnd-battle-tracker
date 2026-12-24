@@ -1,5 +1,5 @@
 /**
- * GET    /api/patreon/session → { isSupporter, personId }
+ * GET    /api/patreon/session → { isSupporter, personId, team? }
  * DELETE /api/patreon/session → signs out
  *
  * This is what makes the gate real. The browser no longer decides whether it is
@@ -9,11 +9,14 @@
  * An unsigned-in visitor is not an error — this answers 200 with
  * `isSupporter: false`, because "no" is a perfectly good answer to the
  * question and a 401 would make every first visit look like a fault.
+ *
+ * `team` is there only for our own team, and true: Sheets, which asks here who
+ * someone is, keeps the team's visits apart from everyone else's.
  */
 
 import {
   cookieFrom,
-  countsAsSupporter,
+  onTheTeam,
   readSession,
   SESSION_COOKIE,
   signOutCookies,
@@ -50,9 +53,11 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const session = await readSession(token, secret);
   if (!session) return json(ANONYMOUS);
 
+  const team = await onTheTeam(session.userId, env);
   return json({
-    isSupporter: await countsAsSupporter(session, env),
+    isSupporter: session.isSupporter || team,
     personId: `patreon:${session.userId}`,
+    ...(team && { team }),
   });
 };
 
