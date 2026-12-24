@@ -266,11 +266,11 @@ function expiry(): number {
 /* ------------------------------------------------------------------------ */
 
 const TOKEN_URL = "https://www.patreon.com/api/oauth2/token";
+/* No `fields[user]`: Patreon then sends the id alone, never the name (PrivacyPolicy.tsx promises it isn't asked for). */
 const IDENTITY_URL =
   "https://www.patreon.com/api/oauth2/v2/identity" +
   "?include=memberships,memberships.campaign" +
-  "&fields%5Bmember%5D=patron_status" +
-  "&fields%5Buser%5D=full_name";
+  "&fields%5Bmember%5D=patron_status";
 
 interface IdentityResponse {
   data?: { id?: string };

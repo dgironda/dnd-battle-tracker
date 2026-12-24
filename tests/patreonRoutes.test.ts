@@ -95,6 +95,17 @@ describe("POST /api/patreon/exchange", () => {
     expect(form.get("client_secret")).toBe("client-secret");
   });
 
+  it("asks Patreon whether they pledge, and never for a name, email or anything else about them", async () => {
+    const { calls } = patreon();
+    await post(JSON.stringify({ code: "the-code" }));
+    const asked = new URL(calls[1].url);
+    expect(asked.origin + asked.pathname).toBe("https://www.patreon.com/api/oauth2/v2/identity");
+    expect([...asked.searchParams]).toEqual([
+      ["include", "memberships,memberships.campaign"],
+      ["fields[member]", "patron_status"],
+    ]);
+  });
+
   it("refuses a page on another site, without asking Patreon anything", async () => {
     const { fetchMock } = patreon();
     const response = await post(JSON.stringify({ code: "their-code" }), {
