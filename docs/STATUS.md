@@ -4,10 +4,11 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## Release
 
-- 1.0.0 (81d0aa7) is live since 2026-12-25, bridge v13. Everything merged before it went out too: lines below that say "needs a release" are done, and only what they call open still counts.
+- 1.0.0 is live since 2026-12-25, now at 692ac56, bridge v14 (thacko kept the number, so go by the build code). Everything merged before it went out too: lines below that say "needs a release" are done, and only what they call open still counts.
 
 ## In flight
 
+- 2026-12-25 · More Monsters gets a book from jsDelivr's copy when GitHub refuses it: tested (#43), waits for thacko (a changed privacy line), then a release.
 - 2026-12-25 · Whole open books in More Monsters (#42, tested): 8 from Open5e's GitHub, credits in public/monster-licenses.html. A book's license asks for its credit wherever its monsters show: keep `credit` on rows and blocks. Open: about 400 saves in odd wording stay text in dmOS, with no save card.
 - 2026-12-25 · More Monsters (#42, tested): books from MPMB's GitHub, the DM's own CSV, JSON or script, bridge v14, D&D Beyond look-ups; only the SRD's monsters stay in the lists. Release before dmOS. Open: added monsters aren't in Download everything or Send to a DM's link. Safari not tried.
 - 2026-12-24 · Big battle test fixes (#40, with dmOS #94 and Sheets #98): tested, waits for thacko. No bridge bump. Release with dmOS, Sheets and the rooms Worker. Open: healing a druid at full hit points doesn't heal their beast; Undo also takes back what a player's sheet changed, so a hero's Concentrating can differ from their sheet.

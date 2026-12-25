@@ -1,5 +1,7 @@
 /** @vitest-environment jsdom */
+import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { comesWith } from '../src/monsters/bestiary';
 import { MONSTER_BOOKS } from '../src/monsters/books';
 import { fileFrom, monstersIn, monstersOf, rawLink } from '../src/monsters/fromFile';
 import { creaturesIn } from '../src/monsters/readScript';
@@ -15,6 +17,15 @@ const reads = (name: string, text: string, edition: Edition = '2014') => monster
 const rows = async (name: string, text: string) => (await reads(name, text)).added.monsters.map((m) => m.row);
 
 afterEach(() => vi.unstubAllGlobals());
+
+/** What a fetch came to, or why it failed, with every wait before a further try passed. */
+async function waited<T>(work: () => Promise<T>): Promise<T | string> {
+  vi.useFakeTimers();
+  const done = work().catch((e: Error) => e.message);
+  await vi.runAllTimersAsync();
+  vi.useRealTimers();
+  return done;
+}
 
 describe('an MPMB add-on script', () => {
   const WOLF = `
@@ -181,17 +192,29 @@ describe('a link', () => {
     ['my monsters', null],
   ])('%s', (typed, file) => expect(rawLink(typed)).toBe(file));
 
+  it('is asked for again when GitHub is busy, and of nobody else', async () => {
+    const asked: string[] = [];
+    vi.stubGlobal('fetch', async (url: string) => {
+      asked.push(new URL(url).hostname);
+      return asked.length < 3 ? new Response('', { status: 503 }) : new Response('Name,HP\nImp,10');
+    });
+    expect(await waited(() => fileFrom('github.com/me/stuff/blob/main/imps.csv'))).toBeInstanceOf(File);
+    expect(asked).toEqual(Array(3).fill('raw.githubusercontent.com'));
+  });
+
   it('is fetched and named, or says what went wrong', async () => {
     const answers = (answer: () => Promise<Response>) => vi.stubGlobal('fetch', answer);
     const link = 'github.com/me/stuff/blob/main/my%20imps.csv';
     answers(async () => new Response('Name,HP\nImp,10'));
     expect((await fileFrom(link)).name).toBe('my imps.csv');
-    answers(async () => new Response('', { status: 404 }));
+    const missing = vi.fn(async () => new Response('', { status: 404 }));
+    answers(missing);
     await expect(fileFrom(link)).rejects.toThrow("There's no file at that link.");
+    expect(missing).toHaveBeenCalledTimes(1);
     answers(async () => new Response('', { status: 429 }));
-    await expect(fileFrom(link)).rejects.toThrow('(429). Try again in a minute.');
+    expect(await waited(() => fileFrom(link))).toMatch('(429). Try again in a minute.');
     answers(() => Promise.reject(new TypeError('Failed to fetch')));
-    await expect(fileFrom(link)).rejects.toThrow("GitHub couldn't be reached");
+    expect(await waited(() => fileFrom(link))).toMatch("GitHub couldn't be reached");
     await expect(fileFrom('example.com/a.csv')).rejects.toThrow('Only a file on GitHub');
   });
 });
@@ -217,6 +240,57 @@ describe('the books on GitHub', () => {
       ['v', [['Cow', 'VGM', "Volo's Guide to Monsters"]]],
     ]);
     expect(await monstersOf(new Set(['mm24']), '2024')).toHaveLength(1);
+  });
+
+  it("come from jsDelivr's copy of the same commit when GitHub refuses", async () => {
+    const copies: string[] = [];
+    vi.stubGlobal('fetch', async (url: string) => {
+      if (!url.startsWith('https://cdn.jsdelivr.net/gh/')) return new Response('', { status: 503 });
+      copies.push(url);
+      return new Response(part('pub_20140930_MM.js', 'Peryton'));
+    });
+    const [book] = await monstersOf(new Set(['m']), '2014');
+    expect(book.monsters.map((m) => m.row.name)).toEqual(['Peryton']);
+    expect(copies).toEqual([expect.stringMatching(/^https:\/\/cdn\.jsdelivr\.net\/gh\/safety-orange\/Imports-for-MPMB-s-Character-Sheet@[0-9a-f]{40}\/WotC%205e\/all_WotC_5e_pub%2BUA\.js$/)]);
+  });
+
+  it('come from the copy when GitHub never answers, and are waited for when it has begun', async () => {
+    const asked: string[] = [];
+    /** GitHub, starting to answer after `answer` ms and done `rest` ms later. */
+    const slow = (answer: number, rest: number) =>
+      vi.stubGlobal('fetch', async (url: string, { signal }: { signal: AbortSignal }) => {
+        asked.push(new URL(url).hostname);
+        const after = (ms: number) =>
+          new Promise<void>((resolve, reject) => {
+            setTimeout(resolve, ms);
+            signal.addEventListener('abort', reject);
+          });
+        if (url.includes('jsdelivr')) return new Response(part('pub_20140930_MM.js', 'Peryton'));
+        await after(answer);
+        return { ok: true, status: 200, text: () => after(rest).then(() => part('pub_20140930_MM.js', 'Peryton')) };
+      });
+    slow(6001, 0);
+    expect(await waited(() => monstersOf(new Set(['m']), '2014'))).toMatchObject([{ monsters: [{ row: { name: 'Peryton' } }] }]);
+    expect(asked.splice(0)).toEqual(['raw.githubusercontent.com', 'cdn.jsdelivr.net']);
+    slow(5900, 60_000);
+    expect(await waited(() => monstersOf(new Set(['m']), '2014'))).toMatchObject([{ monsters: [{ row: { name: 'Peryton' } }] }]);
+    expect(asked).toEqual(['raw.githubusercontent.com']);
+  });
+
+  it('are asked of both a few times before giving up, at addresses the security policy lets through', async () => {
+    const asked: string[] = [];
+    vi.stubGlobal('fetch', async (url: string) => {
+      asked.push(url);
+      return new Response('', { status: 503 });
+    });
+    // Our own lists are loaded once, so the waits below are all there is.
+    await Promise.all([comesWith('2014'), comesWith('2024')]);
+    expect(await waited(() => monstersOf(new Set(['open:tob3']), '2014'))).toMatch('(503). Try again in a minute.');
+    const [github, copy] = asked;
+    expect(asked).toEqual(Array(4).fill([github, copy]).flat());
+    expect(copy).toMatch(/^https:\/\/cdn\.jsdelivr\.net\/gh\/open5e\/open5e-api@[0-9a-f]{40}\/data\/v1\/tob3\/Monster\.json$/);
+    const allowed = /^ .*connect-src ([^;]*)/m.exec(readFileSync('public/_headers', 'utf8'))![1].split(' ');
+    for (const url of [github, copy]) expect(allowed.some((from) => from.startsWith('https:') && url.startsWith(from)), url).toBe(true);
   });
 
   it('each have an id of their own', () => {
