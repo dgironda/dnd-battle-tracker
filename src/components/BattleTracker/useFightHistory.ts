@@ -8,7 +8,7 @@
  * ending one forgets it.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { describeUndo, hitsTakenBack, onlyHeroStats, remember, sameFight, UNDO_COALESCE_MS, type FightSnapshot } from '../../utils/fightHistory';
+import { describeUndo, hitsTakenBack, onlyHeroStats, remember, sameFight, UNDO_COALESCE_MS, withAlliesNow, type FightSnapshot } from '../../utils/fightHistory';
 
 export function useFightHistory(now: FightSnapshot, restore: (step: FightSnapshot, detail: string) => void) {
   const history = useRef<FightSnapshot[]>([]);
@@ -27,7 +27,8 @@ export function useFightHistory(now: FightSnapshot, restore: (step: FightSnapsho
       setCanUndo(false);
       return;
     }
-    if (onlyHeroStats(before, current)) return;
+    // Nor is a summon coming or going: its hero's sheet decides that.
+    if (onlyHeroStats(withAlliesNow(before, current), current)) return;
     const at = Date.now();
     if (at - lastChangeAt.current > UNDO_COALESCE_MS || history.current.length === 0) {
       history.current = remember(history.current, before);
@@ -37,10 +38,15 @@ export function useFightHistory(now: FightSnapshot, restore: (step: FightSnapsho
   }, [combatants, turnIndex, round]);
 
   const undo = useCallback(() => {
-    const last = history.current.at(-1);
-    if (!last) return;
+    let last: FightSnapshot | undefined;
+    // A step that comes to nothing now is passed over: all it did was bring a summon in.
+    do {
+      last = history.current.at(-1);
+      if (!last) return setCanUndo(false);
+      history.current = history.current.slice(0, -1);
+      last = withAlliesNow(last, shown.current);
+    } while (sameFight(last, shown.current));
     const step = hitsTakenBack(shown.current, last);
-    history.current = history.current.slice(0, -1);
     const detail = describeUndo(shown.current, step);
     // Marked as shown first, so the effect above doesn't take it for a new change.
     shown.current = step;
