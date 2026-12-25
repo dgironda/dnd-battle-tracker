@@ -68,6 +68,11 @@ export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
           browser data deletes it for good — we have no copy to restore. The one
           exception is a battle you choose to share with your players, below.
         </p>
+        <p>
+          Monsters you add in More Monsters stay in your browser too. A book you tick, or
+          a link you paste, is fetched straight from GitHub, which sees your internet
+          address as it does for any visit. We don&apos;t see what you picked.
+        </p>
 
         <h3>What we measure, if you agree</h3>
         <p>

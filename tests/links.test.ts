@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 import { describe, it, expect } from "vitest";
-import { safeLink, statBlockLink } from "../src/utils/links";
+import { lookupLink, readLookup, safeLink, statBlockLink } from "../src/utils/links";
 
 /**
  * A monster's stat-block link goes straight into an href, and it comes from
@@ -34,38 +34,45 @@ describe("safeLink", () => {
 });
 
 /**
- * Monsters added from the 2014 list before 0.5.3 saved a 5e.tools link with
- * the creature's whole tag list where its book belongs. Those copies live on
- * in rosters, saved battles, backups and shared encounters.
+ * Rosters, saved battles, backups and shared encounters still hold the lists'
+ * old 5e.tools links, some (before 0.5.3) with the creature's whole tag list
+ * where its book belongs. All of them become today's: a search for the name on
+ * D&D Beyond, with the edition after the "#" for finding the stat block.
  */
 describe("statBlockLink", () => {
   const OLD_SKELETON =
     "https://5e.tools/bestiary.html#skeleton_['creature', 'mm', 'undead', 'cr 1/4', 'medium']";
+  const SKELETON = "https://www.dndbeyond.com/monsters?filter-search=skeleton#2014";
 
-  it("mends an old link to the monster's own page", () => {
-    expect(statBlockLink(OLD_SKELETON)).toBe("https://5e.tools/bestiary.html#skeleton_mm");
-    expect(
-      statBlockLink(
-        "https://5e.tools/bestiary.html#skeleton%20key_['creature', 'toa', 'undead', 'cr 1/4', 'medium']",
-      ),
-    ).toBe("https://5e.tools/bestiary.html#skeleton%20key_toa");
+  it("looks an old link's monster up by name, broken ones and ones a browser has escaped included", () => {
+    expect(statBlockLink("https://5e.tools/bestiary.html#skeleton_mm")).toBe(SKELETON);
+    expect(statBlockLink(OLD_SKELETON)).toBe(SKELETON);
+    expect(statBlockLink(safeLink(OLD_SKELETON))).toBe(SKELETON);
+    expect(statBlockLink("https://5e.tools/bestiary.html#adult%20red%20dragon_xmm")).toBe(
+      "https://www.dndbeyond.com/monsters?filter-search=adult%20red%20dragon#2024",
+    );
   });
 
-  it("mends one a browser has already escaped, as an old shared encounter carries it", () => {
-    expect(statBlockLink(safeLink(OLD_SKELETON))).toBe("https://5e.tools/bestiary.html#skeleton_mm");
+  it("is the same when it's read again", () => {
+    const link = lookupLink("Will-o'-Wisp & Co #1", "2024");
+    expect(statBlockLink(link)).toBe(statBlockLink(statBlockLink(link)));
+    expect(readLookup(link)).toEqual({ name: "will-o'-wisp & co #1", edition: "2024" });
   });
 
-  it("leaves good links, and other sites, as they are", () => {
-    expect(statBlockLink("https://5e.tools/bestiary.html#skeleton_xmm")).toBe(
-      "https://5e.tools/bestiary.html#skeleton_xmm",
-    );
-    expect(statBlockLink("https://www.dndbeyond.com/monsters/goblin")).toBe(
-      "https://www.dndbeyond.com/monsters/goblin",
-    );
+  it("tells the 2024 books by their x, all but Xanathar's", () => {
+    const edition = (book: string) => readLookup(`https://5e.tools/bestiary.html#tiny%20servant_${book}`)?.edition;
+    expect([edition("xmm"), edition("XPHB"), edition("xge"), edition("vgm")]).toEqual(["2024", "2024", "2014", "2014"]);
+  });
+
+  it("leaves other pages as they are, and a site's bare front page is no link", () => {
+    expect(statBlockLink("https://www.dndbeyond.com/monsters/goblin")).toBe("https://www.dndbeyond.com/monsters/goblin");
+    expect(readLookup("https://www.dndbeyond.com/monsters/goblin")).toBeNull();
+    expect(statBlockLink("https://5e.tools")).toBe("");
   });
 
   it("is as strict as safeLink about what it lets through", () => {
     expect(statBlockLink("javascript:alert(1)")).toBe("");
+    expect(statBlockLink("javascript:alert(1)/bestiary.html#skeleton_mm")).toBe("");
     expect(statBlockLink(undefined)).toBe("");
   });
 });

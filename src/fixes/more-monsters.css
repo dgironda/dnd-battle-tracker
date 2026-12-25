@@ -1,0 +1,221 @@
+/* ==========================================================================
+   MORE MONSTERS
+
+   The Monster Manager's window for adding monsters: books to tick, and the
+   DM's own files. It wears the Edit Battle window's parchment (edit-battle.css)
+   and is wider, for two columns of books.
+   ========================================================================== */
+
+.moreMonsters {
+  width: min(50rem, 94vw);
+}
+
+.moreMonsters:focus {
+  outline: none;
+}
+
+.moreMonsters small,
+.moreMonsters .moreNote,
+.moreMonsters .moreCredit {
+  color: var(--panel-ink-soft);
+}
+
+.moreMonsters small {
+  font-size: 0.88em;
+}
+
+.moreMonsters .moreNote,
+.moreMonsters .moreOurs {
+  margin: 0.2em 0 0.5em;
+}
+
+.moreMonsters .moreNote {
+  font-size: 0.92em;
+}
+
+.moreEditions {
+  display: flex;
+  justify-content: center;
+  gap: 0.4em;
+}
+
+.moreEditions button {
+  padding: 0.15em 0.9em;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--panel-ink-soft);
+  font: inherit;
+  cursor: pointer;
+}
+
+.moreEditions button[aria-pressed='true'] {
+  border-bottom-color: #9e0000;
+  color: var(--panel-ink);
+}
+
+.moreBooks {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  text-align: left;
+}
+
+.moreBooks legend,
+.moreOwn h4 {
+  margin: 0;
+  padding: 0;
+  font-size: 1.15em;
+  font-weight: normal;
+  font-variant: small-caps;
+  letter-spacing: 0.4px;
+}
+
+.moreAll {
+  display: flex;
+  gap: 1em;
+}
+
+.moreLink {
+  padding: 0.1em 0;
+  border: none;
+  background: none;
+  color: #7a1408;
+  font: inherit;
+  font-size: 0.95em;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.moreLink:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.moreBookRows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17em, 1fr));
+  gap: 0 1em;
+  margin: 0.3em 0 0.7em;
+}
+
+.moreBook {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.moreBook:hover {
+  background: var(--panel-inset);
+}
+
+.moreBook small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.moreBook input {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  margin: 0;
+  accent-color: #3c8a24;
+  transform: translateY(0.15em);
+}
+
+.moreOwn {
+  padding-top: 0.5em;
+  border-top: 1px solid var(--panel-rule);
+  text-align: left;
+}
+
+.moreFiles {
+  margin: 0 0 0.5em;
+  padding: 0;
+  list-style: none;
+}
+
+.moreFiles li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.15em 0.4em;
+}
+
+.moreFiles li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.moreLinkRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.moreLinkRow input[type='text'] {
+  flex: 1 1 12em;
+  min-width: 0;
+  padding: 0.4em 0.6em;
+  border: 1px solid var(--panel-rule);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--panel-ink);
+  font: inherit;
+}
+
+.moreMonsters .moreBy {
+  white-space: nowrap;
+}
+
+.moreBooks + .moreBooks {
+  margin-top: 0.9em;
+}
+
+/* What to press, and what came of it, stay in sight however long the list. */
+.moreFoot {
+  position: sticky;
+  bottom: -0.9rem;
+  margin: 0.6em -0.9rem -0.9rem;
+  padding: 0 0.9rem 0.7rem;
+  border-top: 1px solid var(--panel-rule);
+  background: #d1baa3;
+}
+
+.moreFoot .editBattleActions {
+  margin-top: 0.4em;
+}
+
+.moreTold {
+  min-height: 1.35em;
+  margin: 0.3em 0 0;
+}
+
+.moreTold.isWrong {
+  color: #9e0000;
+}
+
+.moreMonsters .moreCredit {
+  margin: 0.8em 0 0;
+  font-size: 0.85em;
+}
+
+/* -- the ways in, from the Monster Manager -------------------------------- */
+#monsterAddManage .moreMonstersOpen {
+  padding: 0.2em 0.3em;
+  border: none;
+  background: none;
+  color: var(--color-btn1);
+  font-size: 1em;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}

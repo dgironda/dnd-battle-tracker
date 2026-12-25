@@ -17,6 +17,7 @@
  *   bridge -> dmOS  { dmos: 1, id, result } or { dmos: 1, id, error }
  *   bridge -> dmOS  { dmos: 1, event: "heroesChanged" | "battleChanged" | "rulesChanged", campaignId, at }
  *   bridge -> dmOS  { dmos: 1, event: "monstersChanged", campaignId? } (no campaignId: saved monster attacks, shared by all)
+ *   bridge -> dmOS  { dmos: 1, event: "bestiaryChanged" } (monsters added to or taken from the bestiaries)
  *
  * The initiative paper players see is worked out here, by Battle Link's own
  * rule, from a fight dmOS hands over (toFightPaper); dmOS sends it on to the
@@ -26,8 +27,8 @@
  * tracker's own HP window uses, and is written to the battle log the same
  * way, so a hit from jFight is indistinguishable from one typed in here.
  *
- * The bestiaries (2014 and 2024) are the same files the Monster Manager
- * searches, served to dmOS whole so it can browse them; a monster added from
+ * The bestiaries (2014 and 2024) are the same lists the Monster Manager
+ * searches, what the DM added included, served to dmOS whole so it can browse them; a monster added from
  * dmOS lands in the library named by the Monster Manager's rule
  * (planMonsterNames), ready for the next battle.
  *
@@ -85,6 +86,9 @@ import {
   storeCampaignMonsters,
   type CampaignPart,
 } from "./utils/LocalStorage";
+import { askForMore } from "./monsters/ask";
+import { bestiary } from "./monsters/bestiary";
+import { SHELF_KEY, type Edition } from "./monsters/shelf";
 import { getStatBlock, statBlockKey, type StatBlock } from "./utils/statBlocks";
 import { putRolls, readRollsParam, readTable, TABLE_KEY } from "./utils/initiativeCall";
 import { planMonsterNames } from "./utils/monsterNaming";
@@ -101,7 +105,10 @@ import { byInitiative, nextTurn, passTurn, readiedLapsing } from "./utils/turnOr
 /* v12: getMonsters and addMonsters take a campaignId, and monstersChanged
    carries it, since each campaign has its own monster library. */
 /* v13: getStatBlocks. */
-export const BRIDGE_VERSION = 13;
+/* v14: monsters the DM added from books and files are in the bestiaries, each
+   row says its `book`, a block says where it's `from`, bestiaryChanged tells of
+   a change, and showMoreMonsters opens the window that adds them. */
+export const BRIDGE_VERSION = 14;
 
 /**
  * Always answered, whatever `allowed` says. dmOS is free for everyone now
@@ -158,15 +165,6 @@ function whole(value: unknown, fallback: number, min: number, max: number): numb
   return Number.isFinite(n) ? Math.min(Math.max(n, min), max) : fallback;
 }
 
-type Edition = "2014" | "2024";
-
-/* Loaded on demand, as the Monster Manager does: the 2014 list alone is half
-   a megabyte. Vite shares the chunks between the two. */
-const BESTIARIES: Record<Edition, () => Promise<{ default: unknown }>> = {
-  "2014": () => import("./assets/2014monsters.json"),
-  "2024": () => import("./assets/2024monsters.json"),
-};
-
 /** The edition BattleTracker's own settings are set to (the 2014/2024 switch). */
 function settingsEdition(): Edition {
   try {
@@ -180,7 +178,7 @@ function settingsEdition(): Edition {
 /** The most monsters one getStatBlocks answers for: far past any fight. */
 const MAX_BLOCKS = 100;
 
-/** One monster's printed block, found as its stat panel finds it; null for one the SRD doesn't have, or that can't be read. */
+/** One monster's printed block, found as its stat panel finds it; null for one without, or that can't be read. */
 async function blockFor(monster: unknown): Promise<StatBlock | null> {
   const m = (monster ?? {}) as Params;
   try {
@@ -411,14 +409,19 @@ const METHODS: Record<string, (params: Params) => unknown> = {
    */
   getBestiary: async (params) => {
     const edition: Edition = params.edition === "2014" || params.edition === "2024" ? params.edition : settingsEdition();
-    const monsters = (await BESTIARIES[edition]()).default;
-    return { edition, settingsEdition: settingsEdition(), monsters };
+    return { edition, settingsEdition: settingsEdition(), monsters: await bestiary(edition) };
+  },
+
+  /** Have BattleTracker's window open More Monsters, now or as soon as it's up. */
+  showMoreMonsters: () => {
+    askForMore();
+    return null;
   },
 
   /**
    * The printed stat blocks (saves, traits, resistances) for `monsters:
    * [{ name, link }]`, at most 100, in the order asked: null for a monster
-   * without one (only the SRD's have them).
+   * without one (the SRD's have them, and added ones that came with theirs).
    */
   getStatBlocks: (params) => {
     if (!Array.isArray(params.monsters)) throw new Error("monsters must be a list of names and links.");
@@ -556,6 +559,7 @@ export function eventFor(key: string | null): { event: string; campaignId?: stri
   const monsters = keyCampaign(key, "storedMonsters");
   if (monsters) return { event: "monstersChanged", campaignId: monsters };
   if (key === MONSTER_ATTACKS_KEY) return { event: "monstersChanged" };
+  if (key === SHELF_KEY) return { event: "bestiaryChanged" };
   return null;
 }
 

@@ -1,66 +1,7 @@
 [
   {
-    "name": "Aarakocra Aeromancer",
-    "link": "https://5e.tools/bestiary.html#aarakocra%20aeromancer_xmm",
-    "hp": 66,
-    "ac": 16,
-    "str": 10,
-    "dex": 16,
-    "con": 12,
-    "int": 13,
-    "wis": 17,
-    "cha": 12,
-    "pp": 17,
-    "init": 3,
-    "cr": "4"
-  },
-  {
-    "name": "Aarakocra Skirmisher",
-    "link": "https://5e.tools/bestiary.html#aarakocra%20skirmisher_xmm",
-    "hp": 11,
-    "ac": 12,
-    "str": 10,
-    "dex": 14,
-    "con": 12,
-    "int": 11,
-    "wis": 12,
-    "cha": 11,
-    "pp": 15,
-    "init": 2,
-    "cr": "1/4"
-  },
-  {
-    "name": "Aberrant Cultist",
-    "link": "https://5e.tools/bestiary.html#aberrant%20cultist_xmm",
-    "hp": 137,
-    "ac": 14,
-    "str": 10,
-    "dex": 19,
-    "con": 12,
-    "int": 16,
-    "wis": 18,
-    "cha": 15,
-    "pp": 17,
-    "init": 4,
-    "cr": "8"
-  },
-  {
-    "name": "Aberrant Spirit",
-    "link": "https://5e.tools/bestiary.html#aberrant%20spirit_xphb",
-    "hp": 40,
-    "ac": 11,
-    "str": 16,
-    "dex": 10,
-    "con": 15,
-    "int": 16,
-    "wis": 10,
-    "cha": 6,
-    "pp": 10,
-    "init": 0
-  },
-  {
     "name": "Aboleth",
-    "link": "https://5e.tools/bestiary.html#aboleth_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Aboleth#2024",
     "hp": 150,
     "ac": 17,
     "str": 21,
@@ -71,26 +12,12 @@
     "cha": 18,
     "pp": 20,
     "init": -1,
-    "cr": "10"
-  },
-  {
-    "name": "Abominable Yeti",
-    "link": "https://5e.tools/bestiary.html#abominable%20yeti_xmm",
-    "hp": 137,
-    "ac": 15,
-    "str": 24,
-    "dex": 10,
-    "con": 22,
-    "int": 9,
-    "wis": 13,
-    "cha": 9,
-    "pp": 19,
-    "init": 0,
-    "cr": "9"
+    "cr": "10",
+    "book": "SRD"
   },
   {
     "name": "Adult Black Dragon",
-    "link": "https://5e.tools/bestiary.html#adult%20black%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Adult%20Black%20Dragon#2024",
     "hp": 195,
     "ac": 19,
     "str": 23,
@@ -101,11 +28,12 @@
     "cha": 19,
     "pp": 21,
     "init": 2,
-    "cr": "14"
+    "cr": "14",
+    "book": "SRD"
   },
   {
     "name": "Adult Blue Dragon",
-    "link": "https://5e.tools/bestiary.html#adult%20blue%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Adult%20Blue%20Dragon#2024",
     "hp": 212,
     "ac": 19,
     "str": 25,
@@ -116,11 +44,12 @@
     "cha": 20,
     "pp": 22,
     "init": 0,
-    "cr": "16"
+    "cr": "16",
+    "book": "SRD"
   },
   {
     "name": "Adult Brass Dragon",
-    "link": "https://5e.tools/bestiary.html#adult%20brass%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Adult%20Brass%20Dragon#2024",
     "hp": 172,
     "ac": 18,
     "str": 23,
@@ -131,11 +60,12 @@
     "cha": 17,
     "pp": 21,
     "init": 0,
-    "cr": "13"
+    "cr": "13",
+    "book": "SRD"
   },
   {
     "name": "Adult Bronze Dragon",
-    "link": "https://5e.tools/bestiary.html#adult%20bronze%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Adult%20Bronze%20Dragon#2024",
     "hp": 212,
     "ac": 18,
     "str": 25,
@@ -146,11 +76,12 @@
     "cha": 20,
     "pp": 22,
     "init": 0,
-    "cr": "15"
+    "cr": "15",
+    "book": "SRD"
   },
   {
     "name": "Adult Copper Dragon",
-    "link": "https://5e.tools/bestiary.html#adult%20copper%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Adult%20Copper%20Dragon#2024",
     "hp": 184,
     "ac": 18,
     "str": 23,
@@ -161,11 +92,12 @@
     "cha": 18,
     "pp": 22,
     "init": 1,
-    "cr": "14"
+    "cr": "14",
+    "book": "SRD"
   },
   {
     "name": "Adult Gold Dragon",
-    "link": "https://5e.tools/bestiary.html#adult%20gold%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Adult%20Gold%20Dragon#2024",
     "hp": 243,
     "ac": 19,
     "str": 27,
@@ -176,11 +108,12 @@
     "cha": 24,
     "pp": 24,
     "init": 2,
-    "cr": "17"
+    "cr": "17",
+    "book": "SRD"
   },
   {
     "name": "Adult Green Dragon",
-    "link": "https://5e.tools/bestiary.html#adult%20green%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Adult%20Green%20Dragon#2024",
     "hp": 207,
     "ac": 19,
     "str": 23,
@@ -191,11 +124,12 @@
     "cha": 18,
     "pp": 22,
     "init": 1,
-    "cr": "15"
+    "cr": "15",
+    "book": "SRD"
   },
   {
     "name": "Adult Red Dragon",
-    "link": "https://5e.tools/bestiary.html#adult%20red%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Adult%20Red%20Dragon#2024",
     "hp": 256,
     "ac": 19,
     "str": 27,
@@ -206,11 +140,12 @@
     "cha": 23,
     "pp": 23,
     "init": 0,
-    "cr": "17"
+    "cr": "17",
+    "book": "SRD"
   },
   {
     "name": "Adult Silver Dragon",
-    "link": "https://5e.tools/bestiary.html#adult%20silver%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Adult%20Silver%20Dragon#2024",
     "hp": 216,
     "ac": 19,
     "str": 27,
@@ -221,11 +156,12 @@
     "cha": 22,
     "pp": 21,
     "init": 0,
-    "cr": "16"
+    "cr": "16",
+    "book": "SRD"
   },
   {
     "name": "Adult White Dragon",
-    "link": "https://5e.tools/bestiary.html#adult%20white%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Adult%20White%20Dragon#2024",
     "hp": 200,
     "ac": 18,
     "str": 22,
@@ -236,11 +172,12 @@
     "cha": 12,
     "pp": 21,
     "init": 0,
-    "cr": "13"
+    "cr": "13",
+    "book": "SRD"
   },
   {
     "name": "Air Elemental",
-    "link": "https://5e.tools/bestiary.html#air%20elemental_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Air%20Elemental#2024",
     "hp": 90,
     "ac": 15,
     "str": 14,
@@ -251,11 +188,12 @@
     "cha": 6,
     "pp": 10,
     "init": 5,
-    "cr": "5"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Allosaurus",
-    "link": "https://5e.tools/bestiary.html#allosaurus_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Allosaurus#2024",
     "hp": 51,
     "ac": 13,
     "str": 19,
@@ -266,11 +204,12 @@
     "cha": 5,
     "pp": 15,
     "init": 1,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Ancient Black Dragon",
-    "link": "https://5e.tools/bestiary.html#ancient%20black%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ancient%20Black%20Dragon#2024",
     "hp": 367,
     "ac": 22,
     "str": 27,
@@ -281,11 +220,12 @@
     "cha": 22,
     "pp": 26,
     "init": 2,
-    "cr": "21"
+    "cr": "21",
+    "book": "SRD"
   },
   {
     "name": "Ancient Blue Dragon",
-    "link": "https://5e.tools/bestiary.html#ancient%20blue%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ancient%20Blue%20Dragon#2024",
     "hp": 481,
     "ac": 22,
     "str": 29,
@@ -296,11 +236,12 @@
     "cha": 25,
     "pp": 27,
     "init": 0,
-    "cr": "23"
+    "cr": "23",
+    "book": "SRD"
   },
   {
     "name": "Ancient Brass Dragon",
-    "link": "https://5e.tools/bestiary.html#ancient%20brass%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ancient%20Brass%20Dragon#2024",
     "hp": 332,
     "ac": 20,
     "str": 27,
@@ -311,11 +252,12 @@
     "cha": 22,
     "pp": 24,
     "init": 0,
-    "cr": "20"
+    "cr": "20",
+    "book": "SRD"
   },
   {
     "name": "Ancient Bronze Dragon",
-    "link": "https://5e.tools/bestiary.html#ancient%20bronze%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ancient%20Bronze%20Dragon#2024",
     "hp": 444,
     "ac": 22,
     "str": 29,
@@ -326,11 +268,12 @@
     "cha": 25,
     "pp": 27,
     "init": 0,
-    "cr": "22"
+    "cr": "22",
+    "book": "SRD"
   },
   {
     "name": "Ancient Copper Dragon",
-    "link": "https://5e.tools/bestiary.html#ancient%20copper%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ancient%20Copper%20Dragon#2024",
     "hp": 367,
     "ac": 21,
     "str": 27,
@@ -341,11 +284,12 @@
     "cha": 22,
     "pp": 27,
     "init": 1,
-    "cr": "21"
+    "cr": "21",
+    "book": "SRD"
   },
   {
     "name": "Ancient Gold Dragon",
-    "link": "https://5e.tools/bestiary.html#ancient%20gold%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ancient%20Gold%20Dragon#2024",
     "hp": 546,
     "ac": 22,
     "str": 30,
@@ -356,11 +300,12 @@
     "cha": 28,
     "pp": 27,
     "init": 2,
-    "cr": "24"
+    "cr": "24",
+    "book": "SRD"
   },
   {
     "name": "Ancient Green Dragon",
-    "link": "https://5e.tools/bestiary.html#ancient%20green%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ancient%20Green%20Dragon#2024",
     "hp": 402,
     "ac": 21,
     "str": 27,
@@ -371,11 +316,12 @@
     "cha": 22,
     "pp": 27,
     "init": 1,
-    "cr": "22"
+    "cr": "22",
+    "book": "SRD"
   },
   {
     "name": "Ancient Red Dragon",
-    "link": "https://5e.tools/bestiary.html#ancient%20red%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ancient%20Red%20Dragon#2024",
     "hp": 507,
     "ac": 22,
     "str": 30,
@@ -386,11 +332,12 @@
     "cha": 27,
     "pp": 26,
     "init": 0,
-    "cr": "24"
+    "cr": "24",
+    "book": "SRD"
   },
   {
     "name": "Ancient Silver Dragon",
-    "link": "https://5e.tools/bestiary.html#ancient%20silver%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ancient%20Silver%20Dragon#2024",
     "hp": 468,
     "ac": 22,
     "str": 30,
@@ -401,11 +348,12 @@
     "cha": 26,
     "pp": 26,
     "init": 0,
-    "cr": "23"
+    "cr": "23",
+    "book": "SRD"
   },
   {
     "name": "Ancient White Dragon",
-    "link": "https://5e.tools/bestiary.html#ancient%20white%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ancient%20White%20Dragon#2024",
     "hp": 333,
     "ac": 20,
     "str": 26,
@@ -416,26 +364,12 @@
     "cha": 18,
     "pp": 23,
     "init": 0,
-    "cr": "20"
-  },
-  {
-    "name": "Animal Lord",
-    "link": "https://5e.tools/bestiary.html#animal%20lord_xmm",
-    "hp": 323,
-    "ac": 19,
-    "str": 24,
-    "dex": 25,
-    "con": 20,
-    "int": 19,
-    "wis": 23,
-    "cha": 22,
-    "pp": 28,
-    "init": 7,
-    "cr": "20"
+    "cr": "20",
+    "book": "SRD"
   },
   {
     "name": "Animated Armor",
-    "link": "https://5e.tools/bestiary.html#animated%20armor_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Animated%20Armor#2024",
     "hp": 33,
     "ac": 18,
     "str": 14,
@@ -446,26 +380,12 @@
     "cha": 1,
     "pp": 6,
     "init": 0,
-    "cr": "1"
-  },
-  {
-    "name": "Animated Broom",
-    "link": "https://5e.tools/bestiary.html#animated%20broom_xmm",
-    "hp": 14,
-    "ac": 15,
-    "str": 10,
-    "dex": 17,
-    "con": 10,
-    "int": 1,
-    "wis": 5,
-    "cha": 1,
-    "pp": 7,
-    "init": 3,
-    "cr": "1/4"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Animated Flying Sword",
-    "link": "https://5e.tools/bestiary.html#animated%20flying%20sword_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Animated%20Flying%20Sword#2024",
     "hp": 14,
     "ac": 17,
     "str": 12,
@@ -476,25 +396,12 @@
     "cha": 1,
     "pp": 7,
     "init": 2,
-    "cr": "1/4"
-  },
-  {
-    "name": "Animated Object",
-    "link": "https://5e.tools/bestiary.html#animated%20object_xphb",
-    "hp": 10,
-    "ac": 15,
-    "str": 16,
-    "dex": 10,
-    "con": 10,
-    "int": 3,
-    "wis": 3,
-    "cha": 1,
-    "pp": 6,
-    "init": 0
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Animated Rug of Smothering",
-    "link": "https://5e.tools/bestiary.html#animated%20rug%20of%20smothering_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Animated%20Rug%20of%20Smothering#2024",
     "hp": 27,
     "ac": 12,
     "str": 17,
@@ -505,11 +412,12 @@
     "cha": 1,
     "pp": 6,
     "init": 2,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Ankheg",
-    "link": "https://5e.tools/bestiary.html#ankheg_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ankheg#2024",
     "hp": 45,
     "ac": 14,
     "str": 17,
@@ -520,11 +428,12 @@
     "cha": 6,
     "pp": 11,
     "init": 0,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Ankylosaurus",
-    "link": "https://5e.tools/bestiary.html#ankylosaurus_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ankylosaurus#2024",
     "hp": 68,
     "ac": 15,
     "str": 19,
@@ -535,11 +444,12 @@
     "cha": 5,
     "pp": 11,
     "init": 0,
-    "cr": "3"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Ape",
-    "link": "https://5e.tools/bestiary.html#ape_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ape#2024",
     "hp": 19,
     "ac": 12,
     "str": 16,
@@ -550,41 +460,12 @@
     "cha": 7,
     "pp": 13,
     "init": 2,
-    "cr": "1/2"
-  },
-  {
-    "name": "Arcanaloth",
-    "link": "https://5e.tools/bestiary.html#arcanaloth_xmm",
-    "hp": 175,
-    "ac": 18,
-    "str": 17,
-    "dex": 12,
-    "con": 14,
-    "int": 20,
-    "wis": 16,
-    "cha": 17,
-    "pp": 17,
-    "init": 1,
-    "cr": "12"
-  },
-  {
-    "name": "Arch-hag",
-    "link": "https://5e.tools/bestiary.html#arch-hag_xmm",
-    "hp": 333,
-    "ac": 20,
-    "str": 24,
-    "dex": 15,
-    "con": 23,
-    "int": 19,
-    "wis": 19,
-    "cha": 25,
-    "pp": 21,
-    "init": 2,
-    "cr": "21"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Archelon",
-    "link": "https://5e.tools/bestiary.html#archelon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Archelon#2024",
     "hp": 90,
     "ac": 17,
     "str": 18,
@@ -595,11 +476,12 @@
     "cha": 6,
     "pp": 12,
     "init": 3,
-    "cr": "4"
+    "cr": "4",
+    "book": "SRD"
   },
   {
     "name": "Archmage",
-    "link": "https://5e.tools/bestiary.html#archmage_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Archmage#2024",
     "hp": 170,
     "ac": 17,
     "str": 10,
@@ -610,26 +492,12 @@
     "cha": 16,
     "pp": 16,
     "init": 2,
-    "cr": "12"
-  },
-  {
-    "name": "Archpriest",
-    "link": "https://5e.tools/bestiary.html#archpriest_xmm",
-    "hp": 240,
-    "ac": 16,
-    "str": 16,
-    "dex": 12,
-    "con": 17,
-    "int": 14,
-    "wis": 21,
-    "cha": 14,
-    "pp": 19,
-    "init": 1,
-    "cr": "12"
+    "cr": "12",
+    "book": "SRD"
   },
   {
     "name": "Assassin",
-    "link": "https://5e.tools/bestiary.html#assassin_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Assassin#2024",
     "hp": 97,
     "ac": 16,
     "str": 11,
@@ -640,25 +508,12 @@
     "cha": 10,
     "pp": 16,
     "init": 4,
-    "cr": "8"
-  },
-  {
-    "name": "Avatar of Death",
-    "link": "https://5e.tools/bestiary.html#avatar%20of%20death_xdmg",
-    "hp": 0,
-    "ac": 20,
-    "str": 16,
-    "dex": 16,
-    "con": 16,
-    "int": 16,
-    "wis": 16,
-    "cha": 16,
-    "pp": 13,
-    "init": 3
+    "cr": "8",
+    "book": "SRD"
   },
   {
     "name": "Awakened Shrub",
-    "link": "https://5e.tools/bestiary.html#awakened%20shrub_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Awakened%20Shrub#2024",
     "hp": 10,
     "ac": 9,
     "str": 3,
@@ -669,11 +524,12 @@
     "cha": 6,
     "pp": 10,
     "init": -1,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Awakened Tree",
-    "link": "https://5e.tools/bestiary.html#awakened%20tree_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Awakened%20Tree#2024",
     "hp": 59,
     "ac": 13,
     "str": 19,
@@ -684,11 +540,12 @@
     "cha": 7,
     "pp": 10,
     "init": -2,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Axe Beak",
-    "link": "https://5e.tools/bestiary.html#axe%20beak_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Axe%20Beak#2024",
     "hp": 19,
     "ac": 11,
     "str": 14,
@@ -699,26 +556,12 @@
     "cha": 5,
     "pp": 10,
     "init": 1,
-    "cr": "1/4"
-  },
-  {
-    "name": "Azer Pyromancer",
-    "link": "https://5e.tools/bestiary.html#azer%20pyromancer_xmm",
-    "hp": 97,
-    "ac": 18,
-    "str": 15,
-    "dex": 14,
-    "con": 16,
-    "int": 12,
-    "wis": 18,
-    "cha": 13,
-    "pp": 17,
-    "init": 2,
-    "cr": "6"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Azer Sentinel",
-    "link": "https://5e.tools/bestiary.html#azer%20sentinel_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Azer%20Sentinel#2024",
     "hp": 39,
     "ac": 17,
     "str": 17,
@@ -729,11 +572,12 @@
     "cha": 10,
     "pp": 11,
     "init": 1,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Baboon",
-    "link": "https://5e.tools/bestiary.html#baboon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Baboon#2024",
     "hp": 3,
     "ac": 12,
     "str": 8,
@@ -744,11 +588,12 @@
     "cha": 6,
     "pp": 11,
     "init": 2,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Badger",
-    "link": "https://5e.tools/bestiary.html#badger_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Badger#2024",
     "hp": 5,
     "ac": 11,
     "str": 10,
@@ -759,11 +604,12 @@
     "cha": 5,
     "pp": 13,
     "init": 0,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Balor",
-    "link": "https://5e.tools/bestiary.html#balor_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Balor#2024",
     "hp": 287,
     "ac": 19,
     "str": 26,
@@ -774,11 +620,12 @@
     "cha": 22,
     "pp": 19,
     "init": 2,
-    "cr": "19"
+    "cr": "19",
+    "book": "SRD"
   },
   {
     "name": "Bandit",
-    "link": "https://5e.tools/bestiary.html#bandit_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Bandit#2024",
     "hp": 11,
     "ac": 12,
     "str": 11,
@@ -789,11 +636,12 @@
     "cha": 10,
     "pp": 10,
     "init": 1,
-    "cr": "1/8"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Bandit Captain",
-    "link": "https://5e.tools/bestiary.html#bandit%20captain_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Bandit%20Captain#2024",
     "hp": 52,
     "ac": 15,
     "str": 15,
@@ -804,56 +652,12 @@
     "cha": 14,
     "pp": 10,
     "init": 3,
-    "cr": "2"
-  },
-  {
-    "name": "Bandit Crime Lord",
-    "link": "https://5e.tools/bestiary.html#bandit%20crime%20lord_xmm",
-    "hp": 169,
-    "ac": 17,
-    "str": 10,
-    "dex": 20,
-    "con": 14,
-    "int": 18,
-    "wis": 14,
-    "cha": 15,
-    "pp": 20,
-    "init": 5,
-    "cr": "11"
-  },
-  {
-    "name": "Bandit Deceiver",
-    "link": "https://5e.tools/bestiary.html#bandit%20deceiver_xmm",
-    "hp": 130,
-    "ac": 16,
-    "str": 8,
-    "dex": 16,
-    "con": 14,
-    "int": 17,
-    "wis": 12,
-    "cha": 16,
-    "pp": 14,
-    "init": 3,
-    "cr": "7"
-  },
-  {
-    "name": "Banshee",
-    "link": "https://5e.tools/bestiary.html#banshee_xmm",
-    "hp": 54,
-    "ac": 12,
-    "str": 1,
-    "dex": 14,
-    "con": 10,
-    "int": 12,
-    "wis": 11,
-    "cha": 17,
-    "pp": 10,
-    "init": 2,
-    "cr": "4"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Barbed Devil",
-    "link": "https://5e.tools/bestiary.html#barbed%20devil_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Barbed%20Devil#2024",
     "hp": 110,
     "ac": 15,
     "str": 16,
@@ -864,26 +668,12 @@
     "cha": 14,
     "pp": 18,
     "init": 3,
-    "cr": "5"
-  },
-  {
-    "name": "Barlgura",
-    "link": "https://5e.tools/bestiary.html#barlgura_xmm",
-    "hp": 85,
-    "ac": 15,
-    "str": 18,
-    "dex": 15,
-    "con": 16,
-    "int": 7,
-    "wis": 14,
-    "cha": 9,
-    "pp": 15,
-    "init": 2,
-    "cr": "5"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Basilisk",
-    "link": "https://5e.tools/bestiary.html#basilisk_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Basilisk#2024",
     "hp": 52,
     "ac": 15,
     "str": 16,
@@ -894,11 +684,12 @@
     "cha": 7,
     "pp": 9,
     "init": -1,
-    "cr": "3"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Bat",
-    "link": "https://5e.tools/bestiary.html#bat_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Bat#2024",
     "hp": 1,
     "ac": 12,
     "str": 2,
@@ -909,11 +700,12 @@
     "cha": 4,
     "pp": 11,
     "init": 2,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Bearded Devil",
-    "link": "https://5e.tools/bestiary.html#bearded%20devil_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Bearded%20Devil#2024",
     "hp": 58,
     "ac": 13,
     "str": 16,
@@ -924,53 +716,12 @@
     "cha": 14,
     "pp": 10,
     "init": 2,
-    "cr": "3"
-  },
-  {
-    "name": "Beast of the Land",
-    "link": "https://5e.tools/bestiary.html#beast%20of%20the%20land_xphb",
-    "hp": 5,
-    "ac": 13,
-    "str": 14,
-    "dex": 14,
-    "con": 15,
-    "int": 8,
-    "wis": 14,
-    "cha": 11,
-    "pp": 12,
-    "init": 2
-  },
-  {
-    "name": "Beast of the Sea",
-    "link": "https://5e.tools/bestiary.html#beast%20of%20the%20sea_xphb",
-    "hp": 5,
-    "ac": 13,
-    "str": 14,
-    "dex": 14,
-    "con": 15,
-    "int": 8,
-    "wis": 14,
-    "cha": 11,
-    "pp": 12,
-    "init": 2
-  },
-  {
-    "name": "Beast of the Sky",
-    "link": "https://5e.tools/bestiary.html#beast%20of%20the%20sky_xphb",
-    "hp": 4,
-    "ac": 13,
-    "str": 6,
-    "dex": 16,
-    "con": 13,
-    "int": 8,
-    "wis": 14,
-    "cha": 11,
-    "pp": 12,
-    "init": 3
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Behir",
-    "link": "https://5e.tools/bestiary.html#behir_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Behir#2024",
     "hp": 168,
     "ac": 17,
     "str": 23,
@@ -981,41 +732,12 @@
     "cha": 12,
     "pp": 16,
     "init": 3,
-    "cr": "11"
-  },
-  {
-    "name": "Beholder",
-    "link": "https://5e.tools/bestiary.html#beholder_xmm",
-    "hp": 190,
-    "ac": 18,
-    "str": 16,
-    "dex": 14,
-    "con": 18,
-    "int": 17,
-    "wis": 15,
-    "cha": 17,
-    "pp": 22,
-    "init": 2,
-    "cr": "13"
-  },
-  {
-    "name": "Beholder Zombie",
-    "link": "https://5e.tools/bestiary.html#beholder%20zombie_xmm",
-    "hp": 93,
-    "ac": 15,
-    "str": 14,
-    "dex": 8,
-    "con": 16,
-    "int": 3,
-    "wis": 8,
-    "cha": 5,
-    "pp": 9,
-    "init": -1,
-    "cr": "5"
+    "cr": "11",
+    "book": "SRD"
   },
   {
     "name": "Berserker",
-    "link": "https://5e.tools/bestiary.html#berserker_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Berserker#2024",
     "hp": 67,
     "ac": 13,
     "str": 16,
@@ -1026,40 +748,12 @@
     "cha": 9,
     "pp": 10,
     "init": 1,
-    "cr": "2"
-  },
-  {
-    "name": "Berserker Commander",
-    "link": "https://5e.tools/bestiary.html#berserker%20commander_xmm",
-    "hp": 136,
-    "ac": 16,
-    "str": 19,
-    "dex": 14,
-    "con": 19,
-    "int": 10,
-    "wis": 14,
-    "cha": 9,
-    "pp": 15,
-    "init": 2,
-    "cr": "8"
-  },
-  {
-    "name": "Bestial Spirit",
-    "link": "https://5e.tools/bestiary.html#bestial%20spirit_xphb",
-    "hp": 20,
-    "ac": 11,
-    "str": 18,
-    "dex": 11,
-    "con": 16,
-    "int": 4,
-    "wis": 14,
-    "cha": 5,
-    "pp": 12,
-    "init": 0
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Black Bear",
-    "link": "https://5e.tools/bestiary.html#black%20bear_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Black%20Bear#2024",
     "hp": 19,
     "ac": 11,
     "str": 15,
@@ -1070,11 +764,12 @@
     "cha": 7,
     "pp": 15,
     "init": 1,
-    "cr": "1/2"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Black Dragon Wyrmling",
-    "link": "https://5e.tools/bestiary.html#black%20dragon%20wyrmling_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Black%20Dragon%20Wyrmling#2024",
     "hp": 33,
     "ac": 17,
     "str": 15,
@@ -1085,11 +780,12 @@
     "cha": 13,
     "pp": 14,
     "init": 2,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Black Pudding",
-    "link": "https://5e.tools/bestiary.html#black%20pudding_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Black%20Pudding#2024",
     "hp": 68,
     "ac": 7,
     "str": 16,
@@ -1100,11 +796,12 @@
     "cha": 1,
     "pp": 8,
     "init": -3,
-    "cr": "4"
+    "cr": "4",
+    "book": "SRD"
   },
   {
     "name": "Blink Dog",
-    "link": "https://5e.tools/bestiary.html#blink%20dog_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Blink%20Dog#2024",
     "hp": 22,
     "ac": 13,
     "str": 12,
@@ -1115,26 +812,12 @@
     "cha": 11,
     "pp": 15,
     "init": 3,
-    "cr": "1/4"
-  },
-  {
-    "name": "Blob of Annihilation",
-    "link": "https://5e.tools/bestiary.html#blob%20of%20annihilation_xmm",
-    "hp": 448,
-    "ac": 18,
-    "str": 27,
-    "dex": 14,
-    "con": 28,
-    "int": 10,
-    "wis": 16,
-    "cha": 10,
-    "pp": 13,
-    "init": 2,
-    "cr": "23"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Blood Hawk",
-    "link": "https://5e.tools/bestiary.html#blood%20hawk_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Blood%20Hawk#2024",
     "hp": 7,
     "ac": 12,
     "str": 6,
@@ -1145,11 +828,12 @@
     "cha": 5,
     "pp": 16,
     "init": 2,
-    "cr": "1/8"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Blue Dragon Wyrmling",
-    "link": "https://5e.tools/bestiary.html#blue%20dragon%20wyrmling_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Blue%20Dragon%20Wyrmling#2024",
     "hp": 65,
     "ac": 17,
     "str": 17,
@@ -1160,26 +844,12 @@
     "cha": 15,
     "pp": 14,
     "init": 0,
-    "cr": "3"
-  },
-  {
-    "name": "Blue Slaad",
-    "link": "https://5e.tools/bestiary.html#blue%20slaad_xmm",
-    "hp": 133,
-    "ac": 15,
-    "str": 20,
-    "dex": 15,
-    "con": 18,
-    "int": 7,
-    "wis": 7,
-    "cha": 9,
-    "pp": 11,
-    "init": 2,
-    "cr": "7"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Boar",
-    "link": "https://5e.tools/bestiary.html#boar_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Boar#2024",
     "hp": 13,
     "ac": 11,
     "str": 13,
@@ -1190,11 +860,12 @@
     "cha": 5,
     "pp": 9,
     "init": 0,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Bone Devil",
-    "link": "https://5e.tools/bestiary.html#bone%20devil_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Bone%20Devil#2024",
     "hp": 161,
     "ac": 16,
     "str": 18,
@@ -1205,26 +876,12 @@
     "cha": 16,
     "pp": 12,
     "init": 3,
-    "cr": "9"
-  },
-  {
-    "name": "Bone Naga",
-    "link": "https://5e.tools/bestiary.html#bone%20naga_xmm",
-    "hp": 65,
-    "ac": 15,
-    "str": 15,
-    "dex": 16,
-    "con": 12,
-    "int": 16,
-    "wis": 15,
-    "cha": 15,
-    "pp": 12,
-    "init": 3,
-    "cr": "4"
+    "cr": "9",
+    "book": "SRD"
   },
   {
     "name": "Brass Dragon Wyrmling",
-    "link": "https://5e.tools/bestiary.html#brass%20dragon%20wyrmling_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Brass%20Dragon%20Wyrmling#2024",
     "hp": 22,
     "ac": 15,
     "str": 15,
@@ -1235,26 +892,12 @@
     "cha": 13,
     "pp": 14,
     "init": 0,
-    "cr": "1"
-  },
-  {
-    "name": "Brazen Gorgon",
-    "link": "https://5e.tools/bestiary.html#brazen%20gorgon_xmm",
-    "hp": 161,
-    "ac": 19,
-    "str": 18,
-    "dex": 14,
-    "con": 19,
-    "int": 2,
-    "wis": 14,
-    "cha": 7,
-    "pp": 20,
-    "init": 2,
-    "cr": "9"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Bronze Dragon Wyrmling",
-    "link": "https://5e.tools/bestiary.html#bronze%20dragon%20wyrmling_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Bronze%20Dragon%20Wyrmling#2024",
     "hp": 39,
     "ac": 15,
     "str": 17,
@@ -1265,11 +908,12 @@
     "cha": 15,
     "pp": 14,
     "init": 0,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Brown Bear",
-    "link": "https://5e.tools/bestiary.html#brown%20bear_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Brown%20Bear#2024",
     "hp": 22,
     "ac": 11,
     "str": 17,
@@ -1280,11 +924,12 @@
     "cha": 7,
     "pp": 13,
     "init": 1,
-    "cr": "1"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Bugbear Stalker",
-    "link": "https://5e.tools/bestiary.html#bugbear%20stalker_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Bugbear%20Stalker#2024",
     "hp": 65,
     "ac": 15,
     "str": 17,
@@ -1295,11 +940,12 @@
     "cha": 11,
     "pp": 11,
     "init": 2,
-    "cr": "3"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Bugbear Warrior",
-    "link": "https://5e.tools/bestiary.html#bugbear%20warrior_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Bugbear%20Warrior#2024",
     "hp": 33,
     "ac": 14,
     "str": 15,
@@ -1310,11 +956,12 @@
     "cha": 9,
     "pp": 10,
     "init": 2,
-    "cr": "1"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Bulette",
-    "link": "https://5e.tools/bestiary.html#bulette_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Bulette#2024",
     "hp": 94,
     "ac": 17,
     "str": 19,
@@ -1325,71 +972,12 @@
     "cha": 5,
     "pp": 16,
     "init": 0,
-    "cr": "5"
-  },
-  {
-    "name": "Bulette Pup",
-    "link": "https://5e.tools/bestiary.html#bulette%20pup_xmm",
-    "hp": 45,
-    "ac": 16,
-    "str": 16,
-    "dex": 8,
-    "con": 17,
-    "int": 2,
-    "wis": 10,
-    "cha": 4,
-    "pp": 14,
-    "init": -1,
-    "cr": "2"
-  },
-  {
-    "name": "Bullywug Bog Sage",
-    "link": "https://5e.tools/bestiary.html#bullywug%20bog%20sage_xmm",
-    "hp": 52,
-    "ac": 16,
-    "str": 8,
-    "dex": 16,
-    "con": 14,
-    "int": 10,
-    "wis": 16,
-    "cha": 12,
-    "pp": 13,
-    "init": 3,
-    "cr": "4"
-  },
-  {
-    "name": "Bullywug Warrior",
-    "link": "https://5e.tools/bestiary.html#bullywug%20warrior_xmm",
-    "hp": 11,
-    "ac": 15,
-    "str": 12,
-    "dex": 14,
-    "con": 13,
-    "int": 7,
-    "wis": 10,
-    "cha": 7,
-    "pp": 10,
-    "init": 2,
-    "cr": "1/4"
-  },
-  {
-    "name": "Cambion",
-    "link": "https://5e.tools/bestiary.html#cambion_xmm",
-    "hp": 105,
-    "ac": 19,
-    "str": 18,
-    "dex": 18,
-    "con": 16,
-    "int": 14,
-    "wis": 12,
-    "cha": 16,
-    "pp": 14,
-    "init": 4,
-    "cr": "5"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Camel",
-    "link": "https://5e.tools/bestiary.html#camel_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Camel#2024",
     "hp": 17,
     "ac": 10,
     "str": 15,
@@ -1400,26 +988,12 @@
     "cha": 5,
     "pp": 10,
     "init": -1,
-    "cr": "1/8"
-  },
-  {
-    "name": "Carrion Crawler",
-    "link": "https://5e.tools/bestiary.html#carrion%20crawler_xmm",
-    "hp": 51,
-    "ac": 13,
-    "str": 14,
-    "dex": 13,
-    "con": 16,
-    "int": 1,
-    "wis": 12,
-    "cha": 5,
-    "pp": 15,
-    "init": 1,
-    "cr": "2"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Cat",
-    "link": "https://5e.tools/bestiary.html#cat_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Cat#2024",
     "hp": 2,
     "ac": 12,
     "str": 3,
@@ -1430,25 +1004,12 @@
     "cha": 7,
     "pp": 13,
     "init": 2,
-    "cr": "0"
-  },
-  {
-    "name": "Celestial Spirit",
-    "link": "https://5e.tools/bestiary.html#celestial%20spirit_xphb",
-    "hp": 40,
-    "ac": 11,
-    "str": 16,
-    "dex": 14,
-    "con": 16,
-    "int": 10,
-    "wis": 14,
-    "cha": 16,
-    "pp": 12,
-    "init": 2
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Centaur Trooper",
-    "link": "https://5e.tools/bestiary.html#centaur%20trooper_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Centaur%20Trooper#2024",
     "hp": 45,
     "ac": 16,
     "str": 18,
@@ -1459,26 +1020,12 @@
     "cha": 11,
     "pp": 13,
     "init": 2,
-    "cr": "2"
-  },
-  {
-    "name": "Centaur Warden",
-    "link": "https://5e.tools/bestiary.html#centaur%20warden_xmm",
-    "hp": 105,
-    "ac": 16,
-    "str": 18,
-    "dex": 14,
-    "con": 14,
-    "int": 9,
-    "wis": 18,
-    "cha": 11,
-    "pp": 17,
-    "init": 2,
-    "cr": "7"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Chain Devil",
-    "link": "https://5e.tools/bestiary.html#chain%20devil_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Chain%20Devil#2024",
     "hp": 85,
     "ac": 15,
     "str": 18,
@@ -1489,26 +1036,12 @@
     "cha": 14,
     "pp": 11,
     "init": 2,
-    "cr": "8"
-  },
-  {
-    "name": "Chasme",
-    "link": "https://5e.tools/bestiary.html#chasme_xmm",
-    "hp": 78,
-    "ac": 15,
-    "str": 15,
-    "dex": 15,
-    "con": 12,
-    "int": 11,
-    "wis": 14,
-    "cha": 10,
-    "pp": 15,
-    "init": 2,
-    "cr": "6"
+    "cr": "8",
+    "book": "SRD"
   },
   {
     "name": "Chimera",
-    "link": "https://5e.tools/bestiary.html#chimera_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Chimera#2024",
     "hp": 114,
     "ac": 14,
     "str": 19,
@@ -1519,11 +1052,12 @@
     "cha": 10,
     "pp": 18,
     "init": 0,
-    "cr": "6"
+    "cr": "6",
+    "book": "SRD"
   },
   {
     "name": "Chuul",
-    "link": "https://5e.tools/bestiary.html#chuul_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Chuul#2024",
     "hp": 76,
     "ac": 16,
     "str": 19,
@@ -1534,11 +1068,12 @@
     "cha": 5,
     "pp": 14,
     "init": 0,
-    "cr": "4"
+    "cr": "4",
+    "book": "SRD"
   },
   {
     "name": "Clay Golem",
-    "link": "https://5e.tools/bestiary.html#clay%20golem_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Clay%20Golem#2024",
     "hp": 123,
     "ac": 14,
     "str": 20,
@@ -1549,11 +1084,12 @@
     "cha": 1,
     "pp": 9,
     "init": -1,
-    "cr": "9"
+    "cr": "9",
+    "book": "SRD"
   },
   {
     "name": "Cloaker",
-    "link": "https://5e.tools/bestiary.html#cloaker_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Cloaker#2024",
     "hp": 91,
     "ac": 14,
     "str": 17,
@@ -1564,11 +1100,12 @@
     "cha": 7,
     "pp": 12,
     "init": 2,
-    "cr": "8"
+    "cr": "8",
+    "book": "SRD"
   },
   {
     "name": "Cloud Giant",
-    "link": "https://5e.tools/bestiary.html#cloud%20giant_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Cloud%20Giant#2024",
     "hp": 200,
     "ac": 14,
     "str": 27,
@@ -1579,11 +1116,12 @@
     "cha": 16,
     "pp": 21,
     "init": 0,
-    "cr": "9"
+    "cr": "9",
+    "book": "SRD"
   },
   {
     "name": "Cockatrice",
-    "link": "https://5e.tools/bestiary.html#cockatrice_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Cockatrice#2024",
     "hp": 22,
     "ac": 11,
     "str": 6,
@@ -1594,41 +1132,12 @@
     "cha": 5,
     "pp": 11,
     "init": 1,
-    "cr": "1/2"
-  },
-  {
-    "name": "Cockatrice Regent",
-    "link": "https://5e.tools/bestiary.html#cockatrice%20regent_xmm",
-    "hp": 136,
-    "ac": 15,
-    "str": 19,
-    "dex": 14,
-    "con": 16,
-    "int": 3,
-    "wis": 16,
-    "cha": 5,
-    "pp": 13,
-    "init": 2,
-    "cr": "8"
-  },
-  {
-    "name": "Colossus",
-    "link": "https://5e.tools/bestiary.html#colossus_xmm",
-    "hp": 553,
-    "ac": 23,
-    "str": 30,
-    "dex": 11,
-    "con": 30,
-    "int": 3,
-    "wis": 11,
-    "cha": 8,
-    "pp": 10,
-    "init": 0,
-    "cr": "25"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Commoner",
-    "link": "https://5e.tools/bestiary.html#commoner_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Commoner#2024",
     "hp": 4,
     "ac": 10,
     "str": 10,
@@ -1639,11 +1148,12 @@
     "cha": 10,
     "pp": 10,
     "init": 0,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Constrictor Snake",
-    "link": "https://5e.tools/bestiary.html#constrictor%20snake_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Constrictor%20Snake#2024",
     "hp": 13,
     "ac": 13,
     "str": 15,
@@ -1654,25 +1164,12 @@
     "cha": 3,
     "pp": 12,
     "init": 2,
-    "cr": "1/4"
-  },
-  {
-    "name": "Construct Spirit",
-    "link": "https://5e.tools/bestiary.html#construct%20spirit_xphb",
-    "hp": 40,
-    "ac": 13,
-    "str": 18,
-    "dex": 10,
-    "con": 18,
-    "int": 14,
-    "wis": 11,
-    "cha": 5,
-    "pp": 10,
-    "init": 0
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Copper Dragon Wyrmling",
-    "link": "https://5e.tools/bestiary.html#copper%20dragon%20wyrmling_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Copper%20Dragon%20Wyrmling#2024",
     "hp": 22,
     "ac": 16,
     "str": 15,
@@ -1683,11 +1180,12 @@
     "cha": 13,
     "pp": 14,
     "init": 1,
-    "cr": "1"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Couatl",
-    "link": "https://5e.tools/bestiary.html#couatl_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Couatl#2024",
     "hp": 60,
     "ac": 19,
     "str": 16,
@@ -1698,11 +1196,12 @@
     "cha": 18,
     "pp": 15,
     "init": 5,
-    "cr": "4"
+    "cr": "4",
+    "book": "SRD"
   },
   {
     "name": "Crab",
-    "link": "https://5e.tools/bestiary.html#crab_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Crab#2024",
     "hp": 3,
     "ac": 11,
     "str": 6,
@@ -1713,26 +1212,12 @@
     "cha": 2,
     "pp": 9,
     "init": 0,
-    "cr": "0"
-  },
-  {
-    "name": "Crawling Claw",
-    "link": "https://5e.tools/bestiary.html#crawling%20claw_xmm",
-    "hp": 2,
-    "ac": 12,
-    "str": 13,
-    "dex": 14,
-    "con": 11,
-    "int": 5,
-    "wis": 10,
-    "cha": 4,
-    "pp": 10,
-    "init": 2,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Crocodile",
-    "link": "https://5e.tools/bestiary.html#crocodile_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Crocodile#2024",
     "hp": 13,
     "ac": 12,
     "str": 15,
@@ -1743,11 +1228,12 @@
     "cha": 5,
     "pp": 10,
     "init": 0,
-    "cr": "1/2"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Cultist",
-    "link": "https://5e.tools/bestiary.html#cultist_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Cultist#2024",
     "hp": 9,
     "ac": 12,
     "str": 11,
@@ -1758,11 +1244,12 @@
     "cha": 10,
     "pp": 10,
     "init": 1,
-    "cr": "1/8"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Cultist Fanatic",
-    "link": "https://5e.tools/bestiary.html#cultist%20fanatic_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Cultist%20Fanatic#2024",
     "hp": 44,
     "ac": 13,
     "str": 11,
@@ -1773,71 +1260,12 @@
     "cha": 13,
     "pp": 12,
     "init": 2,
-    "cr": "2"
-  },
-  {
-    "name": "Cultist Hierophant",
-    "link": "https://5e.tools/bestiary.html#cultist%20hierophant_xmm",
-    "hp": 144,
-    "ac": 16,
-    "str": 14,
-    "dex": 18,
-    "con": 18,
-    "int": 13,
-    "wis": 16,
-    "cha": 20,
-    "pp": 17,
-    "init": 4,
-    "cr": "10"
-  },
-  {
-    "name": "Cyclops Oracle",
-    "link": "https://5e.tools/bestiary.html#cyclops%20oracle_xmm",
-    "hp": 207,
-    "ac": 16,
-    "str": 22,
-    "dex": 11,
-    "con": 20,
-    "int": 16,
-    "wis": 18,
-    "cha": 10,
-    "pp": 22,
-    "init": 0,
-    "cr": "10"
-  },
-  {
-    "name": "Cyclops Sentry",
-    "link": "https://5e.tools/bestiary.html#cyclops%20sentry_xmm",
-    "hp": 138,
-    "ac": 14,
-    "str": 22,
-    "dex": 11,
-    "con": 20,
-    "int": 8,
-    "wis": 6,
-    "cha": 10,
-    "pp": 8,
-    "init": 0,
-    "cr": "6"
-  },
-  {
-    "name": "Dao",
-    "link": "https://5e.tools/bestiary.html#dao_xmm",
-    "hp": 200,
-    "ac": 18,
-    "str": 23,
-    "dex": 12,
-    "con": 24,
-    "int": 12,
-    "wis": 13,
-    "cha": 18,
-    "pp": 11,
-    "init": 1,
-    "cr": "11"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Darkmantle",
-    "link": "https://5e.tools/bestiary.html#darkmantle_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Darkmantle#2024",
     "hp": 22,
     "ac": 11,
     "str": 16,
@@ -1848,26 +1276,12 @@
     "cha": 5,
     "pp": 10,
     "init": 1,
-    "cr": "1/2"
-  },
-  {
-    "name": "Death Cultist",
-    "link": "https://5e.tools/bestiary.html#death%20cultist_xmm",
-    "hp": 127,
-    "ac": 17,
-    "str": 19,
-    "dex": 12,
-    "con": 18,
-    "int": 12,
-    "wis": 16,
-    "cha": 14,
-    "pp": 16,
-    "init": 1,
-    "cr": "8"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Death Dog",
-    "link": "https://5e.tools/bestiary.html#death%20dog_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Death%20Dog#2024",
     "hp": 39,
     "ac": 12,
     "str": 15,
@@ -1878,71 +1292,12 @@
     "cha": 6,
     "pp": 15,
     "init": 2,
-    "cr": "1"
-  },
-  {
-    "name": "Death Knight",
-    "link": "https://5e.tools/bestiary.html#death%20knight_xmm",
-    "hp": 199,
-    "ac": 20,
-    "str": 20,
-    "dex": 11,
-    "con": 20,
-    "int": 12,
-    "wis": 16,
-    "cha": 18,
-    "pp": 13,
-    "init": 0,
-    "cr": "17"
-  },
-  {
-    "name": "Death Knight Aspirant",
-    "link": "https://5e.tools/bestiary.html#death%20knight%20aspirant_xmm",
-    "hp": 178,
-    "ac": 20,
-    "str": 20,
-    "dex": 10,
-    "con": 18,
-    "int": 10,
-    "wis": 12,
-    "cha": 16,
-    "pp": 11,
-    "init": 0,
-    "cr": "11"
-  },
-  {
-    "name": "Death Slaad",
-    "link": "https://5e.tools/bestiary.html#death%20slaad_xmm",
-    "hp": 178,
-    "ac": 18,
-    "str": 20,
-    "dex": 15,
-    "con": 19,
-    "int": 15,
-    "wis": 10,
-    "cha": 19,
-    "pp": 18,
-    "init": 2,
-    "cr": "10"
-  },
-  {
-    "name": "Death Tyrant",
-    "link": "https://5e.tools/bestiary.html#death%20tyrant_xmm",
-    "hp": 195,
-    "ac": 19,
-    "str": 18,
-    "dex": 14,
-    "con": 14,
-    "int": 19,
-    "wis": 15,
-    "cha": 19,
-    "pp": 22,
-    "init": 2,
-    "cr": "14"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Deer",
-    "link": "https://5e.tools/bestiary.html#deer_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Deer#2024",
     "hp": 4,
     "ac": 13,
     "str": 11,
@@ -1953,26 +1308,12 @@
     "cha": 5,
     "pp": 14,
     "init": 3,
-    "cr": "0"
-  },
-  {
-    "name": "Demilich",
-    "link": "https://5e.tools/bestiary.html#demilich_xmm",
-    "hp": 180,
-    "ac": 20,
-    "str": 1,
-    "dex": 20,
-    "con": 10,
-    "int": 20,
-    "wis": 17,
-    "cha": 20,
-    "pp": 13,
-    "init": 5,
-    "cr": "18"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Deva",
-    "link": "https://5e.tools/bestiary.html#deva_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Deva#2024",
     "hp": 229,
     "ac": 17,
     "str": 18,
@@ -1983,11 +1324,12 @@
     "cha": 20,
     "pp": 19,
     "init": 4,
-    "cr": "10"
+    "cr": "10",
+    "book": "SRD"
   },
   {
     "name": "Dire Wolf",
-    "link": "https://5e.tools/bestiary.html#dire%20wolf_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Dire%20Wolf#2024",
     "hp": 22,
     "ac": 14,
     "str": 17,
@@ -1998,41 +1340,12 @@
     "cha": 7,
     "pp": 15,
     "init": 2,
-    "cr": "1"
-  },
-  {
-    "name": "Dire Worg",
-    "link": "https://5e.tools/bestiary.html#dire%20worg_xmm",
-    "hp": 147,
-    "ac": 16,
-    "str": 22,
-    "dex": 14,
-    "con": 18,
-    "int": 7,
-    "wis": 16,
-    "cha": 8,
-    "pp": 21,
-    "init": 2,
-    "cr": "10"
-  },
-  {
-    "name": "Displacer Beast",
-    "link": "https://5e.tools/bestiary.html#displacer%20beast_xmm",
-    "hp": 76,
-    "ac": 13,
-    "str": 18,
-    "dex": 15,
-    "con": 16,
-    "int": 6,
-    "wis": 12,
-    "cha": 8,
-    "pp": 11,
-    "init": 2,
-    "cr": "3"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Djinni",
-    "link": "https://5e.tools/bestiary.html#djinni_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Djinni#2024",
     "hp": 218,
     "ac": 17,
     "str": 21,
@@ -2043,11 +1356,12 @@
     "cha": 20,
     "pp": 13,
     "init": 2,
-    "cr": "11"
+    "cr": "11",
+    "book": "SRD"
   },
   {
     "name": "Doppelganger",
-    "link": "https://5e.tools/bestiary.html#doppelganger_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Doppelganger#2024",
     "hp": 52,
     "ac": 14,
     "str": 11,
@@ -2058,40 +1372,12 @@
     "cha": 14,
     "pp": 11,
     "init": 4,
-    "cr": "3"
-  },
-  {
-    "name": "Dracolich",
-    "link": "https://5e.tools/bestiary.html#dracolich_xmm",
-    "hp": 225,
-    "ac": 20,
-    "str": 25,
-    "dex": 10,
-    "con": 23,
-    "int": 19,
-    "wis": 15,
-    "cha": 21,
-    "pp": 24,
-    "init": 0,
-    "cr": "17"
-  },
-  {
-    "name": "Draconic Spirit",
-    "link": "https://5e.tools/bestiary.html#draconic%20spirit_xphb",
-    "hp": 50,
-    "ac": 14,
-    "str": 19,
-    "dex": 14,
-    "con": 17,
-    "int": 10,
-    "wis": 14,
-    "cha": 14,
-    "pp": 12,
-    "init": 2
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Draft Horse",
-    "link": "https://5e.tools/bestiary.html#draft%20horse_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Draft%20Horse#2024",
     "hp": 15,
     "ac": 10,
     "str": 18,
@@ -2102,11 +1388,12 @@
     "cha": 7,
     "pp": 10,
     "init": 0,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Dragon Turtle",
-    "link": "https://5e.tools/bestiary.html#dragon%20turtle_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Dragon%20Turtle#2024",
     "hp": 356,
     "ac": 20,
     "str": 25,
@@ -2117,11 +1404,12 @@
     "cha": 12,
     "pp": 11,
     "init": 0,
-    "cr": "17"
+    "cr": "17",
+    "book": "SRD"
   },
   {
     "name": "Dretch",
-    "link": "https://5e.tools/bestiary.html#dretch_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Dretch#2024",
     "hp": 18,
     "ac": 11,
     "str": 12,
@@ -2132,11 +1420,12 @@
     "cha": 3,
     "pp": 9,
     "init": 0,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Drider",
-    "link": "https://5e.tools/bestiary.html#drider_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Drider#2024",
     "hp": 123,
     "ac": 19,
     "str": 16,
@@ -2147,11 +1436,12 @@
     "cha": 12,
     "pp": 16,
     "init": 4,
-    "cr": "6"
+    "cr": "6",
+    "book": "SRD"
   },
   {
     "name": "Druid",
-    "link": "https://5e.tools/bestiary.html#druid_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Druid#2024",
     "hp": 44,
     "ac": 13,
     "str": 10,
@@ -2162,11 +1452,12 @@
     "cha": 11,
     "pp": 15,
     "init": 1,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Dryad",
-    "link": "https://5e.tools/bestiary.html#dryad_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Dryad#2024",
     "hp": 22,
     "ac": 16,
     "str": 10,
@@ -2177,11 +1468,12 @@
     "cha": 18,
     "pp": 14,
     "init": 1,
-    "cr": "1"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Dust Mephit",
-    "link": "https://5e.tools/bestiary.html#dust%20mephit_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Dust%20Mephit#2024",
     "hp": 17,
     "ac": 12,
     "str": 5,
@@ -2192,11 +1484,12 @@
     "cha": 10,
     "pp": 12,
     "init": 2,
-    "cr": "1/2"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Eagle",
-    "link": "https://5e.tools/bestiary.html#eagle_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Eagle#2024",
     "hp": 4,
     "ac": 12,
     "str": 6,
@@ -2207,11 +1500,12 @@
     "cha": 7,
     "pp": 16,
     "init": 2,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Earth Elemental",
-    "link": "https://5e.tools/bestiary.html#earth%20elemental_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Earth%20Elemental#2024",
     "hp": 147,
     "ac": 17,
     "str": 20,
@@ -2222,11 +1516,12 @@
     "cha": 5,
     "pp": 10,
     "init": -1,
-    "cr": "5"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Efreeti",
-    "link": "https://5e.tools/bestiary.html#efreeti_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Efreeti#2024",
     "hp": 212,
     "ac": 17,
     "str": 22,
@@ -2237,55 +1532,12 @@
     "cha": 19,
     "pp": 12,
     "init": 1,
-    "cr": "11"
-  },
-  {
-    "name": "Elemental Cataclysm",
-    "link": "https://5e.tools/bestiary.html#elemental%20cataclysm_xmm",
-    "hp": 370,
-    "ac": 20,
-    "str": 26,
-    "dex": 19,
-    "con": 27,
-    "int": 9,
-    "wis": 14,
-    "cha": 9,
-    "pp": 12,
-    "init": 4,
-    "cr": "22"
-  },
-  {
-    "name": "Elemental Cultist",
-    "link": "https://5e.tools/bestiary.html#elemental%20cultist_xmm",
-    "hp": 135,
-    "ac": 16,
-    "str": 18,
-    "dex": 12,
-    "con": 16,
-    "int": 14,
-    "wis": 18,
-    "cha": 12,
-    "pp": 17,
-    "init": 1,
-    "cr": "8"
-  },
-  {
-    "name": "Elemental Spirit",
-    "link": "https://5e.tools/bestiary.html#elemental%20spirit_xphb",
-    "hp": 50,
-    "ac": 11,
-    "str": 18,
-    "dex": 15,
-    "con": 17,
-    "int": 4,
-    "wis": 10,
-    "cha": 16,
-    "pp": 10,
-    "init": 2
+    "cr": "11",
+    "book": "SRD"
   },
   {
     "name": "Elephant",
-    "link": "https://5e.tools/bestiary.html#elephant_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Elephant#2024",
     "hp": 76,
     "ac": 12,
     "str": 22,
@@ -2296,11 +1548,12 @@
     "cha": 6,
     "pp": 10,
     "init": -1,
-    "cr": "4"
+    "cr": "4",
+    "book": "SRD"
   },
   {
     "name": "Elk",
-    "link": "https://5e.tools/bestiary.html#elk_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Elk#2024",
     "hp": 11,
     "ac": 10,
     "str": 16,
@@ -2311,41 +1564,12 @@
     "cha": 6,
     "pp": 12,
     "init": 0,
-    "cr": "1/4"
-  },
-  {
-    "name": "Empyrean",
-    "link": "https://5e.tools/bestiary.html#empyrean_xmm",
-    "hp": 346,
-    "ac": 22,
-    "str": 30,
-    "dex": 21,
-    "con": 30,
-    "int": 21,
-    "wis": 22,
-    "cha": 27,
-    "pp": 23,
-    "init": 5,
-    "cr": "23"
-  },
-  {
-    "name": "Empyrean Iota",
-    "link": "https://5e.tools/bestiary.html#empyrean%20iota_xmm",
-    "hp": 22,
-    "ac": 13,
-    "str": 1,
-    "dex": 14,
-    "con": 10,
-    "int": 15,
-    "wis": 16,
-    "cha": 16,
-    "pp": 15,
-    "init": 2,
-    "cr": "1"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Erinyes",
-    "link": "https://5e.tools/bestiary.html#erinyes_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Erinyes#2024",
     "hp": 178,
     "ac": 18,
     "str": 18,
@@ -2356,11 +1580,12 @@
     "cha": 18,
     "pp": 16,
     "init": 3,
-    "cr": "12"
+    "cr": "12",
+    "book": "SRD"
   },
   {
     "name": "Ettercap",
-    "link": "https://5e.tools/bestiary.html#ettercap_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ettercap#2024",
     "hp": 44,
     "ac": 13,
     "str": 14,
@@ -2371,11 +1596,12 @@
     "cha": 8,
     "pp": 13,
     "init": 2,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Ettin",
-    "link": "https://5e.tools/bestiary.html#ettin_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ettin#2024",
     "hp": 85,
     "ac": 12,
     "str": 21,
@@ -2386,84 +1612,12 @@
     "cha": 8,
     "pp": 14,
     "init": -1,
-    "cr": "4"
-  },
-  {
-    "name": "Faerie Dragon Adult",
-    "link": "https://5e.tools/bestiary.html#faerie%20dragon%20adult_xmm",
-    "hp": 35,
-    "ac": 15,
-    "str": 3,
-    "dex": 20,
-    "con": 13,
-    "int": 12,
-    "wis": 12,
-    "cha": 14,
-    "pp": 13,
-    "init": 5,
-    "cr": "2"
-  },
-  {
-    "name": "Faerie Dragon Youth",
-    "link": "https://5e.tools/bestiary.html#faerie%20dragon%20youth_xmm",
-    "hp": 21,
-    "ac": 13,
-    "str": 3,
-    "dex": 16,
-    "con": 12,
-    "int": 12,
-    "wis": 12,
-    "cha": 14,
-    "pp": 13,
-    "init": 3,
-    "cr": "1"
-  },
-  {
-    "name": "Fey Spirit",
-    "link": "https://5e.tools/bestiary.html#fey%20spirit_xphb",
-    "hp": 30,
-    "ac": 12,
-    "str": 13,
-    "dex": 16,
-    "con": 14,
-    "int": 14,
-    "wis": 11,
-    "cha": 16,
-    "pp": 10,
-    "init": 3
-  },
-  {
-    "name": "Fiend Cultist",
-    "link": "https://5e.tools/bestiary.html#fiend%20cultist_xmm",
-    "hp": 127,
-    "ac": 16,
-    "str": 19,
-    "dex": 15,
-    "con": 16,
-    "int": 12,
-    "wis": 18,
-    "cha": 10,
-    "pp": 17,
-    "init": 2,
-    "cr": "8"
-  },
-  {
-    "name": "Fiendish Spirit",
-    "link": "https://5e.tools/bestiary.html#fiendish%20spirit_xphb",
-    "hp": 50,
-    "ac": 12,
-    "str": 13,
-    "dex": 16,
-    "con": 15,
-    "int": 10,
-    "wis": 10,
-    "cha": 16,
-    "pp": 10,
-    "init": 3
+    "cr": "4",
+    "book": "SRD"
   },
   {
     "name": "Fire Elemental",
-    "link": "https://5e.tools/bestiary.html#fire%20elemental_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Fire%20Elemental#2024",
     "hp": 93,
     "ac": 13,
     "str": 10,
@@ -2474,11 +1628,12 @@
     "cha": 7,
     "pp": 10,
     "init": 3,
-    "cr": "5"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Fire Giant",
-    "link": "https://5e.tools/bestiary.html#fire%20giant_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Fire%20Giant#2024",
     "hp": 162,
     "ac": 18,
     "str": 25,
@@ -2489,41 +1644,12 @@
     "cha": 13,
     "pp": 16,
     "init": -1,
-    "cr": "9"
-  },
-  {
-    "name": "Flameskull",
-    "link": "https://5e.tools/bestiary.html#flameskull_xmm",
-    "hp": 40,
-    "ac": 13,
-    "str": 1,
-    "dex": 17,
-    "con": 14,
-    "int": 16,
-    "wis": 10,
-    "cha": 11,
-    "pp": 12,
-    "init": 3,
-    "cr": "4"
-  },
-  {
-    "name": "Flaming Skeleton",
-    "link": "https://5e.tools/bestiary.html#flaming%20skeleton_xmm",
-    "hp": 65,
-    "ac": 15,
-    "str": 10,
-    "dex": 14,
-    "con": 15,
-    "int": 10,
-    "wis": 15,
-    "cha": 8,
-    "pp": 12,
-    "init": 2,
-    "cr": "3"
+    "cr": "9",
+    "book": "SRD"
   },
   {
     "name": "Flesh Golem",
-    "link": "https://5e.tools/bestiary.html#flesh%20golem_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Flesh%20Golem#2024",
     "hp": 127,
     "ac": 9,
     "str": 19,
@@ -2534,26 +1660,12 @@
     "cha": 5,
     "pp": 10,
     "init": -1,
-    "cr": "5"
-  },
-  {
-    "name": "Flumph",
-    "link": "https://5e.tools/bestiary.html#flumph_xmm",
-    "hp": 7,
-    "ac": 12,
-    "str": 6,
-    "dex": 15,
-    "con": 10,
-    "int": 14,
-    "wis": 14,
-    "cha": 11,
-    "pp": 12,
-    "init": 2,
-    "cr": "1/8"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Flying Snake",
-    "link": "https://5e.tools/bestiary.html#flying%20snake_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Flying%20Snake#2024",
     "hp": 5,
     "ac": 14,
     "str": 4,
@@ -2564,26 +1676,12 @@
     "cha": 5,
     "pp": 11,
     "init": 2,
-    "cr": "1/8"
-  },
-  {
-    "name": "Fomorian",
-    "link": "https://5e.tools/bestiary.html#fomorian_xmm",
-    "hp": 172,
-    "ac": 14,
-    "str": 23,
-    "dex": 10,
-    "con": 20,
-    "int": 9,
-    "wis": 14,
-    "cha": 6,
-    "pp": 18,
-    "init": 0,
-    "cr": "8"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Frog",
-    "link": "https://5e.tools/bestiary.html#frog_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Frog#2024",
     "hp": 1,
     "ac": 11,
     "str": 1,
@@ -2594,11 +1692,12 @@
     "cha": 3,
     "pp": 11,
     "init": 1,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Frost Giant",
-    "link": "https://5e.tools/bestiary.html#frost%20giant_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Frost%20Giant#2024",
     "hp": 149,
     "ac": 15,
     "str": 23,
@@ -2609,26 +1708,12 @@
     "cha": 12,
     "pp": 13,
     "init": -1,
-    "cr": "8"
-  },
-  {
-    "name": "Galeb Duhr",
-    "link": "https://5e.tools/bestiary.html#galeb%20duhr_xmm",
-    "hp": 123,
-    "ac": 16,
-    "str": 20,
-    "dex": 14,
-    "con": 20,
-    "int": 11,
-    "wis": 12,
-    "cha": 11,
-    "pp": 11,
-    "init": 2,
-    "cr": "6"
+    "cr": "8",
+    "book": "SRD"
   },
   {
     "name": "Gargoyle",
-    "link": "https://5e.tools/bestiary.html#gargoyle_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Gargoyle#2024",
     "hp": 67,
     "ac": 15,
     "str": 15,
@@ -2639,26 +1724,12 @@
     "cha": 7,
     "pp": 10,
     "init": 0,
-    "cr": "2"
-  },
-  {
-    "name": "Gas Spore Fungus",
-    "link": "https://5e.tools/bestiary.html#gas%20spore%20fungus_xmm",
-    "hp": 13,
-    "ac": 8,
-    "str": 5,
-    "dex": 1,
-    "con": 3,
-    "int": 1,
-    "wis": 1,
-    "cha": 1,
-    "pp": 5,
-    "init": -5,
-    "cr": "1/2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Gelatinous Cube",
-    "link": "https://5e.tools/bestiary.html#gelatinous%20cube_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Gelatinous%20Cube#2024",
     "hp": 63,
     "ac": 6,
     "str": 14,
@@ -2669,11 +1740,12 @@
     "cha": 1,
     "pp": 8,
     "init": -4,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Ghast",
-    "link": "https://5e.tools/bestiary.html#ghast_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ghast#2024",
     "hp": 36,
     "ac": 13,
     "str": 16,
@@ -2684,26 +1756,12 @@
     "cha": 8,
     "pp": 10,
     "init": 3,
-    "cr": "2"
-  },
-  {
-    "name": "Ghast Gravecaller",
-    "link": "https://5e.tools/bestiary.html#ghast%20gravecaller_xmm",
-    "hp": 97,
-    "ac": 16,
-    "str": 16,
-    "dex": 17,
-    "con": 14,
-    "int": 18,
-    "wis": 14,
-    "cha": 8,
-    "pp": 12,
-    "init": 3,
-    "cr": "6"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Ghost",
-    "link": "https://5e.tools/bestiary.html#ghost_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ghost#2024",
     "hp": 45,
     "ac": 11,
     "str": 7,
@@ -2714,11 +1772,12 @@
     "cha": 17,
     "pp": 11,
     "init": 1,
-    "cr": "4"
+    "cr": "4",
+    "book": "SRD"
   },
   {
     "name": "Ghoul",
-    "link": "https://5e.tools/bestiary.html#ghoul_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ghoul#2024",
     "hp": 22,
     "ac": 12,
     "str": 13,
@@ -2729,11 +1788,12 @@
     "cha": 6,
     "pp": 10,
     "init": 2,
-    "cr": "1"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Giant Ape",
-    "link": "https://5e.tools/bestiary.html#giant%20ape_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Ape#2024",
     "hp": 168,
     "ac": 12,
     "str": 23,
@@ -2744,26 +1804,12 @@
     "cha": 7,
     "pp": 14,
     "init": 2,
-    "cr": "7"
-  },
-  {
-    "name": "Giant Axe Beak",
-    "link": "https://5e.tools/bestiary.html#giant%20axe%20beak_xmm",
-    "hp": 84,
-    "ac": 15,
-    "str": 21,
-    "dex": 14,
-    "con": 19,
-    "int": 3,
-    "wis": 12,
-    "cha": 5,
-    "pp": 14,
-    "init": 2,
-    "cr": "5"
+    "cr": "7",
+    "book": "SRD"
   },
   {
     "name": "Giant Badger",
-    "link": "https://5e.tools/bestiary.html#giant%20badger_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Badger#2024",
     "hp": 15,
     "ac": 13,
     "str": 13,
@@ -2774,11 +1820,12 @@
     "cha": 5,
     "pp": 13,
     "init": 0,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Giant Bat",
-    "link": "https://5e.tools/bestiary.html#giant%20bat_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Bat#2024",
     "hp": 22,
     "ac": 13,
     "str": 15,
@@ -2789,11 +1836,12 @@
     "cha": 6,
     "pp": 11,
     "init": 3,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Giant Boar",
-    "link": "https://5e.tools/bestiary.html#giant%20boar_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Boar#2024",
     "hp": 42,
     "ac": 13,
     "str": 17,
@@ -2804,11 +1852,12 @@
     "cha": 5,
     "pp": 8,
     "init": 0,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Giant Centipede",
-    "link": "https://5e.tools/bestiary.html#giant%20centipede_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Centipede#2024",
     "hp": 9,
     "ac": 14,
     "str": 5,
@@ -2819,11 +1868,12 @@
     "cha": 3,
     "pp": 8,
     "init": 2,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Giant Constrictor Snake",
-    "link": "https://5e.tools/bestiary.html#giant%20constrictor%20snake_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Constrictor%20Snake#2024",
     "hp": 60,
     "ac": 12,
     "str": 19,
@@ -2834,11 +1884,12 @@
     "cha": 3,
     "pp": 12,
     "init": 2,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Giant Crab",
-    "link": "https://5e.tools/bestiary.html#giant%20crab_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Crab#2024",
     "hp": 13,
     "ac": 15,
     "str": 13,
@@ -2849,11 +1900,12 @@
     "cha": 3,
     "pp": 9,
     "init": 1,
-    "cr": "1/8"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Giant Crocodile",
-    "link": "https://5e.tools/bestiary.html#giant%20crocodile_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Crocodile#2024",
     "hp": 85,
     "ac": 14,
     "str": 21,
@@ -2864,11 +1916,12 @@
     "cha": 7,
     "pp": 10,
     "init": -1,
-    "cr": "5"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Giant Eagle",
-    "link": "https://5e.tools/bestiary.html#giant%20eagle_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Eagle#2024",
     "hp": 26,
     "ac": 13,
     "str": 16,
@@ -2879,11 +1932,12 @@
     "cha": 10,
     "pp": 16,
     "init": 3,
-    "cr": "1"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Giant Elk",
-    "link": "https://5e.tools/bestiary.html#giant%20elk_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Elk#2024",
     "hp": 42,
     "ac": 14,
     "str": 19,
@@ -2894,11 +1948,12 @@
     "cha": 10,
     "pp": 14,
     "init": 4,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Giant Fire Beetle",
-    "link": "https://5e.tools/bestiary.html#giant%20fire%20beetle_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Fire%20Beetle#2024",
     "hp": 4,
     "ac": 13,
     "str": 8,
@@ -2909,26 +1964,12 @@
     "cha": 3,
     "pp": 8,
     "init": 0,
-    "cr": "0"
-  },
-  {
-    "name": "Giant Fly",
-    "link": "https://5e.tools/bestiary.html#giant%20fly_xdmg",
-    "hp": 19,
-    "ac": 11,
-    "str": 14,
-    "dex": 13,
-    "con": 13,
-    "int": 2,
-    "wis": 10,
-    "cha": 3,
-    "pp": 10,
-    "init": 1,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Giant Frog",
-    "link": "https://5e.tools/bestiary.html#giant%20frog_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Frog#2024",
     "hp": 18,
     "ac": 11,
     "str": 12,
@@ -2939,11 +1980,12 @@
     "cha": 3,
     "pp": 12,
     "init": 1,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Giant Goat",
-    "link": "https://5e.tools/bestiary.html#giant%20goat_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Goat#2024",
     "hp": 19,
     "ac": 11,
     "str": 17,
@@ -2954,11 +1996,12 @@
     "cha": 6,
     "pp": 13,
     "init": 1,
-    "cr": "1/2"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Giant Hyena",
-    "link": "https://5e.tools/bestiary.html#giant%20hyena_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Hyena#2024",
     "hp": 45,
     "ac": 12,
     "str": 16,
@@ -2969,25 +2012,12 @@
     "cha": 7,
     "pp": 13,
     "init": 2,
-    "cr": "1"
-  },
-  {
-    "name": "Giant Insect",
-    "link": "https://5e.tools/bestiary.html#giant%20insect_xphb",
-    "hp": 30,
-    "ac": 11,
-    "str": 17,
-    "dex": 13,
-    "con": 15,
-    "int": 4,
-    "wis": 14,
-    "cha": 3,
-    "pp": 12,
-    "init": 1
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Giant Lizard",
-    "link": "https://5e.tools/bestiary.html#giant%20lizard_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Lizard#2024",
     "hp": 19,
     "ac": 12,
     "str": 15,
@@ -2998,11 +2028,12 @@
     "cha": 5,
     "pp": 10,
     "init": 1,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Giant Octopus",
-    "link": "https://5e.tools/bestiary.html#giant%20octopus_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Octopus#2024",
     "hp": 45,
     "ac": 11,
     "str": 17,
@@ -3013,11 +2044,12 @@
     "cha": 4,
     "pp": 14,
     "init": 1,
-    "cr": "1"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Giant Owl",
-    "link": "https://5e.tools/bestiary.html#giant%20owl_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Owl#2024",
     "hp": 19,
     "ac": 12,
     "str": 13,
@@ -3028,11 +2060,12 @@
     "cha": 10,
     "pp": 16,
     "init": 2,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Giant Rat",
-    "link": "https://5e.tools/bestiary.html#giant%20rat_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Rat#2024",
     "hp": 7,
     "ac": 13,
     "str": 7,
@@ -3043,11 +2076,12 @@
     "cha": 4,
     "pp": 12,
     "init": 3,
-    "cr": "1/8"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Giant Scorpion",
-    "link": "https://5e.tools/bestiary.html#giant%20scorpion_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Scorpion#2024",
     "hp": 52,
     "ac": 15,
     "str": 16,
@@ -3058,11 +2092,12 @@
     "cha": 3,
     "pp": 9,
     "init": 1,
-    "cr": "3"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Giant Seahorse",
-    "link": "https://5e.tools/bestiary.html#giant%20seahorse_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Seahorse#2024",
     "hp": 16,
     "ac": 14,
     "str": 15,
@@ -3073,11 +2108,12 @@
     "cha": 5,
     "pp": 11,
     "init": 1,
-    "cr": "1/2"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Giant Shark",
-    "link": "https://5e.tools/bestiary.html#giant%20shark_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Shark#2024",
     "hp": 92,
     "ac": 13,
     "str": 23,
@@ -3088,11 +2124,12 @@
     "cha": 5,
     "pp": 13,
     "init": 0,
-    "cr": "5"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Giant Spider",
-    "link": "https://5e.tools/bestiary.html#giant%20spider_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Spider#2024",
     "hp": 26,
     "ac": 14,
     "str": 14,
@@ -3103,26 +2140,12 @@
     "cha": 4,
     "pp": 14,
     "init": 3,
-    "cr": "1"
-  },
-  {
-    "name": "Giant Squid",
-    "link": "https://5e.tools/bestiary.html#giant%20squid_xmm",
-    "hp": 120,
-    "ac": 12,
-    "str": 23,
-    "dex": 14,
-    "con": 12,
-    "int": 5,
-    "wis": 11,
-    "cha": 4,
-    "pp": 16,
-    "init": 2,
-    "cr": "6"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Giant Toad",
-    "link": "https://5e.tools/bestiary.html#giant%20toad_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Toad#2024",
     "hp": 39,
     "ac": 11,
     "str": 15,
@@ -3133,11 +2156,12 @@
     "cha": 3,
     "pp": 10,
     "init": 1,
-    "cr": "1"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Giant Venomous Snake",
-    "link": "https://5e.tools/bestiary.html#giant%20venomous%20snake_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Venomous%20Snake#2024",
     "hp": 11,
     "ac": 14,
     "str": 10,
@@ -3148,11 +2172,12 @@
     "cha": 3,
     "pp": 12,
     "init": 4,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Giant Vulture",
-    "link": "https://5e.tools/bestiary.html#giant%20vulture_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Vulture#2024",
     "hp": 25,
     "ac": 10,
     "str": 15,
@@ -3163,11 +2188,12 @@
     "cha": 7,
     "pp": 13,
     "init": 0,
-    "cr": "1"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Giant Wasp",
-    "link": "https://5e.tools/bestiary.html#giant%20wasp_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Wasp#2024",
     "hp": 22,
     "ac": 13,
     "str": 10,
@@ -3178,11 +2204,12 @@
     "cha": 3,
     "pp": 10,
     "init": 2,
-    "cr": "1/2"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Giant Weasel",
-    "link": "https://5e.tools/bestiary.html#giant%20weasel_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Weasel#2024",
     "hp": 9,
     "ac": 13,
     "str": 11,
@@ -3193,11 +2220,12 @@
     "cha": 5,
     "pp": 13,
     "init": 3,
-    "cr": "1/8"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Giant Wolf Spider",
-    "link": "https://5e.tools/bestiary.html#giant%20wolf%20spider_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Giant%20Wolf%20Spider#2024",
     "hp": 11,
     "ac": 13,
     "str": 12,
@@ -3208,11 +2236,12 @@
     "cha": 4,
     "pp": 13,
     "init": 3,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Gibbering Mouther",
-    "link": "https://5e.tools/bestiary.html#gibbering%20mouther_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Gibbering%20Mouther#2024",
     "hp": 52,
     "ac": 9,
     "str": 10,
@@ -3223,101 +2252,12 @@
     "cha": 6,
     "pp": 10,
     "init": -1,
-    "cr": "2"
-  },
-  {
-    "name": "Githyanki Dracomancer",
-    "link": "https://5e.tools/bestiary.html#githyanki%20dracomancer_xmm",
-    "hp": 255,
-    "ac": 18,
-    "str": 10,
-    "dex": 16,
-    "con": 18,
-    "int": 20,
-    "wis": 16,
-    "cha": 18,
-    "pp": 18,
-    "init": 3,
-    "cr": "16"
-  },
-  {
-    "name": "Githyanki Knight",
-    "link": "https://5e.tools/bestiary.html#githyanki%20knight_xmm",
-    "hp": 117,
-    "ac": 18,
-    "str": 16,
-    "dex": 14,
-    "con": 15,
-    "int": 14,
-    "wis": 14,
-    "cha": 15,
-    "pp": 12,
-    "init": 2,
-    "cr": "8"
-  },
-  {
-    "name": "Githyanki Warrior",
-    "link": "https://5e.tools/bestiary.html#githyanki%20warrior_xmm",
-    "hp": 49,
-    "ac": 17,
-    "str": 15,
-    "dex": 14,
-    "con": 12,
-    "int": 13,
-    "wis": 13,
-    "cha": 10,
-    "pp": 11,
-    "init": 2,
-    "cr": "3"
-  },
-  {
-    "name": "Githzerai Monk",
-    "link": "https://5e.tools/bestiary.html#githzerai%20monk_xmm",
-    "hp": 38,
-    "ac": 14,
-    "str": 12,
-    "dex": 15,
-    "con": 12,
-    "int": 13,
-    "wis": 14,
-    "cha": 10,
-    "pp": 14,
-    "init": 2,
-    "cr": "2"
-  },
-  {
-    "name": "Githzerai Psion",
-    "link": "https://5e.tools/bestiary.html#githzerai%20psion_xmm",
-    "hp": 169,
-    "ac": 18,
-    "str": 12,
-    "dex": 18,
-    "con": 15,
-    "int": 19,
-    "wis": 18,
-    "cha": 14,
-    "pp": 18,
-    "init": 4,
-    "cr": "12"
-  },
-  {
-    "name": "Githzerai Zerth",
-    "link": "https://5e.tools/bestiary.html#githzerai%20zerth_xmm",
-    "hp": 84,
-    "ac": 17,
-    "str": 13,
-    "dex": 18,
-    "con": 15,
-    "int": 16,
-    "wis": 17,
-    "cha": 12,
-    "pp": 16,
-    "init": 4,
-    "cr": "6"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Glabrezu",
-    "link": "https://5e.tools/bestiary.html#glabrezu_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Glabrezu#2024",
     "hp": 189,
     "ac": 17,
     "str": 20,
@@ -3328,11 +2268,12 @@
     "cha": 16,
     "pp": 17,
     "init": 2,
-    "cr": "9"
+    "cr": "9",
+    "book": "SRD"
   },
   {
     "name": "Gladiator",
-    "link": "https://5e.tools/bestiary.html#gladiator_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Gladiator#2024",
     "hp": 112,
     "ac": 16,
     "str": 18,
@@ -3343,56 +2284,12 @@
     "cha": 15,
     "pp": 11,
     "init": 2,
-    "cr": "5"
-  },
-  {
-    "name": "Gnoll Demoniac",
-    "link": "https://5e.tools/bestiary.html#gnoll%20demoniac_xmm",
-    "hp": 135,
-    "ac": 16,
-    "str": 16,
-    "dex": 12,
-    "con": 17,
-    "int": 14,
-    "wis": 15,
-    "cha": 17,
-    "pp": 15,
-    "init": 1,
-    "cr": "8"
-  },
-  {
-    "name": "Gnoll Fang of Yeenoghu",
-    "link": "https://5e.tools/bestiary.html#gnoll%20fang%20of%20yeenoghu_xmm",
-    "hp": 71,
-    "ac": 14,
-    "str": 17,
-    "dex": 15,
-    "con": 15,
-    "int": 10,
-    "wis": 11,
-    "cha": 13,
-    "pp": 10,
-    "init": 2,
-    "cr": "4"
-  },
-  {
-    "name": "Gnoll Pack Lord",
-    "link": "https://5e.tools/bestiary.html#gnoll%20pack%20lord_xmm",
-    "hp": 49,
-    "ac": 15,
-    "str": 16,
-    "dex": 14,
-    "con": 13,
-    "int": 8,
-    "wis": 11,
-    "cha": 9,
-    "pp": 10,
-    "init": 2,
-    "cr": "2"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Gnoll Warrior",
-    "link": "https://5e.tools/bestiary.html#gnoll%20warrior_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Gnoll%20Warrior#2024",
     "hp": 27,
     "ac": 15,
     "str": 14,
@@ -3403,11 +2300,12 @@
     "cha": 7,
     "pp": 10,
     "init": 1,
-    "cr": "1/2"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Goat",
-    "link": "https://5e.tools/bestiary.html#goat_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Goat#2024",
     "hp": 4,
     "ac": 10,
     "str": 11,
@@ -3418,11 +2316,12 @@
     "cha": 5,
     "pp": 12,
     "init": 0,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Goblin Boss",
-    "link": "https://5e.tools/bestiary.html#goblin%20boss_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Goblin%20Boss#2024",
     "hp": 21,
     "ac": 17,
     "str": 10,
@@ -3433,26 +2332,12 @@
     "cha": 10,
     "pp": 9,
     "init": 2,
-    "cr": "1"
-  },
-  {
-    "name": "Goblin Hexer",
-    "link": "https://5e.tools/bestiary.html#goblin%20hexer_xmm",
-    "hp": 45,
-    "ac": 13,
-    "str": 8,
-    "dex": 16,
-    "con": 12,
-    "int": 16,
-    "wis": 10,
-    "cha": 10,
-    "pp": 10,
-    "init": 3,
-    "cr": "3"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Goblin Minion",
-    "link": "https://5e.tools/bestiary.html#goblin%20minion_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Goblin%20Minion#2024",
     "hp": 7,
     "ac": 12,
     "str": 8,
@@ -3463,11 +2348,12 @@
     "cha": 8,
     "pp": 9,
     "init": 2,
-    "cr": "1/8"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Goblin Warrior",
-    "link": "https://5e.tools/bestiary.html#goblin%20warrior_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Goblin%20Warrior#2024",
     "hp": 10,
     "ac": 15,
     "str": 8,
@@ -3478,11 +2364,12 @@
     "cha": 8,
     "pp": 9,
     "init": 2,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Gold Dragon Wyrmling",
-    "link": "https://5e.tools/bestiary.html#gold%20dragon%20wyrmling_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Gold%20Dragon%20Wyrmling#2024",
     "hp": 60,
     "ac": 17,
     "str": 19,
@@ -3493,11 +2380,12 @@
     "cha": 16,
     "pp": 14,
     "init": 2,
-    "cr": "3"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Gorgon",
-    "link": "https://5e.tools/bestiary.html#gorgon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Gorgon#2024",
     "hp": 114,
     "ac": 19,
     "str": 20,
@@ -3508,41 +2396,12 @@
     "cha": 7,
     "pp": 17,
     "init": 0,
-    "cr": "5"
-  },
-  {
-    "name": "Goristro",
-    "link": "https://5e.tools/bestiary.html#goristro_xmm",
-    "hp": 310,
-    "ac": 19,
-    "str": 25,
-    "dex": 11,
-    "con": 25,
-    "int": 6,
-    "wis": 13,
-    "cha": 14,
-    "pp": 17,
-    "init": 0,
-    "cr": "17"
-  },
-  {
-    "name": "Graveyard Revenant",
-    "link": "https://5e.tools/bestiary.html#graveyard%20revenant_xmm",
-    "hp": 161,
-    "ac": 14,
-    "str": 20,
-    "dex": 14,
-    "con": 20,
-    "int": 13,
-    "wis": 16,
-    "cha": 18,
-    "pp": 13,
-    "init": 2,
-    "cr": "7"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Gray Ooze",
-    "link": "https://5e.tools/bestiary.html#gray%20ooze_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Gray%20Ooze#2024",
     "hp": 22,
     "ac": 9,
     "str": 12,
@@ -3553,26 +2412,12 @@
     "cha": 2,
     "pp": 8,
     "init": -2,
-    "cr": "1/2"
-  },
-  {
-    "name": "Gray Slaad",
-    "link": "https://5e.tools/bestiary.html#gray%20slaad_xmm",
-    "hp": 150,
-    "ac": 18,
-    "str": 19,
-    "dex": 17,
-    "con": 16,
-    "int": 13,
-    "wis": 8,
-    "cha": 18,
-    "pp": 17,
-    "init": 3,
-    "cr": "9"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Green Dragon Wyrmling",
-    "link": "https://5e.tools/bestiary.html#green%20dragon%20wyrmling_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Green%20Dragon%20Wyrmling#2024",
     "hp": 38,
     "ac": 17,
     "str": 15,
@@ -3583,11 +2428,12 @@
     "cha": 13,
     "pp": 14,
     "init": 1,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Green Hag",
-    "link": "https://5e.tools/bestiary.html#green%20hag_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Green%20Hag#2024",
     "hp": 82,
     "ac": 17,
     "str": 18,
@@ -3598,41 +2444,12 @@
     "cha": 14,
     "pp": 14,
     "init": 1,
-    "cr": "3"
-  },
-  {
-    "name": "Green Slaad",
-    "link": "https://5e.tools/bestiary.html#green%20slaad_xmm",
-    "hp": 144,
-    "ac": 16,
-    "str": 16,
-    "dex": 15,
-    "con": 16,
-    "int": 11,
-    "wis": 8,
-    "cha": 18,
-    "pp": 12,
-    "init": 2,
-    "cr": "8"
-  },
-  {
-    "name": "Grell",
-    "link": "https://5e.tools/bestiary.html#grell_xmm",
-    "hp": 55,
-    "ac": 12,
-    "str": 15,
-    "dex": 14,
-    "con": 13,
-    "int": 12,
-    "wis": 11,
-    "cha": 9,
-    "pp": 14,
-    "init": 2,
-    "cr": "3"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Grick",
-    "link": "https://5e.tools/bestiary.html#grick_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Grick#2024",
     "hp": 54,
     "ac": 14,
     "str": 14,
@@ -3643,26 +2460,12 @@
     "cha": 5,
     "pp": 12,
     "init": 2,
-    "cr": "2"
-  },
-  {
-    "name": "Grick Ancient",
-    "link": "https://5e.tools/bestiary.html#grick%20ancient_xmm",
-    "hp": 135,
-    "ac": 18,
-    "str": 18,
-    "dex": 16,
-    "con": 15,
-    "int": 4,
-    "wis": 14,
-    "cha": 9,
-    "pp": 12,
-    "init": 3,
-    "cr": "7"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Griffon",
-    "link": "https://5e.tools/bestiary.html#griffon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Griffon#2024",
     "hp": 59,
     "ac": 12,
     "str": 18,
@@ -3673,11 +2476,12 @@
     "cha": 8,
     "pp": 15,
     "init": 2,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Grimlock",
-    "link": "https://5e.tools/bestiary.html#grimlock_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Grimlock#2024",
     "hp": 11,
     "ac": 11,
     "str": 16,
@@ -3688,11 +2492,12 @@
     "cha": 6,
     "pp": 13,
     "init": 1,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Guard",
-    "link": "https://5e.tools/bestiary.html#guard_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Guard#2024",
     "hp": 11,
     "ac": 16,
     "str": 13,
@@ -3703,11 +2508,12 @@
     "cha": 10,
     "pp": 12,
     "init": 1,
-    "cr": "1/8"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Guard Captain",
-    "link": "https://5e.tools/bestiary.html#guard%20captain_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Guard%20Captain#2024",
     "hp": 75,
     "ac": 18,
     "str": 18,
@@ -3718,11 +2524,12 @@
     "cha": 13,
     "pp": 14,
     "init": 2,
-    "cr": "4"
+    "cr": "4",
+    "book": "SRD"
   },
   {
     "name": "Guardian Naga",
-    "link": "https://5e.tools/bestiary.html#guardian%20naga_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Guardian%20Naga#2024",
     "hp": 136,
     "ac": 18,
     "str": 19,
@@ -3733,26 +2540,12 @@
     "cha": 18,
     "pp": 14,
     "init": 4,
-    "cr": "10"
-  },
-  {
-    "name": "Gulthias Blight",
-    "link": "https://5e.tools/bestiary.html#gulthias%20blight_xmm",
-    "hp": 264,
-    "ac": 20,
-    "str": 25,
-    "dex": 10,
-    "con": 22,
-    "int": 10,
-    "wis": 18,
-    "cha": 12,
-    "pp": 19,
-    "init": 0,
-    "cr": "16"
+    "cr": "10",
+    "book": "SRD"
   },
   {
     "name": "Half-Dragon",
-    "link": "https://5e.tools/bestiary.html#half-dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Half-Dragon#2024",
     "hp": 105,
     "ac": 18,
     "str": 19,
@@ -3763,11 +2556,12 @@
     "cha": 14,
     "pp": 15,
     "init": 2,
-    "cr": "5"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Harpy",
-    "link": "https://5e.tools/bestiary.html#harpy_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Harpy#2024",
     "hp": 38,
     "ac": 11,
     "str": 12,
@@ -3778,26 +2572,12 @@
     "cha": 13,
     "pp": 10,
     "init": 1,
-    "cr": "1"
-  },
-  {
-    "name": "Haunting Revenant",
-    "link": "https://5e.tools/bestiary.html#haunting%20revenant_xmm",
-    "hp": 203,
-    "ac": 20,
-    "str": 20,
-    "dex": 12,
-    "con": 18,
-    "int": 16,
-    "wis": 18,
-    "cha": 20,
-    "pp": 14,
-    "init": 1,
-    "cr": "10"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Hawk",
-    "link": "https://5e.tools/bestiary.html#hawk_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Hawk#2024",
     "hp": 1,
     "ac": 13,
     "str": 5,
@@ -3808,11 +2588,12 @@
     "cha": 6,
     "pp": 16,
     "init": 3,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Hell Hound",
-    "link": "https://5e.tools/bestiary.html#hell%20hound_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Hell%20Hound#2024",
     "hp": 58,
     "ac": 15,
     "str": 17,
@@ -3823,26 +2604,12 @@
     "cha": 6,
     "pp": 15,
     "init": 1,
-    "cr": "3"
-  },
-  {
-    "name": "Helmed Horror",
-    "link": "https://5e.tools/bestiary.html#helmed%20horror_xmm",
-    "hp": 67,
-    "ac": 20,
-    "str": 18,
-    "dex": 13,
-    "con": 16,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
-    "pp": 14,
-    "init": 1,
-    "cr": "4"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Hezrou",
-    "link": "https://5e.tools/bestiary.html#hezrou_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Hezrou#2024",
     "hp": 157,
     "ac": 18,
     "str": 19,
@@ -3853,11 +2620,12 @@
     "cha": 13,
     "pp": 11,
     "init": 3,
-    "cr": "8"
+    "cr": "8",
+    "book": "SRD"
   },
   {
     "name": "Hill Giant",
-    "link": "https://5e.tools/bestiary.html#hill%20giant_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Hill%20Giant#2024",
     "hp": 105,
     "ac": 13,
     "str": 21,
@@ -3868,11 +2636,12 @@
     "cha": 6,
     "pp": 12,
     "init": -1,
-    "cr": "5"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Hippogriff",
-    "link": "https://5e.tools/bestiary.html#hippogriff_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Hippogriff#2024",
     "hp": 26,
     "ac": 11,
     "str": 17,
@@ -3883,11 +2652,12 @@
     "cha": 8,
     "pp": 15,
     "init": 1,
-    "cr": "1"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Hippopotamus",
-    "link": "https://5e.tools/bestiary.html#hippopotamus_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Hippopotamus#2024",
     "hp": 82,
     "ac": 14,
     "str": 21,
@@ -3898,11 +2668,12 @@
     "cha": 4,
     "pp": 13,
     "init": -2,
-    "cr": "4"
+    "cr": "4",
+    "book": "SRD"
   },
   {
     "name": "Hobgoblin Captain",
-    "link": "https://5e.tools/bestiary.html#hobgoblin%20captain_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Hobgoblin%20Captain#2024",
     "hp": 58,
     "ac": 17,
     "str": 15,
@@ -3913,26 +2684,12 @@
     "cha": 13,
     "pp": 10,
     "init": 2,
-    "cr": "3"
-  },
-  {
-    "name": "Hobgoblin Warlord",
-    "link": "https://5e.tools/bestiary.html#hobgoblin%20warlord_xmm",
-    "hp": 112,
-    "ac": 20,
-    "str": 17,
-    "dex": 14,
-    "con": 16,
-    "int": 14,
-    "wis": 11,
-    "cha": 15,
-    "pp": 10,
-    "init": 2,
-    "cr": "6"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Hobgoblin Warrior",
-    "link": "https://5e.tools/bestiary.html#hobgoblin%20warrior_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Hobgoblin%20Warrior#2024",
     "hp": 11,
     "ac": 18,
     "str": 13,
@@ -3943,11 +2700,12 @@
     "cha": 9,
     "pp": 10,
     "init": 1,
-    "cr": "1/2"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Homunculus",
-    "link": "https://5e.tools/bestiary.html#homunculus_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Homunculus#2024",
     "hp": 4,
     "ac": 13,
     "str": 4,
@@ -3958,26 +2716,12 @@
     "cha": 7,
     "pp": 10,
     "init": 2,
-    "cr": "0"
-  },
-  {
-    "name": "Hook Horror",
-    "link": "https://5e.tools/bestiary.html#hook%20horror_xmm",
-    "hp": 75,
-    "ac": 15,
-    "str": 18,
-    "dex": 10,
-    "con": 15,
-    "int": 6,
-    "wis": 12,
-    "cha": 7,
-    "pp": 15,
-    "init": 0,
-    "cr": "3"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Horned Devil",
-    "link": "https://5e.tools/bestiary.html#horned%20devil_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Horned%20Devil#2024",
     "hp": 199,
     "ac": 18,
     "str": 22,
@@ -3988,11 +2732,12 @@
     "cha": 18,
     "pp": 13,
     "init": 3,
-    "cr": "11"
+    "cr": "11",
+    "book": "SRD"
   },
   {
     "name": "Hunter Shark",
-    "link": "https://5e.tools/bestiary.html#hunter%20shark_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Hunter%20Shark#2024",
     "hp": 45,
     "ac": 12,
     "str": 18,
@@ -4003,11 +2748,12 @@
     "cha": 4,
     "pp": 12,
     "init": 2,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Hydra",
-    "link": "https://5e.tools/bestiary.html#hydra_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Hydra#2024",
     "hp": 184,
     "ac": 15,
     "str": 20,
@@ -4018,11 +2764,12 @@
     "cha": 7,
     "pp": 16,
     "init": 1,
-    "cr": "8"
+    "cr": "8",
+    "book": "SRD"
   },
   {
     "name": "Hyena",
-    "link": "https://5e.tools/bestiary.html#hyena_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Hyena#2024",
     "hp": 5,
     "ac": 11,
     "str": 11,
@@ -4033,11 +2780,12 @@
     "cha": 5,
     "pp": 13,
     "init": 1,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Ice Devil",
-    "link": "https://5e.tools/bestiary.html#ice%20devil_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ice%20Devil#2024",
     "hp": 228,
     "ac": 18,
     "str": 21,
@@ -4048,11 +2796,12 @@
     "cha": 18,
     "pp": 17,
     "init": 2,
-    "cr": "14"
+    "cr": "14",
+    "book": "SRD"
   },
   {
     "name": "Ice Mephit",
-    "link": "https://5e.tools/bestiary.html#ice%20mephit_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ice%20Mephit#2024",
     "hp": 21,
     "ac": 11,
     "str": 7,
@@ -4063,11 +2812,12 @@
     "cha": 12,
     "pp": 12,
     "init": 1,
-    "cr": "1/2"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Imp",
-    "link": "https://5e.tools/bestiary.html#imp_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Imp#2024",
     "hp": 21,
     "ac": 13,
     "str": 6,
@@ -4078,11 +2828,12 @@
     "cha": 14,
     "pp": 11,
     "init": 3,
-    "cr": "1"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Incubus",
-    "link": "https://5e.tools/bestiary.html#incubus_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Incubus#2024",
     "hp": 66,
     "ac": 15,
     "str": 8,
@@ -4093,26 +2844,12 @@
     "cha": 20,
     "pp": 15,
     "init": 3,
-    "cr": "4"
-  },
-  {
-    "name": "Intellect Devourer",
-    "link": "https://5e.tools/bestiary.html#intellect%20devourer_xmm",
-    "hp": 28,
-    "ac": 12,
-    "str": 6,
-    "dex": 14,
-    "con": 13,
-    "int": 14,
-    "wis": 11,
-    "cha": 10,
-    "pp": 12,
-    "init": 2,
-    "cr": "2"
+    "cr": "4",
+    "book": "SRD"
   },
   {
     "name": "Invisible Stalker",
-    "link": "https://5e.tools/bestiary.html#invisible%20stalker_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Invisible%20Stalker#2024",
     "hp": 97,
     "ac": 14,
     "str": 16,
@@ -4123,11 +2860,12 @@
     "cha": 11,
     "pp": 18,
     "init": 4,
-    "cr": "6"
+    "cr": "6",
+    "book": "SRD"
   },
   {
     "name": "Iron Golem",
-    "link": "https://5e.tools/bestiary.html#iron%20golem_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Iron%20Golem#2024",
     "hp": 252,
     "ac": 20,
     "str": 24,
@@ -4138,11 +2876,12 @@
     "cha": 1,
     "pp": 10,
     "init": -1,
-    "cr": "16"
+    "cr": "16",
+    "book": "SRD"
   },
   {
     "name": "Jackal",
-    "link": "https://5e.tools/bestiary.html#jackal_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Jackal#2024",
     "hp": 3,
     "ac": 12,
     "str": 8,
@@ -4153,56 +2892,12 @@
     "cha": 6,
     "pp": 15,
     "init": 2,
-    "cr": "0"
-  },
-  {
-    "name": "Jackalwere",
-    "link": "https://5e.tools/bestiary.html#jackalwere_xmm",
-    "hp": 18,
-    "ac": 12,
-    "str": 11,
-    "dex": 15,
-    "con": 12,
-    "int": 13,
-    "wis": 11,
-    "cha": 10,
-    "pp": 14,
-    "init": 2,
-    "cr": "1/2"
-  },
-  {
-    "name": "Juvenile Shadow Dragon",
-    "link": "https://5e.tools/bestiary.html#juvenile%20shadow%20dragon_xmm",
-    "hp": 45,
-    "ac": 15,
-    "str": 17,
-    "dex": 14,
-    "con": 17,
-    "int": 12,
-    "wis": 11,
-    "cha": 15,
-    "pp": 14,
-    "init": 2,
-    "cr": "4"
-  },
-  {
-    "name": "Kenku",
-    "link": "https://5e.tools/bestiary.html#kenku_xmm",
-    "hp": 13,
-    "ac": 13,
-    "str": 10,
-    "dex": 16,
-    "con": 10,
-    "int": 11,
-    "wis": 10,
-    "cha": 10,
-    "pp": 12,
-    "init": 3,
-    "cr": "1/4"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Killer Whale",
-    "link": "https://5e.tools/bestiary.html#killer%20whale_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Killer%20Whale#2024",
     "hp": 90,
     "ac": 12,
     "str": 19,
@@ -4213,11 +2908,12 @@
     "cha": 7,
     "pp": 13,
     "init": 2,
-    "cr": "3"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Knight",
-    "link": "https://5e.tools/bestiary.html#knight_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Knight#2024",
     "hp": 52,
     "ac": 18,
     "str": 16,
@@ -4228,11 +2924,12 @@
     "cha": 15,
     "pp": 10,
     "init": 0,
-    "cr": "3"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Kobold Warrior",
-    "link": "https://5e.tools/bestiary.html#kobold%20warrior_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Kobold%20Warrior#2024",
     "hp": 7,
     "ac": 14,
     "str": 7,
@@ -4243,11 +2940,12 @@
     "cha": 8,
     "pp": 8,
     "init": 2,
-    "cr": "1/8"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Kraken",
-    "link": "https://5e.tools/bestiary.html#kraken_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Kraken#2024",
     "hp": 481,
     "ac": 18,
     "str": 30,
@@ -4258,86 +2956,12 @@
     "cha": 20,
     "pp": 21,
     "init": 0,
-    "cr": "23"
-  },
-  {
-    "name": "Kuo-toa",
-    "link": "https://5e.tools/bestiary.html#kuo-toa_xmm",
-    "hp": 18,
-    "ac": 13,
-    "str": 13,
-    "dex": 10,
-    "con": 11,
-    "int": 11,
-    "wis": 10,
-    "cha": 8,
-    "pp": 14,
-    "init": 0,
-    "cr": "1/4"
-  },
-  {
-    "name": "Kuo-toa Archpriest",
-    "link": "https://5e.tools/bestiary.html#kuo-toa%20archpriest_xmm",
-    "hp": 105,
-    "ac": 13,
-    "str": 16,
-    "dex": 14,
-    "con": 16,
-    "int": 13,
-    "wis": 16,
-    "cha": 14,
-    "pp": 19,
-    "init": 2,
-    "cr": "6"
-  },
-  {
-    "name": "Kuo-toa Monitor",
-    "link": "https://5e.tools/bestiary.html#kuo-toa%20monitor_xmm",
-    "hp": 65,
-    "ac": 13,
-    "str": 16,
-    "dex": 10,
-    "con": 14,
-    "int": 12,
-    "wis": 14,
-    "cha": 11,
-    "pp": 16,
-    "init": 0,
-    "cr": "3"
-  },
-  {
-    "name": "Kuo-toa Whip",
-    "link": "https://5e.tools/bestiary.html#kuo-toa%20whip_xmm",
-    "hp": 45,
-    "ac": 11,
-    "str": 14,
-    "dex": 10,
-    "con": 14,
-    "int": 12,
-    "wis": 14,
-    "cha": 11,
-    "pp": 16,
-    "init": 0,
-    "cr": "1"
-  },
-  {
-    "name": "Lacedon Ghoul",
-    "link": "https://5e.tools/bestiary.html#lacedon%20ghoul_xmm",
-    "hp": 22,
-    "ac": 12,
-    "str": 13,
-    "dex": 15,
-    "con": 10,
-    "int": 7,
-    "wis": 10,
-    "cha": 6,
-    "pp": 10,
-    "init": 2,
-    "cr": "1"
+    "cr": "23",
+    "book": "SRD"
   },
   {
     "name": "Lamia",
-    "link": "https://5e.tools/bestiary.html#lamia_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Lamia#2024",
     "hp": 97,
     "ac": 13,
     "str": 16,
@@ -4348,26 +2972,12 @@
     "cha": 16,
     "pp": 12,
     "init": 1,
-    "cr": "4"
-  },
-  {
-    "name": "Larva",
-    "link": "https://5e.tools/bestiary.html#larva_xmm",
-    "hp": 9,
-    "ac": 9,
-    "str": 9,
-    "dex": 9,
-    "con": 10,
-    "int": 6,
-    "wis": 10,
-    "cha": 2,
-    "pp": 10,
-    "init": -1,
-    "cr": "0"
+    "cr": "4",
+    "book": "SRD"
   },
   {
     "name": "Lemure",
-    "link": "https://5e.tools/bestiary.html#lemure_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Lemure#2024",
     "hp": 9,
     "ac": 9,
     "str": 10,
@@ -4378,11 +2988,12 @@
     "cha": 3,
     "pp": 10,
     "init": -3,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Lich",
-    "link": "https://5e.tools/bestiary.html#lich_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Lich#2024",
     "hp": 315,
     "ac": 20,
     "str": 11,
@@ -4393,11 +3004,12 @@
     "cha": 16,
     "pp": 19,
     "init": 3,
-    "cr": "21"
+    "cr": "21",
+    "book": "SRD"
   },
   {
     "name": "Lion",
-    "link": "https://5e.tools/bestiary.html#lion_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Lion#2024",
     "hp": 22,
     "ac": 12,
     "str": 17,
@@ -4408,11 +3020,12 @@
     "cha": 8,
     "pp": 13,
     "init": 2,
-    "cr": "1"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Lizard",
-    "link": "https://5e.tools/bestiary.html#lizard_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Lizard#2024",
     "hp": 2,
     "ac": 10,
     "str": 2,
@@ -4423,41 +3036,12 @@
     "cha": 3,
     "pp": 9,
     "init": 0,
-    "cr": "0"
-  },
-  {
-    "name": "Lizardfolk Geomancer",
-    "link": "https://5e.tools/bestiary.html#lizardfolk%20geomancer_xmm",
-    "hp": 33,
-    "ac": 13,
-    "str": 15,
-    "dex": 10,
-    "con": 13,
-    "int": 10,
-    "wis": 15,
-    "cha": 8,
-    "pp": 14,
-    "init": 0,
-    "cr": "2"
-  },
-  {
-    "name": "Lizardfolk Sovereign",
-    "link": "https://5e.tools/bestiary.html#lizardfolk%20sovereign_xmm",
-    "hp": 78,
-    "ac": 15,
-    "str": 17,
-    "dex": 12,
-    "con": 15,
-    "int": 11,
-    "wis": 11,
-    "cha": 15,
-    "pp": 14,
-    "init": 1,
-    "cr": "4"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Mage",
-    "link": "https://5e.tools/bestiary.html#mage_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Mage#2024",
     "hp": 81,
     "ac": 15,
     "str": 9,
@@ -4468,26 +3052,12 @@
     "cha": 11,
     "pp": 14,
     "init": 2,
-    "cr": "6"
-  },
-  {
-    "name": "Mage Apprentice",
-    "link": "https://5e.tools/bestiary.html#mage%20apprentice_xmm",
-    "hp": 49,
-    "ac": 15,
-    "str": 8,
-    "dex": 14,
-    "con": 12,
-    "int": 16,
-    "wis": 13,
-    "cha": 10,
-    "pp": 13,
-    "init": 2,
-    "cr": "2"
+    "cr": "6",
+    "book": "SRD"
   },
   {
     "name": "Magma Mephit",
-    "link": "https://5e.tools/bestiary.html#magma%20mephit_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Magma%20Mephit#2024",
     "hp": 18,
     "ac": 11,
     "str": 8,
@@ -4498,11 +3068,12 @@
     "cha": 10,
     "pp": 10,
     "init": 1,
-    "cr": "1/2"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Magmin",
-    "link": "https://5e.tools/bestiary.html#magmin_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Magmin#2024",
     "hp": 13,
     "ac": 14,
     "str": 7,
@@ -4513,11 +3084,12 @@
     "cha": 10,
     "pp": 10,
     "init": 2,
-    "cr": "1/2"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Mammoth",
-    "link": "https://5e.tools/bestiary.html#mammoth_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Mammoth#2024",
     "hp": 126,
     "ac": 13,
     "str": 24,
@@ -4528,41 +3100,12 @@
     "cha": 6,
     "pp": 10,
     "init": -1,
-    "cr": "6"
-  },
-  {
-    "name": "Manes",
-    "link": "https://5e.tools/bestiary.html#manes_xmm",
-    "hp": 9,
-    "ac": 9,
-    "str": 10,
-    "dex": 9,
-    "con": 13,
-    "int": 3,
-    "wis": 8,
-    "cha": 4,
-    "pp": 9,
-    "init": -1,
-    "cr": "1/8"
-  },
-  {
-    "name": "Manes Vaporspawn",
-    "link": "https://5e.tools/bestiary.html#manes%20vaporspawn_xmm",
-    "hp": 19,
-    "ac": 13,
-    "str": 14,
-    "dex": 12,
-    "con": 15,
-    "int": 5,
-    "wis": 8,
-    "cha": 3,
-    "pp": 9,
-    "init": 1,
-    "cr": "1"
+    "cr": "6",
+    "book": "SRD"
   },
   {
     "name": "Manticore",
-    "link": "https://5e.tools/bestiary.html#manticore_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Manticore#2024",
     "hp": 68,
     "ac": 14,
     "str": 17,
@@ -4573,26 +3116,12 @@
     "cha": 8,
     "pp": 11,
     "init": 3,
-    "cr": "3"
-  },
-  {
-    "name": "Marid",
-    "link": "https://5e.tools/bestiary.html#marid_xmm",
-    "hp": 229,
-    "ac": 17,
-    "str": 22,
-    "dex": 12,
-    "con": 26,
-    "int": 18,
-    "wis": 17,
-    "cha": 18,
-    "pp": 13,
-    "init": 1,
-    "cr": "11"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Marilith",
-    "link": "https://5e.tools/bestiary.html#marilith_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Marilith#2024",
     "hp": 220,
     "ac": 16,
     "str": 18,
@@ -4603,11 +3132,12 @@
     "cha": 20,
     "pp": 18,
     "init": 5,
-    "cr": "16"
+    "cr": "16",
+    "book": "SRD"
   },
   {
     "name": "Mastiff",
-    "link": "https://5e.tools/bestiary.html#mastiff_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Mastiff#2024",
     "hp": 5,
     "ac": 12,
     "str": 13,
@@ -4618,11 +3148,12 @@
     "cha": 7,
     "pp": 15,
     "init": 2,
-    "cr": "1/8"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Medusa",
-    "link": "https://5e.tools/bestiary.html#medusa_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Medusa#2024",
     "hp": 127,
     "ac": 15,
     "str": 10,
@@ -4633,11 +3164,12 @@
     "cha": 15,
     "pp": 14,
     "init": 3,
-    "cr": "6"
+    "cr": "6",
+    "book": "SRD"
   },
   {
     "name": "Merfolk Skirmisher",
-    "link": "https://5e.tools/bestiary.html#merfolk%20skirmisher_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Merfolk%20Skirmisher#2024",
     "hp": 11,
     "ac": 11,
     "str": 10,
@@ -4648,26 +3180,12 @@
     "cha": 12,
     "pp": 12,
     "init": 1,
-    "cr": "1/8"
-  },
-  {
-    "name": "Merfolk Wavebender",
-    "link": "https://5e.tools/bestiary.html#merfolk%20wavebender_xmm",
-    "hp": 97,
-    "ac": 14,
-    "str": 10,
-    "dex": 18,
-    "con": 14,
-    "int": 13,
-    "wis": 19,
-    "cha": 15,
-    "pp": 17,
-    "init": 4,
-    "cr": "6"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Merrow",
-    "link": "https://5e.tools/bestiary.html#merrow_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Merrow#2024",
     "hp": 45,
     "ac": 13,
     "str": 18,
@@ -4678,26 +3196,12 @@
     "cha": 9,
     "pp": 10,
     "init": 2,
-    "cr": "2"
-  },
-  {
-    "name": "Mezzoloth",
-    "link": "https://5e.tools/bestiary.html#mezzoloth_xmm",
-    "hp": 75,
-    "ac": 18,
-    "str": 18,
-    "dex": 11,
-    "con": 16,
-    "int": 7,
-    "wis": 14,
-    "cha": 10,
-    "pp": 15,
-    "init": 0,
-    "cr": "5"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Mimic",
-    "link": "https://5e.tools/bestiary.html#mimic_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Mimic#2024",
     "hp": 58,
     "ac": 12,
     "str": 17,
@@ -4708,41 +3212,12 @@
     "cha": 8,
     "pp": 11,
     "init": 1,
-    "cr": "2"
-  },
-  {
-    "name": "Mind Flayer",
-    "link": "https://5e.tools/bestiary.html#mind%20flayer_xmm",
-    "hp": 99,
-    "ac": 15,
-    "str": 11,
-    "dex": 12,
-    "con": 12,
-    "int": 19,
-    "wis": 17,
-    "cha": 17,
-    "pp": 16,
-    "init": 1,
-    "cr": "7"
-  },
-  {
-    "name": "Mind Flayer Arcanist",
-    "link": "https://5e.tools/bestiary.html#mind%20flayer%20arcanist_xmm",
-    "hp": 143,
-    "ac": 16,
-    "str": 11,
-    "dex": 14,
-    "con": 13,
-    "int": 20,
-    "wis": 17,
-    "cha": 17,
-    "pp": 17,
-    "init": 2,
-    "cr": "11"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Minotaur of Baphomet",
-    "link": "https://5e.tools/bestiary.html#minotaur%20of%20baphomet_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Minotaur%20of%20Baphomet#2024",
     "hp": 85,
     "ac": 14,
     "str": 18,
@@ -4753,11 +3228,12 @@
     "cha": 9,
     "pp": 17,
     "init": 0,
-    "cr": "3"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Minotaur Skeleton",
-    "link": "https://5e.tools/bestiary.html#minotaur%20skeleton_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Minotaur%20Skeleton#2024",
     "hp": 45,
     "ac": 12,
     "str": 18,
@@ -4768,101 +3244,12 @@
     "cha": 5,
     "pp": 9,
     "init": 0,
-    "cr": "2"
-  },
-  {
-    "name": "Modron Duodrone",
-    "link": "https://5e.tools/bestiary.html#modron%20duodrone_xmm",
-    "hp": 11,
-    "ac": 15,
-    "str": 11,
-    "dex": 13,
-    "con": 12,
-    "int": 6,
-    "wis": 10,
-    "cha": 7,
-    "pp": 10,
-    "init": 1,
-    "cr": "1/4"
-  },
-  {
-    "name": "Modron Monodrone",
-    "link": "https://5e.tools/bestiary.html#modron%20monodrone_xmm",
-    "hp": 5,
-    "ac": 15,
-    "str": 10,
-    "dex": 14,
-    "con": 12,
-    "int": 4,
-    "wis": 10,
-    "cha": 5,
-    "pp": 10,
-    "init": 2,
-    "cr": "1/8"
-  },
-  {
-    "name": "Modron Pentadrone",
-    "link": "https://5e.tools/bestiary.html#modron%20pentadrone_xmm",
-    "hp": 32,
-    "ac": 16,
-    "str": 15,
-    "dex": 14,
-    "con": 12,
-    "int": 10,
-    "wis": 10,
-    "cha": 13,
-    "pp": 14,
-    "init": 2,
-    "cr": "2"
-  },
-  {
-    "name": "Modron Quadrone",
-    "link": "https://5e.tools/bestiary.html#modron%20quadrone_xmm",
-    "hp": 22,
-    "ac": 16,
-    "str": 12,
-    "dex": 14,
-    "con": 12,
-    "int": 10,
-    "wis": 10,
-    "cha": 11,
-    "pp": 12,
-    "init": 2,
-    "cr": "1"
-  },
-  {
-    "name": "Modron Tridrone",
-    "link": "https://5e.tools/bestiary.html#modron%20tridrone_xmm",
-    "hp": 16,
-    "ac": 15,
-    "str": 12,
-    "dex": 13,
-    "con": 12,
-    "int": 9,
-    "wis": 10,
-    "cha": 9,
-    "pp": 10,
-    "init": 1,
-    "cr": "1/2"
-  },
-  {
-    "name": "Mud Mephit",
-    "link": "https://5e.tools/bestiary.html#mud%20mephit_xmm",
-    "hp": 13,
-    "ac": 11,
-    "str": 8,
-    "dex": 12,
-    "con": 12,
-    "int": 9,
-    "wis": 11,
-    "cha": 7,
-    "pp": 10,
-    "init": 1,
-    "cr": "1/4"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Mule",
-    "link": "https://5e.tools/bestiary.html#mule_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Mule#2024",
     "hp": 11,
     "ac": 10,
     "str": 14,
@@ -4873,11 +3260,12 @@
     "cha": 5,
     "pp": 10,
     "init": 0,
-    "cr": "1/8"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Mummy",
-    "link": "https://5e.tools/bestiary.html#mummy_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Mummy#2024",
     "hp": 58,
     "ac": 11,
     "str": 16,
@@ -4888,11 +3276,12 @@
     "cha": 12,
     "pp": 11,
     "init": -1,
-    "cr": "3"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Mummy Lord",
-    "link": "https://5e.tools/bestiary.html#mummy%20lord_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Mummy%20Lord#2024",
     "hp": 187,
     "ac": 17,
     "str": 18,
@@ -4903,71 +3292,12 @@
     "cha": 16,
     "pp": 19,
     "init": 0,
-    "cr": "15"
-  },
-  {
-    "name": "Myconid Adult",
-    "link": "https://5e.tools/bestiary.html#myconid%20adult_xmm",
-    "hp": 16,
-    "ac": 12,
-    "str": 10,
-    "dex": 10,
-    "con": 12,
-    "int": 10,
-    "wis": 13,
-    "cha": 7,
-    "pp": 11,
-    "init": 0,
-    "cr": "1/2"
-  },
-  {
-    "name": "Myconid Sovereign",
-    "link": "https://5e.tools/bestiary.html#myconid%20sovereign_xmm",
-    "hp": 45,
-    "ac": 13,
-    "str": 12,
-    "dex": 10,
-    "con": 14,
-    "int": 13,
-    "wis": 15,
-    "cha": 10,
-    "pp": 12,
-    "init": 0,
-    "cr": "2"
-  },
-  {
-    "name": "Myconid Spore Servant",
-    "link": "https://5e.tools/bestiary.html#myconid%20spore%20servant_xmm",
-    "hp": 37,
-    "ac": 13,
-    "str": 16,
-    "dex": 12,
-    "con": 16,
-    "int": 2,
-    "wis": 6,
-    "cha": 1,
-    "pp": 8,
-    "init": 1,
-    "cr": "1"
-  },
-  {
-    "name": "Myconid Sprout",
-    "link": "https://5e.tools/bestiary.html#myconid%20sprout_xmm",
-    "hp": 3,
-    "ac": 10,
-    "str": 8,
-    "dex": 10,
-    "con": 10,
-    "int": 8,
-    "wis": 11,
-    "cha": 5,
-    "pp": 10,
-    "init": 0,
-    "cr": "0"
+    "cr": "15",
+    "book": "SRD"
   },
   {
     "name": "Nalfeshnee",
-    "link": "https://5e.tools/bestiary.html#nalfeshnee_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Nalfeshnee#2024",
     "hp": 184,
     "ac": 18,
     "str": 21,
@@ -4978,26 +3308,12 @@
     "cha": 15,
     "pp": 11,
     "init": 0,
-    "cr": "13"
-  },
-  {
-    "name": "Needle Blight",
-    "link": "https://5e.tools/bestiary.html#needle%20blight_xmm",
-    "hp": 16,
-    "ac": 12,
-    "str": 12,
-    "dex": 12,
-    "con": 13,
-    "int": 4,
-    "wis": 8,
-    "cha": 3,
-    "pp": 9,
-    "init": 1,
-    "cr": "1/4"
+    "cr": "13",
+    "book": "SRD"
   },
   {
     "name": "Night Hag",
-    "link": "https://5e.tools/bestiary.html#night%20hag_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Night%20Hag#2024",
     "hp": 112,
     "ac": 17,
     "str": 18,
@@ -5008,11 +3324,12 @@
     "cha": 16,
     "pp": 15,
     "init": 2,
-    "cr": "5"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Nightmare",
-    "link": "https://5e.tools/bestiary.html#nightmare_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Nightmare#2024",
     "hp": 68,
     "ac": 13,
     "str": 18,
@@ -5023,11 +3340,12 @@
     "cha": 15,
     "pp": 11,
     "init": 2,
-    "cr": "3"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Noble",
-    "link": "https://5e.tools/bestiary.html#noble_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Noble#2024",
     "hp": 9,
     "ac": 15,
     "str": 11,
@@ -5038,56 +3356,12 @@
     "cha": 16,
     "pp": 12,
     "init": 1,
-    "cr": "1/8"
-  },
-  {
-    "name": "Noble Prodigy",
-    "link": "https://5e.tools/bestiary.html#noble%20prodigy_xmm",
-    "hp": 148,
-    "ac": 16,
-    "str": 8,
-    "dex": 16,
-    "con": 12,
-    "int": 15,
-    "wis": 14,
-    "cha": 19,
-    "pp": 16,
-    "init": 3,
-    "cr": "10"
-  },
-  {
-    "name": "Nothic",
-    "link": "https://5e.tools/bestiary.html#nothic_xmm",
-    "hp": 45,
-    "ac": 15,
-    "str": 14,
-    "dex": 16,
-    "con": 16,
-    "int": 13,
-    "wis": 10,
-    "cha": 8,
-    "pp": 14,
-    "init": 3,
-    "cr": "2"
-  },
-  {
-    "name": "Nycaloth",
-    "link": "https://5e.tools/bestiary.html#nycaloth_xmm",
-    "hp": 152,
-    "ac": 18,
-    "str": 20,
-    "dex": 11,
-    "con": 19,
-    "int": 12,
-    "wis": 10,
-    "cha": 15,
-    "pp": 14,
-    "init": 0,
-    "cr": "9"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Ochre Jelly",
-    "link": "https://5e.tools/bestiary.html#ochre%20jelly_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ochre%20Jelly#2024",
     "hp": 52,
     "ac": 8,
     "str": 15,
@@ -5098,26 +3372,12 @@
     "cha": 1,
     "pp": 8,
     "init": -2,
-    "cr": "2"
-  },
-  {
-    "name": "Octopus",
-    "link": "https://5e.tools/bestiary.html#octopus_xmm",
-    "hp": 3,
-    "ac": 12,
-    "str": 4,
-    "dex": 15,
-    "con": 11,
-    "int": 3,
-    "wis": 10,
-    "cha": 4,
-    "pp": 12,
-    "init": 2,
-    "cr": "0"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Ogre",
-    "link": "https://5e.tools/bestiary.html#ogre_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ogre#2024",
     "hp": 68,
     "ac": 11,
     "str": 19,
@@ -5128,11 +3388,12 @@
     "cha": 7,
     "pp": 8,
     "init": -1,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Ogre Zombie",
-    "link": "https://5e.tools/bestiary.html#ogre%20zombie_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Ogre%20Zombie#2024",
     "hp": 85,
     "ac": 8,
     "str": 19,
@@ -5143,26 +3404,12 @@
     "cha": 5,
     "pp": 8,
     "init": -2,
-    "cr": "2"
-  },
-  {
-    "name": "Ogrillon Ogre",
-    "link": "https://5e.tools/bestiary.html#ogrillon%20ogre_xmm",
-    "hp": 52,
-    "ac": 12,
-    "str": 17,
-    "dex": 10,
-    "con": 14,
-    "int": 7,
-    "wis": 9,
-    "cha": 10,
-    "pp": 9,
-    "init": 0,
-    "cr": "1"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Oni",
-    "link": "https://5e.tools/bestiary.html#oni_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Oni#2024",
     "hp": 119,
     "ac": 17,
     "str": 19,
@@ -5173,25 +3420,12 @@
     "cha": 15,
     "pp": 14,
     "init": 0,
-    "cr": "7"
-  },
-  {
-    "name": "Otherworldly Steed",
-    "link": "https://5e.tools/bestiary.html#otherworldly%20steed_xphb",
-    "hp": 5,
-    "ac": 10,
-    "str": 18,
-    "dex": 12,
-    "con": 14,
-    "int": 6,
-    "wis": 12,
-    "cha": 8,
-    "pp": 11,
-    "init": 1
+    "cr": "7",
+    "book": "SRD"
   },
   {
     "name": "Otyugh",
-    "link": "https://5e.tools/bestiary.html#otyugh_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Otyugh#2024",
     "hp": 104,
     "ac": 14,
     "str": 16,
@@ -5202,11 +3436,12 @@
     "cha": 6,
     "pp": 11,
     "init": 0,
-    "cr": "5"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Owl",
-    "link": "https://5e.tools/bestiary.html#owl_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Owl#2024",
     "hp": 1,
     "ac": 11,
     "str": 3,
@@ -5217,11 +3452,12 @@
     "cha": 7,
     "pp": 15,
     "init": 1,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Owlbear",
-    "link": "https://5e.tools/bestiary.html#owlbear_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Owlbear#2024",
     "hp": 59,
     "ac": 13,
     "str": 20,
@@ -5232,11 +3468,12 @@
     "cha": 7,
     "pp": 15,
     "init": 1,
-    "cr": "3"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Panther",
-    "link": "https://5e.tools/bestiary.html#panther_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Panther#2024",
     "hp": 13,
     "ac": 13,
     "str": 14,
@@ -5247,11 +3484,12 @@
     "cha": 7,
     "pp": 14,
     "init": 3,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Pegasus",
-    "link": "https://5e.tools/bestiary.html#pegasus_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Pegasus#2024",
     "hp": 59,
     "ac": 12,
     "str": 18,
@@ -5262,71 +3500,12 @@
     "cha": 13,
     "pp": 16,
     "init": 2,
-    "cr": "2"
-  },
-  {
-    "name": "Performer",
-    "link": "https://5e.tools/bestiary.html#performer_xmm",
-    "hp": 27,
-    "ac": 13,
-    "str": 12,
-    "dex": 16,
-    "con": 12,
-    "int": 13,
-    "wis": 14,
-    "cha": 16,
-    "pp": 12,
-    "init": 3,
-    "cr": "1/2"
-  },
-  {
-    "name": "Performer Legend",
-    "link": "https://5e.tools/bestiary.html#performer%20legend_xmm",
-    "hp": 162,
-    "ac": 20,
-    "str": 12,
-    "dex": 20,
-    "con": 14,
-    "int": 15,
-    "wis": 16,
-    "cha": 20,
-    "pp": 17,
-    "init": 5,
-    "cr": "10"
-  },
-  {
-    "name": "Performer Maestro",
-    "link": "https://5e.tools/bestiary.html#performer%20maestro_xmm",
-    "hp": 110,
-    "ac": 18,
-    "str": 12,
-    "dex": 18,
-    "con": 14,
-    "int": 13,
-    "wis": 14,
-    "cha": 19,
-    "pp": 15,
-    "init": 4,
-    "cr": "6"
-  },
-  {
-    "name": "Peryton",
-    "link": "https://5e.tools/bestiary.html#peryton_xmm",
-    "hp": 33,
-    "ac": 13,
-    "str": 16,
-    "dex": 12,
-    "con": 13,
-    "int": 9,
-    "wis": 12,
-    "cha": 10,
-    "pp": 15,
-    "init": 1,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Phase Spider",
-    "link": "https://5e.tools/bestiary.html#phase%20spider_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Phase%20Spider#2024",
     "hp": 45,
     "ac": 14,
     "str": 15,
@@ -5337,26 +3516,12 @@
     "cha": 6,
     "pp": 10,
     "init": 3,
-    "cr": "3"
-  },
-  {
-    "name": "Piercer",
-    "link": "https://5e.tools/bestiary.html#piercer_xmm",
-    "hp": 22,
-    "ac": 15,
-    "str": 13,
-    "dex": 13,
-    "con": 16,
-    "int": 1,
-    "wis": 7,
-    "cha": 3,
-    "pp": 8,
-    "init": 1,
-    "cr": "1/2"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Piranha",
-    "link": "https://5e.tools/bestiary.html#piranha_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Piranha#2024",
     "hp": 1,
     "ac": 13,
     "str": 2,
@@ -5367,11 +3532,12 @@
     "cha": 2,
     "pp": 8,
     "init": 3,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Pirate",
-    "link": "https://5e.tools/bestiary.html#pirate_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Pirate#2024",
     "hp": 33,
     "ac": 14,
     "str": 10,
@@ -5382,26 +3548,12 @@
     "cha": 14,
     "pp": 11,
     "init": 3,
-    "cr": "1"
-  },
-  {
-    "name": "Pirate Admiral",
-    "link": "https://5e.tools/bestiary.html#pirate%20admiral_xmm",
-    "hp": 182,
-    "ac": 20,
-    "str": 14,
-    "dex": 22,
-    "con": 14,
-    "int": 12,
-    "wis": 14,
-    "cha": 19,
-    "pp": 16,
-    "init": 6,
-    "cr": "12"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Pirate Captain",
-    "link": "https://5e.tools/bestiary.html#pirate%20captain_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Pirate%20Captain#2024",
     "hp": 84,
     "ac": 17,
     "str": 10,
@@ -5412,11 +3564,12 @@
     "cha": 17,
     "pp": 15,
     "init": 4,
-    "cr": "6"
+    "cr": "6",
+    "book": "SRD"
   },
   {
     "name": "Pit Fiend",
-    "link": "https://5e.tools/bestiary.html#pit%20fiend_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Pit%20Fiend#2024",
     "hp": 337,
     "ac": 21,
     "str": 26,
@@ -5427,41 +3580,12 @@
     "cha": 24,
     "pp": 20,
     "init": 2,
-    "cr": "20"
-  },
-  {
-    "name": "Pixie",
-    "link": "https://5e.tools/bestiary.html#pixie_xmm",
-    "hp": 9,
-    "ac": 15,
-    "str": 2,
-    "dex": 20,
-    "con": 8,
-    "int": 10,
-    "wis": 14,
-    "cha": 15,
-    "pp": 14,
-    "init": 5,
-    "cr": "1/4"
-  },
-  {
-    "name": "Pixie Wonderbringer",
-    "link": "https://5e.tools/bestiary.html#pixie%20wonderbringer_xmm",
-    "hp": 60,
-    "ac": 15,
-    "str": 2,
-    "dex": 20,
-    "con": 10,
-    "int": 11,
-    "wis": 14,
-    "cha": 18,
-    "pp": 15,
-    "init": 5,
-    "cr": "5"
+    "cr": "20",
+    "book": "SRD"
   },
   {
     "name": "Planetar",
-    "link": "https://5e.tools/bestiary.html#planetar_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Planetar#2024",
     "hp": 262,
     "ac": 19,
     "str": 24,
@@ -5472,11 +3596,12 @@
     "cha": 25,
     "pp": 21,
     "init": 5,
-    "cr": "16"
+    "cr": "16",
+    "book": "SRD"
   },
   {
     "name": "Plesiosaurus",
-    "link": "https://5e.tools/bestiary.html#plesiosaurus_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Plesiosaurus#2024",
     "hp": 68,
     "ac": 13,
     "str": 18,
@@ -5487,11 +3612,12 @@
     "cha": 5,
     "pp": 13,
     "init": 2,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Polar Bear",
-    "link": "https://5e.tools/bestiary.html#polar%20bear_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Polar%20Bear#2024",
     "hp": 42,
     "ac": 12,
     "str": 20,
@@ -5502,26 +3628,12 @@
     "cha": 7,
     "pp": 15,
     "init": 2,
-    "cr": "2"
-  },
-  {
-    "name": "Poltergeist",
-    "link": "https://5e.tools/bestiary.html#poltergeist_xmm",
-    "hp": 22,
-    "ac": 12,
-    "str": 1,
-    "dex": 14,
-    "con": 11,
-    "int": 10,
-    "wis": 10,
-    "cha": 14,
-    "pp": 10,
-    "init": 2,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Pony",
-    "link": "https://5e.tools/bestiary.html#pony_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Pony#2024",
     "hp": 11,
     "ac": 10,
     "str": 15,
@@ -5532,11 +3644,12 @@
     "cha": 7,
     "pp": 10,
     "init": 0,
-    "cr": "1/8"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Priest",
-    "link": "https://5e.tools/bestiary.html#priest_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Priest#2024",
     "hp": 38,
     "ac": 13,
     "str": 16,
@@ -5547,11 +3660,12 @@
     "cha": 13,
     "pp": 15,
     "init": 0,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Priest Acolyte",
-    "link": "https://5e.tools/bestiary.html#priest%20acolyte_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Priest%20Acolyte#2024",
     "hp": 11,
     "ac": 13,
     "str": 14,
@@ -5562,26 +3676,12 @@
     "cha": 11,
     "pp": 12,
     "init": 0,
-    "cr": "1/4"
-  },
-  {
-    "name": "Primeval Owlbear",
-    "link": "https://5e.tools/bestiary.html#primeval%20owlbear_xmm",
-    "hp": 126,
-    "ac": 16,
-    "str": 22,
-    "dex": 14,
-    "con": 19,
-    "int": 8,
-    "wis": 15,
-    "cha": 7,
-    "pp": 18,
-    "init": 2,
-    "cr": "7"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Pseudodragon",
-    "link": "https://5e.tools/bestiary.html#pseudodragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Pseudodragon#2024",
     "hp": 10,
     "ac": 14,
     "str": 6,
@@ -5592,26 +3692,12 @@
     "cha": 10,
     "pp": 15,
     "init": 2,
-    "cr": "1/4"
-  },
-  {
-    "name": "Psychic Gray Ooze",
-    "link": "https://5e.tools/bestiary.html#psychic%20gray%20ooze_xmm",
-    "hp": 37,
-    "ac": 9,
-    "str": 12,
-    "dex": 8,
-    "con": 16,
-    "int": 10,
-    "wis": 6,
-    "cha": 2,
-    "pp": 8,
-    "init": -1,
-    "cr": "1"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Pteranodon",
-    "link": "https://5e.tools/bestiary.html#pteranodon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Pteranodon#2024",
     "hp": 13,
     "ac": 13,
     "str": 12,
@@ -5622,11 +3708,12 @@
     "cha": 5,
     "pp": 11,
     "init": 2,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Purple Worm",
-    "link": "https://5e.tools/bestiary.html#purple%20worm_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Purple%20Worm#2024",
     "hp": 247,
     "ac": 18,
     "str": 28,
@@ -5637,41 +3724,12 @@
     "cha": 4,
     "pp": 9,
     "init": -2,
-    "cr": "15"
-  },
-  {
-    "name": "Quaggoth",
-    "link": "https://5e.tools/bestiary.html#quaggoth_xmm",
-    "hp": 45,
-    "ac": 13,
-    "str": 17,
-    "dex": 12,
-    "con": 16,
-    "int": 6,
-    "wis": 12,
-    "cha": 7,
-    "pp": 11,
-    "init": 1,
-    "cr": "2"
-  },
-  {
-    "name": "Quaggoth Thonot",
-    "link": "https://5e.tools/bestiary.html#quaggoth%20thonot_xmm",
-    "hp": 67,
-    "ac": 15,
-    "str": 17,
-    "dex": 12,
-    "con": 16,
-    "int": 6,
-    "wis": 14,
-    "cha": 7,
-    "pp": 12,
-    "init": 1,
-    "cr": "3"
+    "cr": "15",
+    "book": "SRD"
   },
   {
     "name": "Quasit",
-    "link": "https://5e.tools/bestiary.html#quasit_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Quasit#2024",
     "hp": 25,
     "ac": 13,
     "str": 5,
@@ -5682,26 +3740,12 @@
     "cha": 10,
     "pp": 10,
     "init": 3,
-    "cr": "1"
-  },
-  {
-    "name": "Questing Knight",
-    "link": "https://5e.tools/bestiary.html#questing%20knight_xmm",
-    "hp": 202,
-    "ac": 18,
-    "str": 20,
-    "dex": 16,
-    "con": 16,
-    "int": 11,
-    "wis": 12,
-    "cha": 18,
-    "pp": 15,
-    "init": 3,
-    "cr": "12"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Rakshasa",
-    "link": "https://5e.tools/bestiary.html#rakshasa_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Rakshasa#2024",
     "hp": 221,
     "ac": 17,
     "str": 14,
@@ -5712,11 +3756,12 @@
     "cha": 20,
     "pp": 18,
     "init": 3,
-    "cr": "13"
+    "cr": "13",
+    "book": "SRD"
   },
   {
     "name": "Rat",
-    "link": "https://5e.tools/bestiary.html#rat_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Rat#2024",
     "hp": 1,
     "ac": 10,
     "str": 2,
@@ -5727,11 +3772,12 @@
     "cha": 4,
     "pp": 12,
     "init": 0,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Raven",
-    "link": "https://5e.tools/bestiary.html#raven_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Raven#2024",
     "hp": 2,
     "ac": 12,
     "str": 2,
@@ -5742,11 +3788,12 @@
     "cha": 6,
     "pp": 13,
     "init": 2,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Red Dragon Wyrmling",
-    "link": "https://5e.tools/bestiary.html#red%20dragon%20wyrmling_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Red%20Dragon%20Wyrmling#2024",
     "hp": 75,
     "ac": 17,
     "str": 19,
@@ -5757,26 +3804,12 @@
     "cha": 15,
     "pp": 14,
     "init": 0,
-    "cr": "4"
-  },
-  {
-    "name": "Red Slaad",
-    "link": "https://5e.tools/bestiary.html#red%20slaad_xmm",
-    "hp": 93,
-    "ac": 14,
-    "str": 16,
-    "dex": 12,
-    "con": 16,
-    "int": 6,
-    "wis": 6,
-    "cha": 7,
-    "pp": 11,
-    "init": 1,
-    "cr": "5"
+    "cr": "4",
+    "book": "SRD"
   },
   {
     "name": "Reef Shark",
-    "link": "https://5e.tools/bestiary.html#reef%20shark_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Reef%20Shark#2024",
     "hp": 22,
     "ac": 12,
     "str": 14,
@@ -5787,11 +3820,12 @@
     "cha": 4,
     "pp": 12,
     "init": 2,
-    "cr": "1/2"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Remorhaz",
-    "link": "https://5e.tools/bestiary.html#remorhaz_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Remorhaz#2024",
     "hp": 195,
     "ac": 17,
     "str": 24,
@@ -5802,26 +3836,12 @@
     "cha": 5,
     "pp": 10,
     "init": 1,
-    "cr": "11"
-  },
-  {
-    "name": "Revenant",
-    "link": "https://5e.tools/bestiary.html#revenant_xmm",
-    "hp": 127,
-    "ac": 13,
-    "str": 18,
-    "dex": 14,
-    "con": 18,
-    "int": 13,
-    "wis": 16,
-    "cha": 18,
-    "pp": 13,
-    "init": 2,
-    "cr": "5"
+    "cr": "11",
+    "book": "SRD"
   },
   {
     "name": "Rhinoceros",
-    "link": "https://5e.tools/bestiary.html#rhinoceros_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Rhinoceros#2024",
     "hp": 45,
     "ac": 13,
     "str": 21,
@@ -5832,11 +3852,12 @@
     "cha": 6,
     "pp": 11,
     "init": -1,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Riding Horse",
-    "link": "https://5e.tools/bestiary.html#riding%20horse_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Riding%20Horse#2024",
     "hp": 13,
     "ac": 11,
     "str": 16,
@@ -5847,11 +3868,12 @@
     "cha": 7,
     "pp": 10,
     "init": 1,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Roc",
-    "link": "https://5e.tools/bestiary.html#roc_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Roc#2024",
     "hp": 248,
     "ac": 15,
     "str": 28,
@@ -5862,11 +3884,12 @@
     "cha": 9,
     "pp": 18,
     "init": 0,
-    "cr": "11"
+    "cr": "11",
+    "book": "SRD"
   },
   {
     "name": "Roper",
-    "link": "https://5e.tools/bestiary.html#roper_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Roper#2024",
     "hp": 93,
     "ac": 20,
     "str": 18,
@@ -5877,11 +3900,12 @@
     "cha": 6,
     "pp": 16,
     "init": -1,
-    "cr": "5"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Rust Monster",
-    "link": "https://5e.tools/bestiary.html#rust%20monster_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Rust%20Monster#2024",
     "hp": 33,
     "ac": 14,
     "str": 13,
@@ -5892,11 +3916,12 @@
     "cha": 6,
     "pp": 11,
     "init": 1,
-    "cr": "1/2"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Saber-Toothed Tiger",
-    "link": "https://5e.tools/bestiary.html#saber-toothed%20tiger_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Saber-Toothed%20Tiger#2024",
     "hp": 52,
     "ac": 13,
     "str": 18,
@@ -5907,41 +3932,12 @@
     "cha": 8,
     "pp": 15,
     "init": 3,
-    "cr": "2"
-  },
-  {
-    "name": "Sahuagin Baron",
-    "link": "https://5e.tools/bestiary.html#sahuagin%20baron_xmm",
-    "hp": 76,
-    "ac": 16,
-    "str": 19,
-    "dex": 15,
-    "con": 16,
-    "int": 14,
-    "wis": 13,
-    "cha": 17,
-    "pp": 17,
-    "init": 2,
-    "cr": "5"
-  },
-  {
-    "name": "Sahuagin Priest",
-    "link": "https://5e.tools/bestiary.html#sahuagin%20priest_xmm",
-    "hp": 38,
-    "ac": 12,
-    "str": 13,
-    "dex": 11,
-    "con": 12,
-    "int": 12,
-    "wis": 14,
-    "cha": 13,
-    "pp": 16,
-    "init": 0,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Sahuagin Warrior",
-    "link": "https://5e.tools/bestiary.html#sahuagin%20warrior_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Sahuagin%20Warrior#2024",
     "hp": 22,
     "ac": 12,
     "str": 13,
@@ -5952,11 +3948,12 @@
     "cha": 9,
     "pp": 15,
     "init": 0,
-    "cr": "1/2"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Salamander",
-    "link": "https://5e.tools/bestiary.html#salamander_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Salamander#2024",
     "hp": 90,
     "ac": 15,
     "str": 18,
@@ -5967,41 +3964,12 @@
     "cha": 12,
     "pp": 10,
     "init": 2,
-    "cr": "5"
-  },
-  {
-    "name": "Salamander Fire Snake",
-    "link": "https://5e.tools/bestiary.html#salamander%20fire%20snake_xmm",
-    "hp": 27,
-    "ac": 14,
-    "str": 12,
-    "dex": 14,
-    "con": 11,
-    "int": 7,
-    "wis": 10,
-    "cha": 8,
-    "pp": 10,
-    "init": 2,
-    "cr": "1"
-  },
-  {
-    "name": "Salamander Inferno Master",
-    "link": "https://5e.tools/bestiary.html#salamander%20inferno%20master_xmm",
-    "hp": 256,
-    "ac": 18,
-    "str": 24,
-    "dex": 16,
-    "con": 18,
-    "int": 14,
-    "wis": 10,
-    "cha": 20,
-    "pp": 10,
-    "init": 3,
-    "cr": "15"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Satyr",
-    "link": "https://5e.tools/bestiary.html#satyr_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Satyr#2024",
     "hp": 31,
     "ac": 13,
     "str": 12,
@@ -6012,41 +3980,12 @@
     "cha": 14,
     "pp": 12,
     "init": 3,
-    "cr": "1/2"
-  },
-  {
-    "name": "Satyr Revelmaster",
-    "link": "https://5e.tools/bestiary.html#satyr%20revelmaster_xmm",
-    "hp": 82,
-    "ac": 17,
-    "str": 12,
-    "dex": 18,
-    "con": 12,
-    "int": 12,
-    "wis": 14,
-    "cha": 17,
-    "pp": 15,
-    "init": 4,
-    "cr": "6"
-  },
-  {
-    "name": "Scarecrow",
-    "link": "https://5e.tools/bestiary.html#scarecrow_xmm",
-    "hp": 27,
-    "ac": 11,
-    "str": 11,
-    "dex": 13,
-    "con": 11,
-    "int": 10,
-    "wis": 10,
-    "cha": 13,
-    "pp": 10,
-    "init": 1,
-    "cr": "1"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Scorpion",
-    "link": "https://5e.tools/bestiary.html#scorpion_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Scorpion#2024",
     "hp": 1,
     "ac": 11,
     "str": 2,
@@ -6057,11 +3996,12 @@
     "cha": 2,
     "pp": 9,
     "init": 0,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Scout",
-    "link": "https://5e.tools/bestiary.html#scout_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Scout#2024",
     "hp": 16,
     "ac": 13,
     "str": 11,
@@ -6072,26 +4012,12 @@
     "cha": 11,
     "pp": 15,
     "init": 2,
-    "cr": "1/2"
-  },
-  {
-    "name": "Scout Captain",
-    "link": "https://5e.tools/bestiary.html#scout%20captain_xmm",
-    "hp": 66,
-    "ac": 15,
-    "str": 11,
-    "dex": 16,
-    "con": 12,
-    "int": 14,
-    "wis": 15,
-    "cha": 11,
-    "pp": 16,
-    "init": 3,
-    "cr": "3"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Sea Hag",
-    "link": "https://5e.tools/bestiary.html#sea%20hag_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Sea%20Hag#2024",
     "hp": 52,
     "ac": 14,
     "str": 16,
@@ -6102,11 +4028,12 @@
     "cha": 13,
     "pp": 11,
     "init": 1,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Seahorse",
-    "link": "https://5e.tools/bestiary.html#seahorse_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Seahorse#2024",
     "hp": 1,
     "ac": 12,
     "str": 1,
@@ -6117,11 +4044,12 @@
     "cha": 2,
     "pp": 12,
     "init": 1,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Shadow",
-    "link": "https://5e.tools/bestiary.html#shadow_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Shadow#2024",
     "hp": 27,
     "ac": 12,
     "str": 6,
@@ -6132,41 +4060,12 @@
     "cha": 8,
     "pp": 10,
     "init": 2,
-    "cr": "1/2"
-  },
-  {
-    "name": "Shadow Demon",
-    "link": "https://5e.tools/bestiary.html#shadow%20demon_xmm",
-    "hp": 66,
-    "ac": 14,
-    "str": 1,
-    "dex": 17,
-    "con": 12,
-    "int": 14,
-    "wis": 13,
-    "cha": 14,
-    "pp": 11,
-    "init": 3,
-    "cr": "4"
-  },
-  {
-    "name": "Shadow Dragon",
-    "link": "https://5e.tools/bestiary.html#shadow%20dragon_xmm",
-    "hp": 189,
-    "ac": 16,
-    "str": 21,
-    "dex": 19,
-    "con": 18,
-    "int": 14,
-    "wis": 12,
-    "cha": 18,
-    "pp": 21,
-    "init": 4,
-    "cr": "13"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Shambling Mound",
-    "link": "https://5e.tools/bestiary.html#shambling%20mound_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Shambling%20Mound#2024",
     "hp": 110,
     "ac": 15,
     "str": 18,
@@ -6177,11 +4076,12 @@
     "cha": 5,
     "pp": 10,
     "init": -1,
-    "cr": "5"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Shield Guardian",
-    "link": "https://5e.tools/bestiary.html#shield%20guardian_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Shield%20Guardian#2024",
     "hp": 142,
     "ac": 17,
     "str": 18,
@@ -6192,11 +4092,12 @@
     "cha": 3,
     "pp": 10,
     "init": -1,
-    "cr": "7"
+    "cr": "7",
+    "book": "SRD"
   },
   {
     "name": "Shrieker Fungus",
-    "link": "https://5e.tools/bestiary.html#shrieker%20fungus_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Shrieker%20Fungus#2024",
     "hp": 13,
     "ac": 5,
     "str": 1,
@@ -6207,11 +4108,12 @@
     "cha": 1,
     "pp": 6,
     "init": -5,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Silver Dragon Wyrmling",
-    "link": "https://5e.tools/bestiary.html#silver%20dragon%20wyrmling_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Silver%20Dragon%20Wyrmling#2024",
     "hp": 45,
     "ac": 17,
     "str": 19,
@@ -6222,11 +4124,12 @@
     "cha": 15,
     "pp": 14,
     "init": 0,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Skeleton",
-    "link": "https://5e.tools/bestiary.html#skeleton_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Skeleton#2024",
     "hp": 13,
     "ac": 14,
     "str": 10,
@@ -6237,41 +4140,12 @@
     "cha": 5,
     "pp": 9,
     "init": 3,
-    "cr": "1/4"
-  },
-  {
-    "name": "Slaad Tadpole",
-    "link": "https://5e.tools/bestiary.html#slaad%20tadpole_xmm",
-    "hp": 7,
-    "ac": 12,
-    "str": 7,
-    "dex": 15,
-    "con": 10,
-    "int": 3,
-    "wis": 5,
-    "cha": 3,
-    "pp": 7,
-    "init": 2,
-    "cr": "1/8"
-  },
-  {
-    "name": "Smoke Mephit",
-    "link": "https://5e.tools/bestiary.html#smoke%20mephit_xmm",
-    "hp": 13,
-    "ac": 12,
-    "str": 6,
-    "dex": 14,
-    "con": 12,
-    "int": 10,
-    "wis": 10,
-    "cha": 11,
-    "pp": 12,
-    "init": 2,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Solar",
-    "link": "https://5e.tools/bestiary.html#solar_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Solar#2024",
     "hp": 297,
     "ac": 21,
     "str": 26,
@@ -6282,26 +4156,12 @@
     "cha": 30,
     "pp": 24,
     "init": 6,
-    "cr": "21"
-  },
-  {
-    "name": "Spectator",
-    "link": "https://5e.tools/bestiary.html#spectator_xmm",
-    "hp": 45,
-    "ac": 14,
-    "str": 8,
-    "dex": 14,
-    "con": 14,
-    "int": 13,
-    "wis": 14,
-    "cha": 11,
-    "pp": 16,
-    "init": 2,
-    "cr": "3"
+    "cr": "21",
+    "book": "SRD"
   },
   {
     "name": "Specter",
-    "link": "https://5e.tools/bestiary.html#specter_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Specter#2024",
     "hp": 22,
     "ac": 12,
     "str": 1,
@@ -6312,11 +4172,12 @@
     "cha": 11,
     "pp": 10,
     "init": 2,
-    "cr": "1"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Sphinx of Lore",
-    "link": "https://5e.tools/bestiary.html#sphinx%20of%20lore_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Sphinx%20of%20Lore#2024",
     "hp": 170,
     "ac": 17,
     "str": 18,
@@ -6327,26 +4188,12 @@
     "cha": 18,
     "pp": 18,
     "init": 2,
-    "cr": "11"
-  },
-  {
-    "name": "Sphinx of Secrets",
-    "link": "https://5e.tools/bestiary.html#sphinx%20of%20secrets_xmm",
-    "hp": 136,
-    "ac": 16,
-    "str": 18,
-    "dex": 15,
-    "con": 16,
-    "int": 18,
-    "wis": 18,
-    "cha": 18,
-    "pp": 17,
-    "init": 2,
-    "cr": "8"
+    "cr": "11",
+    "book": "SRD"
   },
   {
     "name": "Sphinx of Valor",
-    "link": "https://5e.tools/bestiary.html#sphinx%20of%20valor_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Sphinx%20of%20Valor#2024",
     "hp": 199,
     "ac": 17,
     "str": 22,
@@ -6357,11 +4204,12 @@
     "cha": 18,
     "pp": 22,
     "init": 0,
-    "cr": "17"
+    "cr": "17",
+    "book": "SRD"
   },
   {
     "name": "Sphinx of Wonder",
-    "link": "https://5e.tools/bestiary.html#sphinx%20of%20wonder_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Sphinx%20of%20Wonder#2024",
     "hp": 24,
     "ac": 13,
     "str": 6,
@@ -6372,11 +4220,12 @@
     "cha": 11,
     "pp": 11,
     "init": 3,
-    "cr": "1"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Spider",
-    "link": "https://5e.tools/bestiary.html#spider_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Spider#2024",
     "hp": 1,
     "ac": 12,
     "str": 2,
@@ -6387,26 +4236,12 @@
     "cha": 2,
     "pp": 10,
     "init": 2,
-    "cr": "0"
-  },
-  {
-    "name": "Spined Devil",
-    "link": "https://5e.tools/bestiary.html#spined%20devil_xmm",
-    "hp": 45,
-    "ac": 13,
-    "str": 10,
-    "dex": 15,
-    "con": 12,
-    "int": 11,
-    "wis": 14,
-    "cha": 8,
-    "pp": 12,
-    "init": 2,
-    "cr": "2"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Spirit Naga",
-    "link": "https://5e.tools/bestiary.html#spirit%20naga_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Spirit%20Naga#2024",
     "hp": 135,
     "ac": 17,
     "str": 18,
@@ -6417,11 +4252,12 @@
     "cha": 16,
     "pp": 12,
     "init": 3,
-    "cr": "8"
+    "cr": "8",
+    "book": "SRD"
   },
   {
     "name": "Sprite",
-    "link": "https://5e.tools/bestiary.html#sprite_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Sprite#2024",
     "hp": 10,
     "ac": 15,
     "str": 3,
@@ -6432,11 +4268,12 @@
     "cha": 11,
     "pp": 13,
     "init": 4,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Spy",
-    "link": "https://5e.tools/bestiary.html#spy_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Spy#2024",
     "hp": 27,
     "ac": 12,
     "str": 10,
@@ -6447,26 +4284,12 @@
     "cha": 16,
     "pp": 16,
     "init": 2,
-    "cr": "1"
-  },
-  {
-    "name": "Spy Master",
-    "link": "https://5e.tools/bestiary.html#spy%20master_xmm",
-    "hp": 137,
-    "ac": 19,
-    "str": 10,
-    "dex": 20,
-    "con": 12,
-    "int": 18,
-    "wis": 16,
-    "cha": 16,
-    "pp": 21,
-    "init": 5,
-    "cr": "10"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Steam Mephit",
-    "link": "https://5e.tools/bestiary.html#steam%20mephit_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Steam%20Mephit#2024",
     "hp": 17,
     "ac": 10,
     "str": 5,
@@ -6477,11 +4300,12 @@
     "cha": 12,
     "pp": 10,
     "init": 0,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Stirge",
-    "link": "https://5e.tools/bestiary.html#stirge_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Stirge#2024",
     "hp": 5,
     "ac": 13,
     "str": 4,
@@ -6492,11 +4316,12 @@
     "cha": 6,
     "pp": 9,
     "init": 3,
-    "cr": "1/8"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Stone Giant",
-    "link": "https://5e.tools/bestiary.html#stone%20giant_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Stone%20Giant#2024",
     "hp": 126,
     "ac": 17,
     "str": 23,
@@ -6507,11 +4332,12 @@
     "cha": 9,
     "pp": 14,
     "init": 2,
-    "cr": "7"
+    "cr": "7",
+    "book": "SRD"
   },
   {
     "name": "Stone Golem",
-    "link": "https://5e.tools/bestiary.html#stone%20golem_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Stone%20Golem#2024",
     "hp": 220,
     "ac": 18,
     "str": 22,
@@ -6522,11 +4348,12 @@
     "cha": 1,
     "pp": 10,
     "init": -1,
-    "cr": "10"
+    "cr": "10",
+    "book": "SRD"
   },
   {
     "name": "Storm Giant",
-    "link": "https://5e.tools/bestiary.html#storm%20giant_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Storm%20Giant#2024",
     "hp": 230,
     "ac": 16,
     "str": 29,
@@ -6537,11 +4364,12 @@
     "cha": 18,
     "pp": 20,
     "init": 2,
-    "cr": "13"
+    "cr": "13",
+    "book": "SRD"
   },
   {
     "name": "Succubus",
-    "link": "https://5e.tools/bestiary.html#succubus_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Succubus#2024",
     "hp": 71,
     "ac": 15,
     "str": 8,
@@ -6552,11 +4380,12 @@
     "cha": 20,
     "pp": 15,
     "init": 3,
-    "cr": "4"
+    "cr": "4",
+    "book": "SRD"
   },
   {
     "name": "Swarm of Bats",
-    "link": "https://5e.tools/bestiary.html#swarm%20of%20bats_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Swarm%20of%20Bats#2024",
     "hp": 11,
     "ac": 12,
     "str": 5,
@@ -6567,11 +4396,12 @@
     "cha": 4,
     "pp": 11,
     "init": 2,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Swarm of Crawling Claws",
-    "link": "https://5e.tools/bestiary.html#swarm%20of%20crawling%20claws_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Swarm%20of%20Crawling%20Claws#2024",
     "hp": 49,
     "ac": 12,
     "str": 14,
@@ -6582,26 +4412,12 @@
     "cha": 4,
     "pp": 10,
     "init": 2,
-    "cr": "3"
-  },
-  {
-    "name": "Swarm of Dretches",
-    "link": "https://5e.tools/bestiary.html#swarm%20of%20dretches_xmm",
-    "hp": 45,
-    "ac": 12,
-    "str": 14,
-    "dex": 11,
-    "con": 14,
-    "int": 5,
-    "wis": 8,
-    "cha": 3,
-    "pp": 9,
-    "init": 0,
-    "cr": "4"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Swarm of Insects",
-    "link": "https://5e.tools/bestiary.html#swarm%20of%20insects_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Swarm%20of%20Insects#2024",
     "hp": 19,
     "ac": 11,
     "str": 3,
@@ -6612,41 +4428,12 @@
     "cha": 1,
     "pp": 8,
     "init": 1,
-    "cr": "1/2"
-  },
-  {
-    "name": "Swarm of Larvae",
-    "link": "https://5e.tools/bestiary.html#swarm%20of%20larvae_xmm",
-    "hp": 22,
-    "ac": 13,
-    "str": 14,
-    "dex": 11,
-    "con": 14,
-    "int": 6,
-    "wis": 12,
-    "cha": 2,
-    "pp": 11,
-    "init": 0,
-    "cr": "1"
-  },
-  {
-    "name": "Swarm of Lemures",
-    "link": "https://5e.tools/bestiary.html#swarm%20of%20lemures_xmm",
-    "hp": 45,
-    "ac": 12,
-    "str": 14,
-    "dex": 7,
-    "con": 14,
-    "int": 1,
-    "wis": 12,
-    "cha": 3,
-    "pp": 11,
-    "init": -2,
-    "cr": "3"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Swarm of Piranhas",
-    "link": "https://5e.tools/bestiary.html#swarm%20of%20piranhas_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Swarm%20of%20Piranhas#2024",
     "hp": 28,
     "ac": 13,
     "str": 13,
@@ -6657,11 +4444,12 @@
     "cha": 2,
     "pp": 8,
     "init": 3,
-    "cr": "1"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Swarm of Rats",
-    "link": "https://5e.tools/bestiary.html#swarm%20of%20rats_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Swarm%20of%20Rats#2024",
     "hp": 14,
     "ac": 10,
     "str": 9,
@@ -6672,11 +4460,12 @@
     "cha": 3,
     "pp": 10,
     "init": 0,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Swarm of Ravens",
-    "link": "https://5e.tools/bestiary.html#swarm%20of%20ravens_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Swarm%20of%20Ravens#2024",
     "hp": 11,
     "ac": 12,
     "str": 6,
@@ -6687,26 +4476,12 @@
     "cha": 6,
     "pp": 15,
     "init": 2,
-    "cr": "1/4"
-  },
-  {
-    "name": "Swarm of Stirges",
-    "link": "https://5e.tools/bestiary.html#swarm%20of%20stirges_xmm",
-    "hp": 36,
-    "ac": 14,
-    "str": 4,
-    "dex": 16,
-    "con": 11,
-    "int": 2,
-    "wis": 8,
-    "cha": 6,
-    "pp": 9,
-    "init": 3,
-    "cr": "2"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Swarm of Venomous Snakes",
-    "link": "https://5e.tools/bestiary.html#swarm%20of%20venomous%20snakes_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Swarm%20of%20Venomous%20Snakes#2024",
     "hp": 36,
     "ac": 14,
     "str": 8,
@@ -6717,11 +4492,12 @@
     "cha": 3,
     "pp": 10,
     "init": 4,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Tarrasque",
-    "link": "https://5e.tools/bestiary.html#tarrasque_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Tarrasque#2024",
     "hp": 697,
     "ac": 25,
     "str": 30,
@@ -6732,41 +4508,12 @@
     "cha": 11,
     "pp": 19,
     "init": 0,
-    "cr": "30"
-  },
-  {
-    "name": "Thri-kreen Marauder",
-    "link": "https://5e.tools/bestiary.html#thri-kreen%20marauder_xmm",
-    "hp": 33,
-    "ac": 15,
-    "str": 12,
-    "dex": 15,
-    "con": 13,
-    "int": 8,
-    "wis": 12,
-    "cha": 7,
-    "pp": 13,
-    "init": 2,
-    "cr": "1"
-  },
-  {
-    "name": "Thri-kreen Psion",
-    "link": "https://5e.tools/bestiary.html#thri-kreen%20psion_xmm",
-    "hp": 149,
-    "ac": 16,
-    "str": 18,
-    "dex": 15,
-    "con": 14,
-    "int": 19,
-    "wis": 12,
-    "cha": 11,
-    "pp": 14,
-    "init": 2,
-    "cr": "8"
+    "cr": "30",
+    "book": "SRD"
   },
   {
     "name": "Tiger",
-    "link": "https://5e.tools/bestiary.html#tiger_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Tiger#2024",
     "hp": 30,
     "ac": 13,
     "str": 17,
@@ -6777,11 +4524,12 @@
     "cha": 8,
     "pp": 13,
     "init": 3,
-    "cr": "1"
+    "cr": "1",
+    "book": "SRD"
   },
   {
     "name": "Tough",
-    "link": "https://5e.tools/bestiary.html#tough_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Tough#2024",
     "hp": 32,
     "ac": 12,
     "str": 15,
@@ -6792,11 +4540,12 @@
     "cha": 11,
     "pp": 10,
     "init": 1,
-    "cr": "1/2"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Tough Boss",
-    "link": "https://5e.tools/bestiary.html#tough%20boss_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Tough%20Boss#2024",
     "hp": 82,
     "ac": 16,
     "str": 17,
@@ -6807,11 +4556,12 @@
     "cha": 11,
     "pp": 10,
     "init": 2,
-    "cr": "4"
+    "cr": "4",
+    "book": "SRD"
   },
   {
     "name": "Treant",
-    "link": "https://5e.tools/bestiary.html#treant_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Treant#2024",
     "hp": 138,
     "ac": 16,
     "str": 23,
@@ -6822,26 +4572,12 @@
     "cha": 12,
     "pp": 13,
     "init": -1,
-    "cr": "9"
-  },
-  {
-    "name": "Tree Blight",
-    "link": "https://5e.tools/bestiary.html#tree%20blight_xmm",
-    "hp": 115,
-    "ac": 15,
-    "str": 23,
-    "dex": 10,
-    "con": 20,
-    "int": 6,
-    "wis": 10,
-    "cha": 3,
-    "pp": 10,
-    "init": 0,
-    "cr": "7"
+    "cr": "9",
+    "book": "SRD"
   },
   {
     "name": "Triceratops",
-    "link": "https://5e.tools/bestiary.html#triceratops_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Triceratops#2024",
     "hp": 114,
     "ac": 14,
     "str": 22,
@@ -6852,26 +4588,12 @@
     "cha": 5,
     "pp": 10,
     "init": -1,
-    "cr": "5"
-  },
-  {
-    "name": "Troglodyte",
-    "link": "https://5e.tools/bestiary.html#troglodyte_xmm",
-    "hp": 13,
-    "ac": 11,
-    "str": 14,
-    "dex": 10,
-    "con": 14,
-    "int": 6,
-    "wis": 10,
-    "cha": 6,
-    "pp": 10,
-    "init": 0,
-    "cr": "1/4"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Troll",
-    "link": "https://5e.tools/bestiary.html#troll_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Troll#2024",
     "hp": 94,
     "ac": 15,
     "str": 18,
@@ -6882,11 +4604,12 @@
     "cha": 7,
     "pp": 15,
     "init": 1,
-    "cr": "5"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Troll Limb",
-    "link": "https://5e.tools/bestiary.html#troll%20limb_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Troll%20Limb#2024",
     "hp": 14,
     "ac": 13,
     "str": 18,
@@ -6897,26 +4620,12 @@
     "cha": 1,
     "pp": 9,
     "init": 1,
-    "cr": "1/2"
-  },
-  {
-    "name": "Twig Blight",
-    "link": "https://5e.tools/bestiary.html#twig%20blight_xmm",
-    "hp": 7,
-    "ac": 14,
-    "str": 6,
-    "dex": 14,
-    "con": 11,
-    "int": 4,
-    "wis": 8,
-    "cha": 3,
-    "pp": 9,
-    "init": 2,
-    "cr": "1/8"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Tyrannosaurus Rex",
-    "link": "https://5e.tools/bestiary.html#tyrannosaurus%20rex_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Tyrannosaurus%20Rex#2024",
     "hp": 136,
     "ac": 13,
     "str": 25,
@@ -6927,55 +4636,12 @@
     "cha": 9,
     "pp": 14,
     "init": 0,
-    "cr": "8"
-  },
-  {
-    "name": "Ultroloth",
-    "link": "https://5e.tools/bestiary.html#ultroloth_xmm",
-    "hp": 221,
-    "ac": 19,
-    "str": 19,
-    "dex": 16,
-    "con": 18,
-    "int": 19,
-    "wis": 15,
-    "cha": 18,
-    "pp": 17,
-    "init": 3,
-    "cr": "13"
-  },
-  {
-    "name": "Umber Hulk",
-    "link": "https://5e.tools/bestiary.html#umber%20hulk_xmm",
-    "hp": 93,
-    "ac": 18,
-    "str": 20,
-    "dex": 13,
-    "con": 16,
-    "int": 9,
-    "wis": 10,
-    "cha": 10,
-    "pp": 10,
-    "init": 1,
-    "cr": "5"
-  },
-  {
-    "name": "Undead Spirit",
-    "link": "https://5e.tools/bestiary.html#undead%20spirit_xphb",
-    "hp": 30,
-    "ac": 11,
-    "str": 12,
-    "dex": 16,
-    "con": 15,
-    "int": 4,
-    "wis": 10,
-    "cha": 9,
-    "pp": 10,
-    "init": 3
+    "cr": "8",
+    "book": "SRD"
   },
   {
     "name": "Unicorn",
-    "link": "https://5e.tools/bestiary.html#unicorn_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Unicorn#2024",
     "hp": 97,
     "ac": 12,
     "str": 18,
@@ -6986,11 +4652,12 @@
     "cha": 16,
     "pp": 13,
     "init": 2,
-    "cr": "5"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Vampire",
-    "link": "https://5e.tools/bestiary.html#vampire_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Vampire#2024",
     "hp": 195,
     "ac": 16,
     "str": 18,
@@ -7001,11 +4668,12 @@
     "cha": 18,
     "pp": 17,
     "init": 4,
-    "cr": "13"
+    "cr": "13",
+    "book": "SRD"
   },
   {
     "name": "Vampire Familiar",
-    "link": "https://5e.tools/bestiary.html#vampire%20familiar_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Vampire%20Familiar#2024",
     "hp": 65,
     "ac": 15,
     "str": 17,
@@ -7016,26 +4684,12 @@
     "cha": 14,
     "pp": 14,
     "init": 3,
-    "cr": "3"
-  },
-  {
-    "name": "Vampire Nightbringer",
-    "link": "https://5e.tools/bestiary.html#vampire%20nightbringer_xmm",
-    "hp": 142,
-    "ac": 16,
-    "str": 16,
-    "dex": 18,
-    "con": 16,
-    "int": 13,
-    "wis": 14,
-    "cha": 15,
-    "pp": 15,
-    "init": 4,
-    "cr": "8"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Vampire Spawn",
-    "link": "https://5e.tools/bestiary.html#vampire%20spawn_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Vampire%20Spawn#2024",
     "hp": 90,
     "ac": 16,
     "str": 16,
@@ -7046,26 +4700,12 @@
     "cha": 12,
     "pp": 13,
     "init": 3,
-    "cr": "5"
-  },
-  {
-    "name": "Vampire Umbral Lord",
-    "link": "https://5e.tools/bestiary.html#vampire%20umbral%20lord_xmm",
-    "hp": 187,
-    "ac": 16,
-    "str": 20,
-    "dex": 18,
-    "con": 18,
-    "int": 19,
-    "wis": 16,
-    "cha": 21,
-    "pp": 23,
-    "init": 4,
-    "cr": "15"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Venomous Snake",
-    "link": "https://5e.tools/bestiary.html#venomous%20snake_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Venomous%20Snake#2024",
     "hp": 5,
     "ac": 12,
     "str": 2,
@@ -7076,26 +4716,12 @@
     "cha": 3,
     "pp": 10,
     "init": 2,
-    "cr": "1/8"
-  },
-  {
-    "name": "Vine Blight",
-    "link": "https://5e.tools/bestiary.html#vine%20blight_xmm",
-    "hp": 19,
-    "ac": 12,
-    "str": 15,
-    "dex": 8,
-    "con": 14,
-    "int": 5,
-    "wis": 10,
-    "cha": 3,
-    "pp": 10,
-    "init": -1,
-    "cr": "1/2"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Violet Fungus",
-    "link": "https://5e.tools/bestiary.html#violet%20fungus_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Violet%20Fungus#2024",
     "hp": 18,
     "ac": 5,
     "str": 3,
@@ -7106,26 +4732,12 @@
     "cha": 1,
     "pp": 6,
     "init": -5,
-    "cr": "1/4"
-  },
-  {
-    "name": "Violet Fungus Necrohulk",
-    "link": "https://5e.tools/bestiary.html#violet%20fungus%20necrohulk_xmm",
-    "hp": 123,
-    "ac": 17,
-    "str": 19,
-    "dex": 12,
-    "con": 18,
-    "int": 7,
-    "wis": 14,
-    "cha": 10,
-    "pp": 12,
-    "init": 1,
-    "cr": "7"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Vrock",
-    "link": "https://5e.tools/bestiary.html#vrock_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Vrock#2024",
     "hp": 152,
     "ac": 15,
     "str": 17,
@@ -7136,11 +4748,12 @@
     "cha": 8,
     "pp": 11,
     "init": 2,
-    "cr": "6"
+    "cr": "6",
+    "book": "SRD"
   },
   {
     "name": "Vulture",
-    "link": "https://5e.tools/bestiary.html#vulture_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Vulture#2024",
     "hp": 5,
     "ac": 10,
     "str": 7,
@@ -7151,11 +4764,12 @@
     "cha": 4,
     "pp": 13,
     "init": 0,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Warhorse",
-    "link": "https://5e.tools/bestiary.html#warhorse_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Warhorse#2024",
     "hp": 19,
     "ac": 11,
     "str": 18,
@@ -7166,11 +4780,12 @@
     "cha": 7,
     "pp": 11,
     "init": 1,
-    "cr": "1/2"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Warhorse Skeleton",
-    "link": "https://5e.tools/bestiary.html#warhorse%20skeleton_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Warhorse%20Skeleton#2024",
     "hp": 22,
     "ac": 13,
     "str": 18,
@@ -7181,26 +4796,12 @@
     "cha": 5,
     "pp": 9,
     "init": 1,
-    "cr": "1/2"
-  },
-  {
-    "name": "Warrior Commander",
-    "link": "https://5e.tools/bestiary.html#warrior%20commander_xmm",
-    "hp": 161,
-    "ac": 18,
-    "str": 21,
-    "dex": 20,
-    "con": 18,
-    "int": 14,
-    "wis": 16,
-    "cha": 14,
-    "pp": 17,
-    "init": 5,
-    "cr": "10"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Warrior Infantry",
-    "link": "https://5e.tools/bestiary.html#warrior%20infantry_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Warrior%20Infantry#2024",
     "hp": 9,
     "ac": 13,
     "str": 13,
@@ -7211,11 +4812,12 @@
     "cha": 8,
     "pp": 10,
     "init": 0,
-    "cr": "1/8"
+    "cr": "1/8",
+    "book": "SRD"
   },
   {
     "name": "Warrior Veteran",
-    "link": "https://5e.tools/bestiary.html#warrior%20veteran_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Warrior%20Veteran#2024",
     "hp": 65,
     "ac": 17,
     "str": 16,
@@ -7226,11 +4828,12 @@
     "cha": 10,
     "pp": 12,
     "init": 1,
-    "cr": "3"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Water Elemental",
-    "link": "https://5e.tools/bestiary.html#water%20elemental_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Water%20Elemental#2024",
     "hp": 114,
     "ac": 14,
     "str": 18,
@@ -7241,26 +4844,12 @@
     "cha": 8,
     "pp": 10,
     "init": 2,
-    "cr": "5"
-  },
-  {
-    "name": "Water Weird",
-    "link": "https://5e.tools/bestiary.html#water%20weird_xmm",
-    "hp": 65,
-    "ac": 13,
-    "str": 17,
-    "dex": 16,
-    "con": 13,
-    "int": 11,
-    "wis": 10,
-    "cha": 10,
-    "pp": 10,
-    "init": 3,
-    "cr": "3"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Weasel",
-    "link": "https://5e.tools/bestiary.html#weasel_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Weasel#2024",
     "hp": 1,
     "ac": 13,
     "str": 3,
@@ -7271,11 +4860,12 @@
     "cha": 3,
     "pp": 13,
     "init": 3,
-    "cr": "0"
+    "cr": "0",
+    "book": "SRD"
   },
   {
     "name": "Werebear",
-    "link": "https://5e.tools/bestiary.html#werebear_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Werebear#2024",
     "hp": 135,
     "ac": 15,
     "str": 19,
@@ -7286,11 +4876,12 @@
     "cha": 12,
     "pp": 17,
     "init": 0,
-    "cr": "5"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Wereboar",
-    "link": "https://5e.tools/bestiary.html#wereboar_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Wereboar#2024",
     "hp": 97,
     "ac": 15,
     "str": 17,
@@ -7301,11 +4892,12 @@
     "cha": 8,
     "pp": 12,
     "init": 0,
-    "cr": "4"
+    "cr": "4",
+    "book": "SRD"
   },
   {
     "name": "Wererat",
-    "link": "https://5e.tools/bestiary.html#wererat_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Wererat#2024",
     "hp": 60,
     "ac": 13,
     "str": 10,
@@ -7316,11 +4908,12 @@
     "cha": 8,
     "pp": 14,
     "init": 3,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Weretiger",
-    "link": "https://5e.tools/bestiary.html#weretiger_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Weretiger#2024",
     "hp": 120,
     "ac": 12,
     "str": 17,
@@ -7331,11 +4924,12 @@
     "cha": 11,
     "pp": 15,
     "init": 2,
-    "cr": "4"
+    "cr": "4",
+    "book": "SRD"
   },
   {
     "name": "Werewolf",
-    "link": "https://5e.tools/bestiary.html#werewolf_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Werewolf#2024",
     "hp": 71,
     "ac": 15,
     "str": 16,
@@ -7346,11 +4940,12 @@
     "cha": 10,
     "pp": 14,
     "init": 2,
-    "cr": "3"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "White Dragon Wyrmling",
-    "link": "https://5e.tools/bestiary.html#white%20dragon%20wyrmling_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=White%20Dragon%20Wyrmling#2024",
     "hp": 32,
     "ac": 16,
     "str": 14,
@@ -7361,11 +4956,12 @@
     "cha": 11,
     "pp": 14,
     "init": 0,
-    "cr": "2"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Wight",
-    "link": "https://5e.tools/bestiary.html#wight_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Wight#2024",
     "hp": 82,
     "ac": 14,
     "str": 15,
@@ -7376,11 +4972,12 @@
     "cha": 15,
     "pp": 13,
     "init": 2,
-    "cr": "3"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Will-o'-Wisp",
-    "link": "https://5e.tools/bestiary.html#will-o%27-wisp_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Will-o'-Wisp#2024",
     "hp": 27,
     "ac": 19,
     "str": 1,
@@ -7391,26 +4988,12 @@
     "cha": 11,
     "pp": 12,
     "init": 9,
-    "cr": "2"
-  },
-  {
-    "name": "Winged Kobold",
-    "link": "https://5e.tools/bestiary.html#winged%20kobold_xmm",
-    "hp": 10,
-    "ac": 15,
-    "str": 7,
-    "dex": 16,
-    "con": 9,
-    "int": 8,
-    "wis": 7,
-    "cha": 8,
-    "pp": 8,
-    "init": 3,
-    "cr": "1/4"
+    "cr": "2",
+    "book": "SRD"
   },
   {
     "name": "Winter Wolf",
-    "link": "https://5e.tools/bestiary.html#winter%20wolf_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Winter%20Wolf#2024",
     "hp": 75,
     "ac": 13,
     "str": 18,
@@ -7421,11 +5004,12 @@
     "cha": 8,
     "pp": 15,
     "init": 1,
-    "cr": "3"
+    "cr": "3",
+    "book": "SRD"
   },
   {
     "name": "Wolf",
-    "link": "https://5e.tools/bestiary.html#wolf_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Wolf#2024",
     "hp": 11,
     "ac": 12,
     "str": 14,
@@ -7436,11 +5020,12 @@
     "cha": 6,
     "pp": 15,
     "init": 2,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   },
   {
     "name": "Worg",
-    "link": "https://5e.tools/bestiary.html#worg_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Worg#2024",
     "hp": 26,
     "ac": 13,
     "str": 16,
@@ -7451,11 +5036,12 @@
     "cha": 8,
     "pp": 14,
     "init": 1,
-    "cr": "1/2"
+    "cr": "1/2",
+    "book": "SRD"
   },
   {
     "name": "Wraith",
-    "link": "https://5e.tools/bestiary.html#wraith_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Wraith#2024",
     "hp": 67,
     "ac": 13,
     "str": 6,
@@ -7466,11 +5052,12 @@
     "cha": 15,
     "pp": 12,
     "init": 3,
-    "cr": "5"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Wyvern",
-    "link": "https://5e.tools/bestiary.html#wyvern_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Wyvern#2024",
     "hp": 127,
     "ac": 14,
     "str": 19,
@@ -7481,11 +5068,12 @@
     "cha": 6,
     "pp": 14,
     "init": 0,
-    "cr": "6"
+    "cr": "6",
+    "book": "SRD"
   },
   {
     "name": "Xorn",
-    "link": "https://5e.tools/bestiary.html#xorn_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Xorn#2024",
     "hp": 84,
     "ac": 19,
     "str": 17,
@@ -7496,41 +5084,12 @@
     "cha": 11,
     "pp": 16,
     "init": 0,
-    "cr": "5"
-  },
-  {
-    "name": "Yeti",
-    "link": "https://5e.tools/bestiary.html#yeti_xmm",
-    "hp": 51,
-    "ac": 12,
-    "str": 18,
-    "dex": 13,
-    "con": 16,
-    "int": 8,
-    "wis": 12,
-    "cha": 7,
-    "pp": 15,
-    "init": 1,
-    "cr": "3"
-  },
-  {
-    "name": "Yochlol",
-    "link": "https://5e.tools/bestiary.html#yochlol_xmm",
-    "hp": 153,
-    "ac": 15,
-    "str": 15,
-    "dex": 19,
-    "con": 18,
-    "int": 13,
-    "wis": 15,
-    "cha": 17,
-    "pp": 12,
-    "init": 4,
-    "cr": "10"
+    "cr": "5",
+    "book": "SRD"
   },
   {
     "name": "Young Black Dragon",
-    "link": "https://5e.tools/bestiary.html#young%20black%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Young%20Black%20Dragon#2024",
     "hp": 127,
     "ac": 18,
     "str": 19,
@@ -7541,11 +5100,12 @@
     "cha": 15,
     "pp": 16,
     "init": 2,
-    "cr": "7"
+    "cr": "7",
+    "book": "SRD"
   },
   {
     "name": "Young Blue Dragon",
-    "link": "https://5e.tools/bestiary.html#young%20blue%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Young%20Blue%20Dragon#2024",
     "hp": 152,
     "ac": 18,
     "str": 21,
@@ -7556,11 +5116,12 @@
     "cha": 17,
     "pp": 19,
     "init": 0,
-    "cr": "9"
+    "cr": "9",
+    "book": "SRD"
   },
   {
     "name": "Young Brass Dragon",
-    "link": "https://5e.tools/bestiary.html#young%20brass%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Young%20Brass%20Dragon#2024",
     "hp": 110,
     "ac": 17,
     "str": 19,
@@ -7571,11 +5132,12 @@
     "cha": 15,
     "pp": 16,
     "init": 0,
-    "cr": "6"
+    "cr": "6",
+    "book": "SRD"
   },
   {
     "name": "Young Bronze Dragon",
-    "link": "https://5e.tools/bestiary.html#young%20bronze%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Young%20Bronze%20Dragon#2024",
     "hp": 142,
     "ac": 17,
     "str": 21,
@@ -7586,11 +5148,12 @@
     "cha": 17,
     "pp": 17,
     "init": 0,
-    "cr": "8"
+    "cr": "8",
+    "book": "SRD"
   },
   {
     "name": "Young Copper Dragon",
-    "link": "https://5e.tools/bestiary.html#young%20copper%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Young%20Copper%20Dragon#2024",
     "hp": 119,
     "ac": 17,
     "str": 19,
@@ -7601,11 +5164,12 @@
     "cha": 15,
     "pp": 17,
     "init": 1,
-    "cr": "7"
+    "cr": "7",
+    "book": "SRD"
   },
   {
     "name": "Young Gold Dragon",
-    "link": "https://5e.tools/bestiary.html#young%20gold%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Young%20Gold%20Dragon#2024",
     "hp": 178,
     "ac": 18,
     "str": 23,
@@ -7616,11 +5180,12 @@
     "cha": 20,
     "pp": 19,
     "init": 2,
-    "cr": "10"
+    "cr": "10",
+    "book": "SRD"
   },
   {
     "name": "Young Green Dragon",
-    "link": "https://5e.tools/bestiary.html#young%20green%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Young%20Green%20Dragon#2024",
     "hp": 136,
     "ac": 18,
     "str": 19,
@@ -7631,11 +5196,12 @@
     "cha": 15,
     "pp": 17,
     "init": 1,
-    "cr": "8"
+    "cr": "8",
+    "book": "SRD"
   },
   {
     "name": "Young Red Dragon",
-    "link": "https://5e.tools/bestiary.html#young%20red%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Young%20Red%20Dragon#2024",
     "hp": 178,
     "ac": 18,
     "str": 23,
@@ -7646,26 +5212,12 @@
     "cha": 19,
     "pp": 18,
     "init": 0,
-    "cr": "10"
-  },
-  {
-    "name": "Young Remorhaz",
-    "link": "https://5e.tools/bestiary.html#young%20remorhaz_xmm",
-    "hp": 93,
-    "ac": 14,
-    "str": 18,
-    "dex": 13,
-    "con": 17,
-    "int": 3,
-    "wis": 10,
-    "cha": 4,
-    "pp": 10,
-    "init": 1,
-    "cr": "5"
+    "cr": "10",
+    "book": "SRD"
   },
   {
     "name": "Young Silver Dragon",
-    "link": "https://5e.tools/bestiary.html#young%20silver%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Young%20Silver%20Dragon#2024",
     "hp": 168,
     "ac": 18,
     "str": 23,
@@ -7676,11 +5228,12 @@
     "cha": 19,
     "pp": 18,
     "init": 0,
-    "cr": "9"
+    "cr": "9",
+    "book": "SRD"
   },
   {
     "name": "Young White Dragon",
-    "link": "https://5e.tools/bestiary.html#young%20white%20dragon_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Young%20White%20Dragon#2024",
     "hp": 123,
     "ac": 17,
     "str": 18,
@@ -7691,86 +5244,12 @@
     "cha": 12,
     "pp": 16,
     "init": 0,
-    "cr": "6"
-  },
-  {
-    "name": "Yuan-ti Abomination",
-    "link": "https://5e.tools/bestiary.html#yuan-ti%20abomination_xmm",
-    "hp": 127,
-    "ac": 15,
-    "str": 19,
-    "dex": 16,
-    "con": 17,
-    "int": 17,
-    "wis": 18,
-    "cha": 15,
-    "pp": 17,
-    "init": 3,
-    "cr": "7"
-  },
-  {
-    "name": "Yuan-ti Infiltrator",
-    "link": "https://5e.tools/bestiary.html#yuan-ti%20infiltrator_xmm",
-    "hp": 40,
-    "ac": 11,
-    "str": 11,
-    "dex": 12,
-    "con": 11,
-    "int": 13,
-    "wis": 14,
-    "cha": 12,
-    "pp": 14,
-    "init": 1,
-    "cr": "1"
-  },
-  {
-    "name": "Yuan-ti Malison (Type 1)",
-    "link": "https://5e.tools/bestiary.html#yuan-ti%20malison%20%28type%201%29_xmm",
-    "hp": 66,
-    "ac": 12,
-    "str": 16,
-    "dex": 14,
-    "con": 13,
-    "int": 14,
-    "wis": 16,
-    "cha": 12,
-    "pp": 13,
-    "init": 2,
-    "cr": "3"
-  },
-  {
-    "name": "Yuan-ti Malison (Type 2)",
-    "link": "https://5e.tools/bestiary.html#yuan-ti%20malison%20%28type%202%29_xmm",
-    "hp": 66,
-    "ac": 12,
-    "str": 16,
-    "dex": 14,
-    "con": 13,
-    "int": 14,
-    "wis": 16,
-    "cha": 12,
-    "pp": 13,
-    "init": 2,
-    "cr": "3"
-  },
-  {
-    "name": "Yuan-ti Malison (Type 3)",
-    "link": "https://5e.tools/bestiary.html#yuan-ti%20malison%20%28type%203%29_xmm",
-    "hp": 66,
-    "ac": 12,
-    "str": 16,
-    "dex": 14,
-    "con": 13,
-    "int": 14,
-    "wis": 16,
-    "cha": 12,
-    "pp": 13,
-    "init": 2,
-    "cr": "3"
+    "cr": "6",
+    "book": "SRD"
   },
   {
     "name": "Zombie",
-    "link": "https://5e.tools/bestiary.html#zombie_xmm",
+    "link": "https://www.dndbeyond.com/monsters?filter-search=Zombie#2024",
     "hp": 15,
     "ac": 8,
     "str": 13,
@@ -7781,6 +5260,7 @@
     "cha": 5,
     "pp": 8,
     "init": -2,
-    "cr": "1/4"
+    "cr": "1/4",
+    "book": "SRD"
   }
 ]

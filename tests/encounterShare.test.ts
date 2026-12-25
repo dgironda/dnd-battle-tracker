@@ -70,14 +70,14 @@ describe('encounter links', () => {
     expect(out!.monsters[0].link).toBe('https://5e.tools/goblin');
   });
 
-  it('mends a 2014 stat block link saved before the list was fixed', () => {
+  it("turns a monster's old 5e.tools link into a D&D Beyond look-up", () => {
     const out = roundTrip('Bones', [
       monster({ link: "https://5e.tools/bestiary.html#skeleton_['creature', 'mm', 'undead', 'cr 1/4', 'medium']" }),
     ]);
-    expect(out!.monsters[0].link).toBe('https://5e.tools/bestiary.html#skeleton_mm');
+    expect(out!.monsters[0].link).toBe('https://www.dndbeyond.com/monsters?filter-search=skeleton#2014');
   });
 
-  it('mends one arriving in an old share, escaped as the browser sent it', () => {
+  it('and one arriving in an old share, escaped as the browser sent it', () => {
     const legacy = btoa(JSON.stringify([
       {
         name: 'Skeleton',
@@ -85,7 +85,7 @@ describe('encounter links', () => {
         link: "https://5e.tools/bestiary.html#skeleton_['creature',%20'mm',%20'undead',%20'cr%201/4',%20'medium']",
       },
     ]));
-    expect(parseLegacyMonstersParam(legacy)?.monsters[0].link).toBe('https://5e.tools/bestiary.html#skeleton_mm');
+    expect(parseLegacyMonstersParam(legacy)?.monsters[0].link).toBe('https://www.dndbeyond.com/monsters?filter-search=skeleton#2014');
   });
 
   it('survives names outside Latin-1', () => {

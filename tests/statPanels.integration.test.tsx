@@ -88,18 +88,31 @@ describe("the stat panels", () => {
     expect(screen.queryByRole("link", { name: /View Full Stat Block/ })).toBeNull();
   });
 
-  it("sends a monster saved with an old broken 5e.tools link to its own page", () => {
-    /* Added from the 2014 list before its links were fixed, and still in a roster. */
+  it("looks a monster saved with an old broken 5e.tools link up on D&D Beyond", () => {
+    /* Added from the 2014 list long ago, and still in a roster. */
     const old = "https://5e.tools/bestiary.html#skeleton_['creature', 'mm', 'undead', 'cr 1/4', 'medium']";
     render(providers(
       <MonsterStatBlockHover monster={monster({ name: "Skeleton", link: old })} updateCombatant={() => {}}>
         <span>Skeleton name</span>
       </MonsterStatBlockHover>,
     ));
-    expect(screen.getByRole("link", { name: /View Full Stat Block/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Look it up on D&D Beyond/ })).toHaveAttribute(
       "href",
-      "https://5e.tools/bestiary.html#skeleton_mm",
+      "https://www.dndbeyond.com/monsters?filter-search=skeleton#2014",
     );
+  });
+
+  it("credits an open book's monster, with its license, in place of a look-up", () => {
+    const block = { size: 'Huge', type: 'giant', alignment: '', ac: '18', hp: '126', speed: '40 ft.', senses: '', languages: '', cr: 8, from: 'Tome of Beasts 3', credit: 'Tome of Beasts 3 © 2022' };
+    render(providers(
+      <MonsterStatBlockHover monster={monster({ name: "Abaasy", link: "https://www.dndbeyond.com/monsters?filter-search=Abaasy#2014" })} block={block} updateCombatant={() => {}}>
+        <span>Abaasy name</span>
+      </MonsterStatBlockHover>,
+    ));
+    expect(screen.getByRole("link", { name: "License" })).toHaveAttribute("href", "/monster-licenses.html");
+    expect(screen.getByText(/Tome of Beasts 3 © 2022/)).toBeInTheDocument();
+    expect(screen.getByText("Huge giant")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /D&D Beyond/ })).toBeNull();
   });
 
   it("prints a hero's sheet, and says none when there are no conditions", () => {

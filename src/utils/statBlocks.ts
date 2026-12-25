@@ -8,11 +8,16 @@
  * Each edition's file is its own chunk, fetched the first time a stat panel
  * or HP window asks, so the page itself loads no heavier.
  *
- * A monster finds its block by its bestiary link's #fragment (the bestiary
- * name, so a renamed "Goblin 3" or "Snarl the Goblin" still finds it), or
- * failing that by its name with any trailing number taken off.
+ * Monsters somebody added from a book or a file (src/monsters/shelf.ts) bring
+ * their own blocks, laid over these.
+ *
+ * A monster finds its block by the name its look-up link carries (so a renamed
+ * "Goblin 3" or "Snarl the Goblin" still finds it), or failing that by its own
+ * name with any trailing number taken off.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { addedMonsters, onShelfChange, shelfVersion, type Edition } from '../monsters/shelf';
+import { readLookup } from './links';
 
 /** One trait or action, as printed. */
 export interface StatEntry {
@@ -50,32 +55,48 @@ export interface StatBlock {
   legendary?: StatEntry[];
   /** Legendary Resistance uses per day. */
   legendaryResist?: number;
+  /** The book or file an added monster is from. Without it, the block is the SRD's. */
+  from?: string;
+  /** Whose it is and under what license, when it's from an open book (src/monsters/books.ts). */
+  credit?: string;
 }
 
-type Edition = '2014' | '2024';
 type Book = Record<string, StatBlock>;
 
 /** Legendary actions a monster can take between its turns, when the block doesn't say. */
 export const LEGENDARY_ACTIONS = 3;
 
+const SRD: Record<Edition, () => Promise<{ default: unknown }>> = {
+  '2014': () => import('../assets/statblocks/2014.json'),
+  '2024': () => import('../assets/statblocks/2024.json'),
+};
+
 const books: Partial<Record<Edition, Book>> = {};
 const loading: Partial<Record<Edition, Promise<Book>>> = {};
 
+// The next one to ask reads the shelf as it is now.
+onShelfChange(() => {
+  for (const edition of ['2014', '2024'] as const) {
+    delete books[edition];
+    delete loading[edition];
+  }
+});
+
+async function readBook(edition: Edition): Promise<Book> {
+  const [srd, added] = await Promise.all([SRD[edition](), addedMonsters(edition)]);
+  const blocks = added.flatMap(({ row, block }) => (block ? [[row.name.toLowerCase(), block] as const] : []));
+  return { ...(srd.default as Book), ...Object.fromEntries(blocks) };
+}
+
 function loadBook(edition: Edition): Promise<Book> {
   if (books[edition]) return Promise.resolve(books[edition]);
-  loading[edition] ??= (edition === '2014'
-    ? import('../assets/statblocks/2014.json')
-    : import('../assets/statblocks/2024.json')
-  ).then((m) => {
-    const book = (m.default ?? m) as unknown as Book;
-    books[edition] = book;
+  const asked = shelfVersion();
+  loading[edition] ??= readBook(edition).then((book) => {
+    if (asked === shelfVersion()) books[edition] = book;
     return book;
   });
   return loading[edition];
 }
-
-/** The 2024 books' sources on 5e.tools all start with x (xmm, xphb, xdmg). */
-const SOURCE = /_([a-z0-9]+)$/i;
 
 /** Where to look a monster up: which edition's file, under which name. */
 export function statBlockKey(
@@ -83,12 +104,8 @@ export function statBlockKey(
   name: string,
   fallback: Edition,
 ): { edition: Edition; key: string } {
-  const fragment = link?.includes('5e.tools/bestiary') ? link.split('#')[1] : undefined;
-  if (fragment) {
-    const source = fragment.match(SOURCE)?.[1] ?? '';
-    const key = decodeURIComponent(fragment.replace(SOURCE, '')).toLowerCase();
-    return { edition: source ? (source.toLowerCase().startsWith('x') ? '2024' : '2014') : fallback, key };
-  }
+  const lookup = readLookup(link);
+  if (lookup) return { edition: lookup.edition ?? fallback, key: lookup.name };
   return { edition: fallback, key: name.replace(/\s+\d+$/, '').trim().toLowerCase() };
 }
 
@@ -103,8 +120,8 @@ export async function getStatBlock(edition: Edition, key: string): Promise<StatB
 }
 
 /**
- * A monster's printed block, or null for a monster the SRD doesn't have (it
- * keeps its link) and while the file is still on its way.
+ * A monster's printed block, or null for a monster without one (it keeps its
+ * link) and while the file is still on its way.
  */
 function useStatBlock(
   link: string | undefined,
@@ -113,6 +130,7 @@ function useStatBlock(
   enabled = true,
 ): StatBlock | null {
   const { edition, key } = statBlockKey(link, name, fallback);
+  const shelf = useSyncExternalStore(onShelfChange, shelfVersion);
   const [block, setBlock] = useState<StatBlock | null>(() => cachedStatBlock(edition, key) ?? null);
   useEffect(() => {
     if (!enabled) return;
@@ -123,7 +141,7 @@ function useStatBlock(
     return () => {
       live = false;
     };
-  }, [edition, key, enabled]);
+  }, [edition, key, enabled, shelf]);
   return enabled ? block : null;
 }
 

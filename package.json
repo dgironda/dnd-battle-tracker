@@ -24,6 +24,7 @@
 		"map": "node tools/map.mjs"
 	},
 	"dependencies": {
+		"acorn": "^8.19.2",
 		"driver.js": "^1.4.0",
 		"posthog-js": "^1.429.3",
 		"react": "^18.3.1",

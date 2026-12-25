@@ -73,7 +73,7 @@ Files without a header comment show "(no header)": adding one is welcome.
 - `InitiativeTable.tsx`: One combatant waiting on an initiative.
 - `MonsterLimits.tsx`: A monster's printed limits, marked like pencil ticks on a printed stat block: legendary action pips (they come back when its own turn starts, see passTurn), Le…
 - `MonsterStatBlockHover.tsx`: A monster's side-car stat panel: the live numbers off its row, and for an SRD monster the whole printed block below them (see PrintedStatBlock).
-- `PrintedStatBlock.tsx`: The rest of an SRD monster's stat block, laid out like the printed page: the details line, then traits, actions, bonus actions, reactions and legendary actions.
+- `PrintedStatBlock.tsx`: The rest of a monster's printed stat block, laid out like the printed page: the details line, then traits, actions, bonus actions, reactions and legendary acti…
 - `RoundNumber.tsx`: (no header)
 - `StatPanel.tsx`: What the hero and monster side-car stat panels have in common.
 - `UndoButton.tsx`: Undo, by the round number: one step back for the last change to the fight, and Ctrl+Z (Cmd+Z) does the same whenever no text field has focus.
@@ -99,7 +99,8 @@ Files without a header comment show "(no header)": adding one is welcome.
 ## src/components/MonsterManager/
 
 - `CopyToCampaign.tsx`: "Copy to campaign…": put a copy of a monster in another campaign's library, the way you'd copy a file to another folder.
-- `MonsterManager.tsx`: (no header)
+- `MonsterManager.tsx`: On demand: it brings the reader for add-on scripts, which nothing else needs.
+- `MoreMonsters.tsx`: More Monsters: tick the books you have, and add your own file or link.
 
 ## src/constants/
 
@@ -116,6 +117,19 @@ Files without a header comment show "(no header)": adding one is welcome.
 - `usePlayerLink.ts`: Sharing the fight with the table.
 - `useStartBattle.ts`: (no header)
 - `useSupporter.ts`: Whether this visitor is a supporter — as the server says, never the browser — and the two ways that changes: coming back from Patreon, and signing out.
+
+## src/monsters/
+
+- `ask.ts`: dmOS asking BattleTracker's window to open More Monsters.
+- `bestiary.ts`: An edition's whole monster list: the ones BattleTracker comes with, and the ones added to it (shelf.ts), which win a shared name.
+- `books.ts`: The books More Monsters can fetch, from two places on GitHub.
+- `fromFile.ts`: Reads the monsters out of a file or a link: an MPMB add-on script, JSON, or a spreadsheet saved as CSV.
+- `fromMpmb.ts`: A creature as MPMB's sheets write one (their `CreatureList`), made into a monster for the lists: its row, and a printed stat block worded as the book would wor…
+- `fromOpen5e.ts`: Monsters from Open5e's data (github.com/open5e/open5e-api, data/v1), which holds whole openly licensed books.
+- `fromTable.ts`: Monsters out of a file somebody has: JSON the way the usual tools write it, or a spreadsheet saved as CSV with a heading over each column.
+- `numbers.ts`: Reading a monster's numbers and words out of whatever an add-on or a file has: always a sound value, never an error.
+- `readScript.ts`: Reads the monsters out of an MPMB add-on script without running it.
+- `shelf.ts`: The monsters somebody added themselves: from the books they ticked (books.ts) and from their own files and links.
 
 ## src/player/
 

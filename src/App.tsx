@@ -22,6 +22,7 @@ import PrivacyPolicy from "./components/PrivacyPolicy";
 import BTLogo from "./assets/draftsvgs_v2/logo.svg";
 import Backdrop from "./utils/backdrop";
 import { inDmos } from "./utils/dmos";
+import { useAsked } from "./monsters/ask";
 
 const HeroManager = lazy(() => import("./components/HeroManager/HeroManager"));
 const MonsterManager = lazy(() => import("./components/MonsterManager/MonsterManager"));
@@ -151,6 +152,9 @@ function App() {
     },
     [openPanel]
   );
+
+  /* dmOS's "Get more monsters": its window is in the Monster Manager. */
+  useAsked(useCallback(() => setOpenPanel("monster"), []));
 
   useEffect(() => {
     monsterShareURL.loadMonstersFromURL();

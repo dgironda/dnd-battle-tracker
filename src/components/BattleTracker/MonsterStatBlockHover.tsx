@@ -1,6 +1,6 @@
 import { Monster, Combatant } from '../../types/index';
 import { useCombat } from './CombatContext';
-import { statBlockLink } from '../../utils/links';
+import { readLookup, statBlockLink } from '../../utils/links';
 import { StatConditions, StatNotes, StatPanel } from './StatPanel';
 import { abilityModifier, orDefault } from './statValues';
 import type { StatBlock } from '../../utils/statBlocks';
@@ -35,9 +35,11 @@ export function MonsterStatBlockHover({ monster, currentHp, block, children, upd
   // Safe fields
   const name = orDefault(monster.name, 'Unknown Creature');
   /* Filtered, not just defaulted: this goes straight into an href, and the
-     link came from whoever typed it (see safeLink). An old 2014 link with a
-     broken book is mended on the way (see statBlockLink). */
-  const link = statBlockLink(monster.link);
+     link came from whoever typed it (see safeLink). One of the lists' old
+     links becomes today's on the way (see statBlockLink). */
+  const asGiven = statBlockLink(monster.link);
+  // Nothing to look up there: an open book's monsters aren't Wizards' own, and its block is whole.
+  const link = block?.credit && readLookup(asGiven) ? '' : asGiven;
   const ac = orDefault(monster.ac, 10);
   const baseHp = orDefault(currentHp ?? monster.currHp ?? monster.maxHp ?? 1, 1);
   const initiative = orDefault(monster.init, 0);
@@ -67,7 +69,7 @@ export function MonsterStatBlockHover({ monster, currentHp, block, children, upd
       {link && (
         <div className='monsterStatLink'>
           <a href={link} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
-            View Full Stat Block →
+            {readLookup(link) ? 'Look it up on D&D Beyond →' : 'View Full Stat Block →'}
           </a>
         </div>
       )}
