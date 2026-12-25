@@ -58,6 +58,17 @@ function reachOf(range: string): { how: string; where: string } {
 
 const sentence = (value: string) => value && (/[.!?]$/.test(value) ? value : `${value}.`);
 
+/** "Melee Weapon Attack: +5 to hit, reach 5 ft., one target.", or as 2024's books put it. */
+function rollWords(range: string, bonus: string, edition: Edition): string {
+  const { how, where } = reachOf(range);
+  return edition === '2024' ? `${how} Attack Roll: ${bonus}, ${where}` : `${how} Weapon Attack: ${bonus} to hit, ${where}, one target.`;
+}
+
+/** An attack that asks for a save instead of rolling to hit. */
+function saveWords(range: string, dc: number, damage: string, more: string): string {
+  return [feet(range), `DC ${dc}`, damage].filter(Boolean).join(', ').concat(`${damage ? '.' : ';'} ${more}`).trim();
+}
+
 /**
  * One attack, as its book would print it. `inFull` is what the script says of
  * it at length somewhere else, which is better than the attack's own shorthand.
@@ -68,18 +79,10 @@ function attackWords(attack: Creature, inFull: string | undefined, sums: Sums): 
   const damage = damageWords(attack, (attack.abilitytodamage === false ? 0 : mod) + extra(toDamage, sums), sums.edition);
   const range = words(attack.range);
   const more = sentence(inFull ?? words(attack.description));
-  if (attack.dc) {
-    const save = `DC ${8 + sums.proficiency + mod + extra(toHit, sums)}`;
-    return inFull ?? [feet(range), save, damage].filter(Boolean).join(', ').concat(`${damage ? '.' : ';'} ${more}`).trim();
-  }
+  if (attack.dc) return inFull ?? saveWords(range, 8 + sums.proficiency + mod + extra(toHit, sums), damage, more);
   // Something it does to itself or its surroundings, kept among its attacks for the sheet's sake.
   if (!damage && !/\d/.test(range)) return more;
-  const { how, where } = reachOf(range);
-  const bonus = signed(mod + sums.proficiency + extra(toHit, sums));
-  const roll =
-    sums.edition === '2024'
-      ? `${how} Attack Roll: ${bonus}, ${where}`
-      : `${how} Weapon Attack: ${bonus} to hit, ${where}, one target.`;
+  const roll = rollWords(range, signed(mod + sums.proficiency + extra(toHit, sums)), sums.edition);
   return `${roll} Hit: ${[sentence(damage), more].filter(Boolean).join(' ')}`;
 }
 
@@ -129,17 +132,22 @@ function immunitiesOf(creature: Creature): Pick<StatBlock, 'immune' | 'condImmun
 
 const damageList = (...values: unknown[]) => listed(values.map(words).join(';').toLowerCase());
 
+/** "22 (4d8)", or only the number when the script has no hit dice. */
+function hitPoints(creature: Creature): string {
+  const [dice, die] = list(creature.hd).map(numberIn);
+  return `${numberIn(creature.hp) ?? 1}${dice && die ? ` (${dice}d${die})` : ''}`;
+}
+
 /** The block's own lines: size to languages. */
 function detailsOf(creature: Creature, cr: string | undefined, passive: number, from: string) {
   const size = SIZES[numberIn(Array.isArray(creature.size) ? creature.size[0] : creature.size) ?? 3] ?? 'Medium';
   const subtype = words(creature.subtype);
-  const [dice, die] = list(creature.hd).map(numberIn);
   return {
     size,
     type: `${words(creature.type).toLowerCase()}${subtype ? ` (${subtype.toLowerCase()})` : ''}`,
     alignment: words(creature.alignment).toLowerCase(),
     ac: `${numberIn(creature.ac) ?? 10}`,
-    hp: `${numberIn(creature.hp) ?? 1}${dice && die ? ` (${dice}d${die})` : ''}`,
+    hp: hitPoints(creature),
     speed: feet(words(creature.speed)).toLowerCase(),
     senses: [feet(words(creature.senses)).replace(/^[A-Z]/, (c) => c.toLowerCase()), `passive Perception ${passive}`].filter(Boolean).join(', '),
     languages: words(creature.languages) || '—',

@@ -88,17 +88,17 @@ describe("the stat panels", () => {
     expect(screen.queryByRole("link", { name: /View Full Stat Block/ })).toBeNull();
   });
 
-  it("sends a monster saved with an old broken 5e.tools link to its own page", () => {
-    /* Added from the 2014 list before its links were fixed, and still in a roster. */
+  it("looks a monster saved with an old broken 5e.tools link up on D&D Beyond", () => {
+    /* Added from the 2014 list long ago, and still in a roster. */
     const old = "https://5e.tools/bestiary.html#skeleton_['creature', 'mm', 'undead', 'cr 1/4', 'medium']";
     render(providers(
       <MonsterStatBlockHover monster={monster({ name: "Skeleton", link: old })} updateCombatant={() => {}}>
         <span>Skeleton name</span>
       </MonsterStatBlockHover>,
     ));
-    expect(screen.getByRole("link", { name: /View Full Stat Block/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Look it up on D&D Beyond/ })).toHaveAttribute(
       "href",
-      "https://5e.tools/bestiary.html#skeleton_mm",
+      "https://www.dndbeyond.com/monsters?filter-search=skeleton#2014",
     );
   });
 

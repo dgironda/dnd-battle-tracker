@@ -85,6 +85,8 @@ function seed(heroes: Hero[], monsters: Monster[]) {
   memory.setItem('storedCombatants', '[]');
   memory.setItem('currentTurnIndex', '0');
   memory.setItem('roundNumber', '0');
+  // More Monsters has been seen, so it doesn't open by itself over the manager.
+  memory.setItem('moreMonsters', '[]');
   memory.setItem(
     'appSettings',
     JSON.stringify({

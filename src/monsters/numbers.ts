@@ -3,9 +3,9 @@ import { lookupLink } from '../utils/links';
 import type { StatEntry } from '../utils/statBlocks';
 import type { Edition, MonsterRow } from './shelf';
 
-/** The first number in a value: 7, "7 (2d6)", "+2". Nothing for one without a number. */
+/** The first number in a value: 7, "7 (2d6)", "+2", and "−1" with the books' own minus sign. Nothing for one without a number. */
 export function numberIn(value: unknown): number | undefined {
-  const n = typeof value === 'number' ? value : Number(typeof value === 'string' ? value.match(/-?\d+(\.\d+)?/)?.[0] : NaN);
+  const n = typeof value === 'number' ? value : Number(typeof value === 'string' ? value.replace('−', '-').match(/-?\d+(\.\d+)?/)?.[0] : NaN);
   return Number.isFinite(n) ? n : undefined;
 }
 
@@ -16,9 +16,14 @@ export const signed = (n: number) => (n < 0 ? `${n}` : `+${n}`);
 
 const FRACTIONS: Record<string, string> = { '0.125': '1/8', '0.25': '1/4', '0.5': '1/2' };
 
+/** Excel takes a rating of 1/4 for a date, and saves "4-Jan" (or "01-Apr", where the day comes first). */
+const AS_DATES: Record<string, string> = { '2-jan': '1/2', '4-jan': '1/4', '8-jan': '1/8', '1-feb': '1/2', '1-apr': '1/4', '1-aug': '1/8' };
+
 /** A challenge rating as printed, "1/4" or "5"; nothing for one that isn't a rating. */
 export function ratingIn(value: unknown): string | undefined {
-  const words = String(value ?? '').match(/\d+\/\d+|\d+(\.\d+)?/)?.[0];
+  if (typeof value !== 'string' && typeof value !== 'number') return undefined;
+  const written = String(value).trim();
+  const words = AS_DATES[written.toLowerCase().replace(/^0/, '')] ?? written.match(/\d+\/\d+|\d+(\.\d+)?/)?.[0];
   return words && (FRACTIONS[words] ?? words);
 }
 

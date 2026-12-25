@@ -1,32 +1,30 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import monsters2014 from '../src/assets/2014monsters.json';
 import monsters2024 from '../src/assets/2024monsters.json';
+import blocks2014 from '../src/assets/statblocks/2014.json';
+import blocks2024 from '../src/assets/statblocks/2024.json';
+import { lookupLink } from '../src/utils/links';
+import { statBlockKey } from '../src/utils/statBlocks';
 
 /**
- * Every monster in both lists links to its own page on 5e.tools.
- *
- * A third of the 2014 list once linked to "#skeleton_['creature', 'mm', ...]":
- * the creature's whole tag list where its book belongs. 5e.tools opened on its
- * bestiary without finding the monster, and nothing on our side looked wrong.
+ * The monsters BattleTracker comes with are the SRD's and no others, each with
+ * a look-up link of its own name and edition, which is also how its printed
+ * stat block is found. One without a block isn't in the SRD, and can't be here.
  */
-
-/** 5e.tools' own shape: the lower-cased name, escaped, then "_" and the book's code. */
-const BESTIARY_LINK = /^https:\/\/5e\.tools\/bestiary\.html#[^#[\]\s"]+_[a-z0-9]+$/;
-
-const linkOf = (list: { name: string; link: string }[], name: string) =>
-  list.find((m) => m.name === name)?.link;
-
-describe('monster stat block links', () => {
-  it.each([
-    ['2014', monsters2014],
-    ['2024', monsters2024],
-  ])('are all name-and-book links to 5e.tools in the %s list', (_, list) => {
-    const broken = (list as { name: string; link: string }[]).filter((m) => !BESTIARY_LINK.test(m.link));
-    expect(broken.map((m) => `${m.name}: ${m.link}`)).toEqual([]);
+describe.each([
+  ['2014', monsters2014, blocks2014],
+  ['2024', monsters2024, blocks2024],
+] as const)('the %s list', (edition, list, blocks) => {
+  it('looks each monster up by name', () => {
+    expect(list.filter((m) => m.link !== lookupLink(m.name, edition)).map((m) => m.name)).toEqual([]);
   });
 
-  it('send a Skeleton to the right book for each set of rules', () => {
-    expect(linkOf(monsters2014, 'Skeleton')).toBe('https://5e.tools/bestiary.html#skeleton_mm');
-    expect(linkOf(monsters2024, 'Skeleton')).toBe('https://5e.tools/bestiary.html#skeleton_xmm');
+  it("is the SRD's, each with its stat block", () => {
+    const has = (m: { name: string; link: string }) => {
+      const { edition: found, key } = statBlockKey(m.link, '', edition === '2014' ? '2024' : '2014');
+      return found === edition && Object.hasOwn(blocks, key);
+    };
+    expect(list.filter((m) => !has(m)).map((m) => m.name)).toEqual([]);
+    expect(list).toHaveLength(Object.keys(blocks).length);
   });
 });

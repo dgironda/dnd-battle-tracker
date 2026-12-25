@@ -137,13 +137,15 @@ export type Added = Omit<ShelfNote, 'count'> & { monsters: AddedMonster[] };
 
 /**
  * Put these on the shelf and take those off, in one go. A book or file already
- * there is replaced. Throws when this browser won't keep them.
+ * there is replaced. Throws, in words for the DM, when this browser won't keep them.
  */
 export async function changeShelf(add: Added[], remove: Pick<ShelfNote, 'edition' | 'id'>[]): Promise<void> {
   await inStore('readwrite', (store) => [
     ...remove.map((r) => store.delete(keyOf(r))),
     ...add.map((a) => store.put(a.monsters, keyOf(a))),
-  ]);
+  ]).catch(() => {
+    throw new Error("This browser won't keep the monsters. A private window, or a full disk, can do that.");
+  });
   const gone = new Set([...remove, ...add].map(keyOf));
   const notes = [
     ...shelfNotes().filter((n) => !gone.has(keyOf(n))),

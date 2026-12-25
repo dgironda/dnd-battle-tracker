@@ -23,8 +23,8 @@ const COMMIT = '70e0394a9257c7a52cf8ec8de660e5510fc19334';
 const PACKAGE = `https://raw.githubusercontent.com/safety-orange/Imports-for-MPMB-s-Character-Sheet/${COMMIT}`;
 
 export const PACKAGE_URLS: Record<Edition, string> = {
-  '2014': `${PACKAGE}/all_WotC_5e_pub%2BUA.js`,
-  '2024': `${PACKAGE}/all_WotC_2024_published.js`,
+  '2014': `${PACKAGE}/WotC%205e/all_WotC_5e_pub%2BUA.js`,
+  '2024': `${PACKAGE}/WotC%202024/all_WotC_2024_published.js`,
 };
 
 /** Oldest first: a newer book wins a shared name. */

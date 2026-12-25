@@ -5,7 +5,7 @@
  * row without a name and hit points is passed over, not guessed at.
  */
 import type { StatBlock, StatEntry } from '../utils/statBlocks';
-import { statBlockLink } from '../utils/links';
+import { lookupLink, readLookup, statBlockLink } from '../utils/links';
 import { entryOf, listed, numberIn, ratingIn, ratingNumber, rowOf, type Abilities } from './numbers';
 import type { AddedMonster, Edition } from './shelf';
 
@@ -48,10 +48,14 @@ function wordsOf(value: unknown, between = ', '): string {
   if (typeof value === 'string') return plain(value);
   if (typeof value === 'number') return String(value);
   if (Array.isArray(value)) return value.map((v) => wordsOf(v, between)).filter(Boolean).join(between);
-  if (!isRecord(value)) return '';
-  const said = [value.name, value.desc ?? value.entries ?? value.items ?? value.entry ?? value.type ?? value.value];
-  return said.map((v) => wordsOf(v, between)).filter(Boolean).join('. ');
+  return isRecord(value) ? partsOf(value).map((v) => wordsOf(v, between)).filter(Boolean).join('. ') : '';
 }
+
+/** A structured entry's name, and whatever it has to say. */
+const partsOf = (entry: Record<string, unknown>): unknown[] => [
+  entry.name,
+  entry.desc ?? entry.entries ?? entry.items ?? entry.entry ?? entry.type ?? entry.value,
+];
 
 /** "walk 30 ft., fly 60 ft.", from words, or from a number under each way of moving. */
 function speedOf(value: unknown): string {
@@ -139,6 +143,13 @@ function passiveOf(fields: Fields): number | undefined {
   return numberIn(pick(fields, 'pp', 'passive', 'passiveperception') ?? nested);
 }
 
+/** Its senses in words, with its passive Perception last. */
+function sensesOf(fields: Fields, passive: number): string {
+  const senses = pick(fields, 'senses');
+  const seen = isRecord(senses) ? '' : wordsOf(senses).replace(/,?\s*passive perception \d+/i, '');
+  return [seen, `passive Perception ${passive}`].filter(Boolean).join(', ');
+}
+
 /** Its printed block, when the file says what it does and not only its numbers. */
 function blockOf(fields: Fields, cr: string | undefined, passive: number, from: string): StatBlock | undefined {
   const lists = {
@@ -149,8 +160,6 @@ function blockOf(fields: Fields, cr: string | undefined, passive: number, from: 
     legendary: entriesOf(pick(fields, 'legendaryactions', 'legendary')),
   };
   if (!Object.values(lists).some(Boolean)) return undefined;
-  const senses = pick(fields, 'senses');
-  const seen = isRecord(senses) ? '' : wordsOf(senses).replace(/,?\s*passive perception \d+/i, '');
   const lines = {
     ...lists,
     saves: bonusesOf(pick(fields, 'saves', 'save', 'savingthrows')),
@@ -167,12 +176,18 @@ function blockOf(fields: Fields, cr: string | undefined, passive: number, from: 
     ac: String(deepNumber(pick(fields, 'ac', 'armorclass')) ?? 10),
     hp: String(deepNumber(pick(fields, 'hp', 'hitpoints')) ?? 1),
     speed: speedOf(pick(fields, 'speed')) || '30 ft.',
-    senses: [seen, `passive Perception ${passive}`].filter(Boolean).join(', '),
+    senses: sensesOf(fields, passive),
     languages: wordsOf(pick(fields, 'languages')) || '—',
     cr: ratingNumber(cr),
     from,
     ...Object.fromEntries(Object.entries(lines).filter(([, v]) => v?.length)),
   };
+}
+
+/** The page the file gives for it, when that's a whole address: "n/a" isn't one. */
+function linkOf(fields: Fields): string {
+  const link = wordsOf(pick(fields, 'link', 'url'));
+  return URL.canParse(link) ? statBlockLink(link) : '';
 }
 
 /** One record as a monster, or null for one without a name and hit points. */
@@ -191,13 +206,15 @@ function monsterFrom(record: Record<string, unknown>, edition: Edition, file: st
       pp: passiveOf(fields),
       init: deepNumber(pick(fields, 'init', 'initiative', 'initiativebonus')),
       cr,
-      link: statBlockLink(pick(fields, 'link', 'url')),
+      link: linkOf(fields),
     },
     edition,
     file,
   );
   const block = blockOf(fields, cr, row.pp, file);
-  return block ? { row, block } : { row };
+  if (!block) return { row };
+  // A look-up under another name, or the other edition's, would find that one's block and not its own.
+  return { row: readLookup(row.link) ? { ...row, link: lookupLink(name, edition) } : row, block };
 }
 
 /** What a file had: its monsters, and how many entries weren't one. */
@@ -221,12 +238,16 @@ export function recordsIn(json: unknown): unknown[] {
   return typeof name === 'string' && fieldsOf(json).size > 4 ? [json] : lists.flat();
 }
 
-/** A spreadsheet's rows, by its headings. Quoted cells may hold the separator, quotes ("") and line breaks. */
-export function rowsIn(text: string): Record<string, string>[] {
-  const heading = text.slice(0, text.search(/\r?\n|$/));
+/**
+ * A spreadsheet's rows, by its headings. Quoted cells may hold the separator,
+ * quotes ("") and line breaks; a stray quote in any other cell is only a quote.
+ */
+export function rowsIn(file: string): Record<string, string>[] {
+  const text = file.replace(/\r\n?/g, '\n');
+  const heading = text.slice(0, text.search(/\n|$/));
   const separator = ['\t', ';', ','].find((mark) => heading.includes(mark)) ?? ',';
   const table: string[][] = [[]];
-  const cell = new RegExp(`(?:"((?:[^"]|"")*)"|([^${separator}"\\r\\n]*))(${separator}|\\r?\\n|$)`, 'y');
+  const cell = new RegExp(`(?: *"((?:[^"]|"")*)" *|([^${separator}\\n]*))(${separator}|\\n|$)`, 'y');
   for (let found = cell.exec(text); found?.[0]; found = cell.exec(text)) {
     table[table.length - 1].push((found[1]?.replaceAll('""', '"') ?? found[2]).trim());
     if (/\n$/.test(found[3])) table.push([]);

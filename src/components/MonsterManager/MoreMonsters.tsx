@@ -32,9 +32,7 @@ async function setBooks(want: Ticks): Promise<void> {
   const have = ticked();
   const added = await Promise.all(EDITIONS.map((e) => monstersOf(beyond(want[e], have[e]), e)));
   const gone = EDITIONS.flatMap((edition) => [...beyond(have[edition], want[edition])].map((id) => ({ edition, id })));
-  await changeShelf(added.flat(), gone).catch(() => {
-    throw new Error("This browser won't keep the monsters. A private window, or a full disk, can do that.");
-  });
+  await changeShelf(added.flat(), gone);
 }
 
 /** Runs one job at a time, and holds what to tell the DM about it. */
@@ -224,22 +222,24 @@ export default function MoreMonsters({ edition: opensOn, onClose }: { edition: E
       </p>
       <BookList edition={edition} on={on[edition]} disabled={job.busy} onTick={(ids) => setOn({ ...on, [edition]: ids })} />
       <OwnFiles edition={edition} job={job} />
-      <p className={job.told?.wrong ? 'moreTold isWrong' : 'moreTold'} role="status">
-        {job.told?.words}
-      </p>
-      <div className="editBattleActions">
-        <button type="button" className="editBattleDone" disabled={job.busy} onClick={() => void done()}>
-          {changed ? 'Use these books' : 'Done'}
-        </button>
-        {changed && (
-          <button type="button" className="drawnBtn" onClick={onClose}>
-            Cancel
-          </button>
-        )}
-      </div>
       <p className="moreCredit">
         Third-party content, unofficial and not endorsed by Wizards of the Coast. Only add what you own or may use.
       </p>
+      <div className="moreFoot">
+        <p className={job.told?.wrong ? 'moreTold isWrong' : 'moreTold'} role="status">
+          {job.told?.words}
+        </p>
+        <div className="editBattleActions">
+          <button type="button" className="editBattleDone" disabled={job.busy} onClick={() => void done()}>
+            {changed ? 'Use these books' : 'Done'}
+          </button>
+          {changed && (
+            <button type="button" className="drawnBtn" onClick={onClose}>
+              Cancel
+            </button>
+          )}
+        </div>
+      </div>
     </Sheet>
   );
 }

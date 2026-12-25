@@ -172,9 +172,23 @@
   font: inherit;
 }
 
+/* What to press, and what came of it, stay in sight however long the list. */
+.moreFoot {
+  position: sticky;
+  bottom: -0.9rem;
+  margin: 0.6em -0.9rem -0.9rem;
+  padding: 0 0.9rem 0.7rem;
+  border-top: 1px solid var(--panel-rule);
+  background: #d1baa3;
+}
+
+.moreFoot .editBattleActions {
+  margin-top: 0.4em;
+}
+
 .moreTold {
   min-height: 1.35em;
-  margin: 0.6em 0 0;
+  margin: 0.3em 0 0;
 }
 
 .moreTold.isWrong {
