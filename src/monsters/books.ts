@@ -1,11 +1,18 @@
 /**
- * The books that have monsters in the add-on package MPMB's community keeps on
+ * The books More Monsters can fetch, from two places on GitHub.
+ *
+ * MONSTER_BOOKS have monsters in the add-on package MPMB's community keeps on
  * GitHub, the one Sheets' Books window reads too, at the same commit. Only
  * creatures a player's sheet has a use for are in it (wild shapes, familiars,
  * mounts, summons), so it's a few from each book, never the whole book.
  *
  * When the commit moves, count again: each book starts at a comment line naming
  * its file, and each monster is a `CreatureList["…"] =` line under it.
+ *
+ * OPEN_BOOKS are whole books of monsters their publishers gave an open license,
+ * which Open5e keeps as data (fromOpen5e.ts reads it). Their names and credits
+ * must stay on every monster from them, and public/monster-licenses.html must
+ * hold the license and notice of each: add a book to both or neither.
  */
 import type { Edition } from './shelf';
 
@@ -52,3 +59,29 @@ export const MONSTER_BOOKS: Record<Edition, MonsterBook[]> = {
   ],
   '2024': [{ id: 'mm24', code: 'MM', name: 'Monster Manual', file: 'pub_20250218_MM.js', count: 5 }],
 };
+
+/** Where Open5e's data is, one file of monsters to a book. */
+const OPEN5E = 'https://raw.githubusercontent.com/open5e/open5e-api/3aebcd089acbcd4811c6f5a3cbc483a8d151c8b7/data/v1';
+
+export const openBookUrl = ({ file }: OpenBook) => `${OPEN5E}/${file}/Monster.json`;
+
+export interface OpenBook extends MonsterBook {
+  publisher: string;
+  /** Said with every monster from it, as its license asks: whose it is, and under what. */
+  credit: string;
+}
+
+/** Oldest first, as above: the 2023 Tome of Beasts wins over the 2016 one where both have a monster. All written for the 2014 rules. */
+export const OPEN_BOOKS: OpenBook[] = [
+  { id: 'open:tob', code: 'ToB 2016', name: 'Tome of Beasts (2016)', publisher: 'Kobold Press', file: 'tob', count: 391, credit: '© 2016 Open Design, OGL 1.0a' },
+  { id: 'open:tdcs', code: 'TDCS', name: "Tal'Dorei Campaign Setting", publisher: 'Green Ronin', file: 'taldorei', count: 4, credit: '© 2017 Green Ronin Publishing, LLC, OGL 1.0a' },
+  { id: 'open:cc', code: 'CC', name: 'Creature Codex', publisher: 'Kobold Press', file: 'cc', count: 356, credit: '© 2018 Open Design LLC, OGL 1.0a' },
+  { id: 'open:tob2', code: 'ToB 2', name: 'Tome of Beasts 2', publisher: 'Kobold Press', file: 'tob2', count: 383, credit: '© 2020 Open Design LLC, OGL 1.0a' },
+  { id: 'open:mm', code: 'Level Up', name: 'Level Up: Monstrous Menagerie', publisher: 'EN Publishing', file: 'menagerie', count: 586, credit: '© 2021 EN Publishing, OGL 1.0a' },
+  { id: 'open:tob3', code: 'ToB 3', name: 'Tome of Beasts 3', publisher: 'Kobold Press', file: 'tob3', count: 397, credit: '© 2022 Open Design LLC, OGL 1.0a' },
+  { id: 'open:tob23', code: 'ToB 1', name: 'Tome of Beasts 1 (2023)', publisher: 'Kobold Press', file: 'tob-2023', count: 408, credit: '© 2023 Open Design LLC, OGL 1.0a' },
+  { id: 'open:bfrd', code: 'Black Flag', name: 'Black Flag Reference Document', publisher: 'Kobold Press', file: 'blackflag', count: 360, credit: '© Open Design LLC d/b/a Kobold Press, ORC License' },
+];
+
+/** Every book that can be ticked for an edition, in the order they're laid down. */
+export const booksFor = (edition: Edition): MonsterBook[] => [...MONSTER_BOOKS[edition], ...OPEN_BOOKS];

@@ -122,9 +122,10 @@ Files without a header comment show "(no header)": adding one is welcome.
 
 - `ask.ts`: dmOS asking BattleTracker's window to open More Monsters.
 - `bestiary.ts`: An edition's whole monster list: the ones BattleTracker comes with, and the ones added to it (shelf.ts), which win a shared name.
-- `books.ts`: The books that have monsters in the add-on package MPMB's community keeps on GitHub, the one Sheets' Books window reads too, at the same commit.
+- `books.ts`: The books More Monsters can fetch, from two places on GitHub.
 - `fromFile.ts`: Reads the monsters out of a file or a link: an MPMB add-on script, JSON, or a spreadsheet saved as CSV.
 - `fromMpmb.ts`: A creature as MPMB's sheets write one (their `CreatureList`), made into a monster for the lists: its row, and a printed stat block worded as the book would wor…
+- `fromOpen5e.ts`: Monsters from Open5e's data (github.com/open5e/open5e-api, data/v1), which holds whole openly licensed books.
 - `fromTable.ts`: Monsters out of a file somebody has: JSON the way the usual tools write it, or a spreadsheet saved as CSV with a heading over each column.
 - `numbers.ts`: Reading a monster's numbers and words out of whatever an add-on or a file has: always a sound value, never an error.
 - `readScript.ts`: Reads the monsters out of an MPMB add-on script without running it.

@@ -172,6 +172,14 @@
   font: inherit;
 }
 
+.moreMonsters .moreBy {
+  white-space: nowrap;
+}
+
+.moreBooks + .moreBooks {
+  margin-top: 0.9em;
+}
+
 /* What to press, and what came of it, stay in sight however long the list. */
 .moreFoot {
   position: sticky;

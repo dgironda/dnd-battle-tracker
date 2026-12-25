@@ -10,7 +10,7 @@
  */
 import type { StatBlock } from '../utils/statBlocks';
 import type { Monster } from '../types/index';
-import { MONSTER_BOOKS } from './books';
+import { booksFor } from './books';
 
 export type Edition = '2014' | '2024';
 
@@ -23,6 +23,8 @@ export type MonsterRow = Pick<
   cr?: string;
   /** Which book or file it's from. */
   book?: string;
+  /** Whose it is and under what license, for one from an open book (books.ts): shown wherever its numbers are. */
+  credit?: string;
 }
 
 /** One added monster: its row, and its printed block when what it came from had one. */
@@ -51,7 +53,7 @@ const keyOf = ({ edition, id }: Pick<ShelfNote, 'edition' | 'id'>) => `${edition
 
 /** The books come first, oldest to newest, then files as they were added: whatever comes later wins a shared name. */
 function placeOf({ edition, id }: ShelfNote): number {
-  const books = MONSTER_BOOKS[edition];
+  const books = booksFor(edition);
   const at = books.findIndex((b) => b.id === id);
   return at < 0 ? books.length : at;
 }

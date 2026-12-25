@@ -5,7 +5,7 @@
  */
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { MONSTER_BOOKS, type MonsterBook } from '../../monsters/books';
+import { booksFor, MONSTER_BOOKS, OPEN_BOOKS, type MonsterBook, type OpenBook } from '../../monsters/books';
 import { comesWith } from '../../monsters/bestiary';
 import { fileFrom, monstersIn, monstersOf } from '../../monsters/fromFile';
 import { changeShelf, onShelfChange, shelfNotes, shelfVersion, type Edition, type ShelfNote } from '../../monsters/shelf';
@@ -14,7 +14,9 @@ const EDITIONS: Edition[] = ['2014', '2024'];
 type Ticks = Record<Edition, ReadonlySet<string>>;
 
 const counted = (n: number, thing: string) => `${n.toLocaleString()} ${thing}${n === 1 ? '' : 's'}`;
-const isBook = (note: ShelfNote) => MONSTER_BOOKS[note.edition].some((b) => b.id === note.id);
+/** By name, so a series is together: OPEN_BOOKS itself goes by age. */
+const WHOLE_BOOKS = [...OPEN_BOOKS].sort((a, b) => a.name.localeCompare(b.name));
+const isBook = (note: ShelfNote) => booksFor(note.edition).some((b) => b.id === note.id);
 
 /** The books on the shelf now, by edition. */
 function ticked(): Ticks {
@@ -56,8 +58,19 @@ function useJob() {
 }
 type Job = ReturnType<typeof useJob>;
 
-function BookList({ edition, on, disabled, onTick }: { edition: Edition; on: ReadonlySet<string>; disabled: boolean; onTick: (on: ReadonlySet<string>) => void }) {
-  const books = MONSTER_BOOKS[edition];
+interface BookListProps {
+  title: string;
+  /** Where they come from, and how much of a book is there. */
+  children: ReactNode;
+  books: (MonsterBook | OpenBook)[];
+  /** Every book ticked, those of the other list too. */
+  on: ReadonlySet<string>;
+  disabled: boolean;
+  onTick: (on: ReadonlySet<string>) => void;
+}
+
+function BookList({ title, children, books, on, disabled, onTick }: BookListProps) {
+  const without = () => beyond(on, new Set(books.map((b) => b.id)));
   const toggle = ({ id }: MonsterBook) => {
     const next = new Set(on);
     if (!next.delete(id)) next.add(id);
@@ -65,16 +78,13 @@ function BookList({ edition, on, disabled, onTick }: { edition: Edition; on: Rea
   };
   return (
     <fieldset className="moreBooks" disabled={disabled}>
-      <legend>Books you have</legend>
-      <p className="moreNote">
-        From the add-ons MPMB&apos;s community keeps on GitHub. They hold only the creatures a player&apos;s sheet needs
-        (wild shapes, familiars, mounts), so it&apos;s a few from each book, not the whole book.
-      </p>
+      <legend>{title}</legend>
+      <p className="moreNote">{children}</p>
       <div className="moreAll">
-        <button type="button" className="moreLink" onClick={() => onTick(new Set(books.map((b) => b.id)))}>
+        <button type="button" className="moreLink" aria-label={`Select all: ${title}`} onClick={() => onTick(new Set([...on, ...books.map((b) => b.id)]))}>
           Select all
         </button>
-        <button type="button" className="moreLink" onClick={() => onTick(new Set())}>
+        <button type="button" className="moreLink" aria-label={`None: ${title}`} onClick={() => onTick(without())}>
           None
         </button>
       </div>
@@ -82,7 +92,10 @@ function BookList({ edition, on, disabled, onTick }: { edition: Edition; on: Rea
         {books.map((book) => (
           <label key={book.id} className="moreBook">
             <input type="checkbox" checked={on.has(book.id)} onChange={() => toggle(book)} />
-            <span>{book.name}</span>
+            <span>
+              {book.name}
+              {'publisher' in book && <small className="moreBy"> {book.publisher}</small>}
+            </span>
             <small>{counted(book.count, 'monster')}</small>
           </label>
         ))}
@@ -113,7 +126,7 @@ function OwnFiles({ edition, job }: { edition: Edition; job: Job }) {
     <section className="moreOwn">
       <h4>Your own</h4>
       <p className="moreNote">
-        Most of a book&apos;s monsters have to come from you: a spreadsheet saved as CSV (headings like Name, HP, AC, Str, Dex,
+        The rest has to come from you: a spreadsheet saved as CSV (headings like Name, HP, AC, Str, Dex,
         CR), JSON, or an MPMB add-on script. They stay in this browser.
       </p>
       {files.length > 0 && (
@@ -202,6 +215,7 @@ export default function MoreMonsters({ edition: opensOn, onClose }: { edition: E
     };
   }, [edition]);
 
+  const tick = (ids: ReadonlySet<string>) => setOn({ ...on, [edition]: ids });
   const changed = differs(on, ticked());
   const done = async () => {
     if (!changed || (await job.run('Fetching from GitHub…', async () => (await setBooks(on), 'Done.')))) onClose();
@@ -220,10 +234,21 @@ export default function MoreMonsters({ edition: opensOn, onClose }: { edition: E
       <p className="moreOurs">
         {ours === null ? 'Counting the monsters you have…' : `BattleTracker comes with the ${counted(ours, 'monster')} of the ${edition} SRD, the free rules. Add the rest here. Monsters already in your lists and battles stay.`}
       </p>
-      <BookList edition={edition} on={on[edition]} disabled={job.busy} onTick={(ids) => setOn({ ...on, [edition]: ids })} />
+      <BookList title="Whole books" books={WHOLE_BOOKS} on={on[edition]} disabled={job.busy} onTick={tick}>
+        Every monster, with its full stat block. Their publishers gave them an open license, and Open5e keeps them on GitHub.
+        They&apos;re written for the 2014 rules. Where two books have the same monster, the newer one&apos;s is used, and their
+        own versions of the free monsters are listed beside them, like &ldquo;Aboleth (Level Up)&rdquo;.
+      </BookList>
+      <BookList title="A few from each" books={MONSTER_BOOKS[edition]} on={on[edition]} disabled={job.busy} onTick={tick}>
+        From the add-ons MPMB&apos;s community keeps on GitHub. They hold only the creatures a player&apos;s sheet needs
+        (wild shapes, familiars, mounts), not the whole book.
+      </BookList>
       <OwnFiles edition={edition} job={job} />
       <p className="moreCredit">
-        Third-party content, unofficial and not endorsed by Wizards of the Coast. Only add what you own or may use.
+        Third-party content, unofficial and not endorsed by Wizards of the Coast. Only add what you own or may use.{' '}
+        <a href="/monster-licenses.html" target="_blank" rel="noreferrer">
+          Licenses and credits
+        </a>
       </p>
       <div className="moreFoot">
         <p className={job.told?.wrong ? 'moreTold isWrong' : 'moreTold'} role="status">

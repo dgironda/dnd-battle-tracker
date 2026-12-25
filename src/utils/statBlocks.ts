@@ -57,6 +57,8 @@ export interface StatBlock {
   legendaryResist?: number;
   /** The book or file an added monster is from. Without it, the block is the SRD's. */
   from?: string;
+  /** Whose it is and under what license, when it's from an open book (src/monsters/books.ts). */
+  credit?: string;
 }
 
 type Book = Record<string, StatBlock>;

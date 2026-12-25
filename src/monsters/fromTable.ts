@@ -209,7 +209,8 @@ function monsterFrom(record: Record<string, unknown>, edition: Edition, file: st
       link: linkOf(fields),
     },
     edition,
-    file,
+    // A list can hold several books' monsters, and say which each is from.
+    wordsOf(pick(fields, 'book')).slice(0, 40) || file,
   );
   const block = blockOf(fields, cr, row.pp, file);
   if (!block) return { row };

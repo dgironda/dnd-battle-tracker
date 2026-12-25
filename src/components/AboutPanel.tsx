@@ -128,7 +128,16 @@ export default function AboutPanel({ onClose }: AboutPanelProps) {
           <a href="https://www.flapkan.com/mpmb/charsheets" target="_blank" rel="noreferrer">
             MorePurpleMoreBetter&apos;s Character Record Sheet
           </a>{" "}
-          that its community keeps on GitHub.
+          that its community keeps on GitHub, and openly licensed books from Kobold Press, EN Publishing and Green Ronin,
+          kept as data by{" "}
+          <a href="https://open5e.com" target="_blank" rel="noreferrer">
+            Open5e
+          </a>
+          . See{" "}
+          <a href="/monster-licenses.html" target="_blank" rel="noreferrer">
+            their licenses and credits
+          </a>
+          .
         </p>
         {/* The release, and the exact build: the same id a crash card prints,
             so a bug report can quote both. */}

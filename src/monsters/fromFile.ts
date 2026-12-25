@@ -3,8 +3,10 @@
  * a spreadsheet saved as CSV. A link must be to GitHub, the only other site
  * this page may fetch from (public/_headers).
  */
-import { MONSTER_BOOKS, PACKAGE_URLS } from './books';
+import { comesWith } from './bestiary';
+import { MONSTER_BOOKS, OPEN_BOOKS, openBookUrl, PACKAGE_URLS } from './books';
 import { fromMpmb } from './fromMpmb';
+import { fromOpen5e } from './fromOpen5e';
 import { fromRecords, recordsIn, rowsIn, type ReadFile } from './fromTable';
 import { creaturesIn, partsOf } from './readScript';
 import type { Added, Edition } from './shelf';
@@ -76,8 +78,8 @@ export async function monstersIn(file: File, edition: Edition): Promise<{ added:
   return { added: { id: `file:${file.name}`, edition, name: file.name, monsters }, skipped };
 }
 
-/** The monsters of these books, fetched from the MPMB community's package. */
-export async function monstersOf(ids: ReadonlySet<string>, edition: Edition): Promise<Added[]> {
+/** The monsters of the books ticked in the MPMB community's package. */
+async function fromPackage(ids: ReadonlySet<string>, edition: Edition): Promise<Added[]> {
   const books = MONSTER_BOOKS[edition].filter((b) => ids.has(b.id));
   if (!books.length) return [];
   const parts = partsOf(await fetched(PACKAGE_URLS[edition]), new Set(books.map((b) => b.file)));
@@ -87,4 +89,24 @@ export async function monstersOf(ids: ReadonlySet<string>, edition: Edition): Pr
     name,
     monsters: creaturesIn(parts.get(file) ?? '').flatMap((c) => fromMpmb(c, edition, code, name) ?? []),
   }));
+}
+
+/** The monsters of the open books ticked, whole. */
+async function fromOpenBooks(ids: ReadonlySet<string>, edition: Edition): Promise<Added[]> {
+  const books = OPEN_BOOKS.filter((b) => ids.has(b.id));
+  if (!books.length) return [];
+  // Both editions' names: a book's goblin isn't the 2024 one either.
+  const ours = await Promise.all([comesWith('2014'), comesWith('2024')]);
+  const taken = new Set(ours.flat().map((m) => m.name.toLowerCase()));
+  return Promise.all(
+    books.map(async (book) => {
+      const json: unknown = JSON.parse(await fetched(openBookUrl(book)));
+      return { id: book.id, edition, name: book.name, monsters: fromOpen5e(json, book, edition, taken) };
+    }),
+  );
+}
+
+/** The monsters of these books, fetched from GitHub. */
+export async function monstersOf(ids: ReadonlySet<string>, edition: Edition): Promise<Added[]> {
+  return (await Promise.all([fromPackage(ids, edition), fromOpenBooks(ids, edition)])).flat();
 }

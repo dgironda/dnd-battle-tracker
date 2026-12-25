@@ -70,7 +70,7 @@ export function PrintedStatBlock({
     <div className="printedStatBlock">
       <p className="printedKind">
         <i>
-          {block.size} {block.type}, {block.alignment}
+          {[`${block.size} ${block.type}`, block.alignment].filter(Boolean).join(', ')}
         </i>
       </p>
       <div className="printedDetails">
@@ -97,7 +97,20 @@ export function PrintedStatBlock({
         combatant={combatant}
         updateCombatant={updateCombatant}
       />
-      <p className="printedCredit">{block.from ? `From ${block.from}, added by you` : 'From the SRD, CC BY 4.0'}</p>
+      <p className="printedCredit">
+        {block.credit ? (
+          <>
+            {block.credit}.{' '}
+            <a href="/monster-licenses.html" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>
+              License
+            </a>
+          </>
+        ) : block.from ? (
+          `From ${block.from}, added by you`
+        ) : (
+          'From the SRD, CC BY 4.0'
+        )}
+      </p>
     </div>
   );
 }

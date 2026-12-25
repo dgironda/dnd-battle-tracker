@@ -8,6 +8,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## In flight
 
+- 2026-12-25 · Whole open books in More Monsters (#42, on top of the tested part): 8 from Open5e's GitHub, credits in public/monster-licenses.html. To the test thread. A book's license asks for its credit wherever its monsters show: keep `credit` on rows and blocks.
 - 2026-12-25 · More Monsters (#42, tested): books from MPMB's GitHub, the DM's own CSV, JSON or script, bridge v14, D&D Beyond look-ups; only the SRD's monsters stay in the lists. Release before dmOS. Open: added monsters aren't in Download everything or Send to a DM's link. Safari not tried.
 - 2026-12-24 · Big battle test fixes (#40, with dmOS #94 and Sheets #98): tested, waits for thacko. No bridge bump. Release with dmOS, Sheets and the rooms Worker. Open: healing a druid at full hit points doesn't heal their beast; Undo also takes back what a player's sheet changed, so a hero's Concentrating can differ from their sheet.
 - 2026-12-24 · /api/patreon/session says `team: true` for our own team, so Sheets can keep the team's visits apart (#39, tested). Release before Sheets.

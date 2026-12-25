@@ -37,7 +37,9 @@ export function MonsterStatBlockHover({ monster, currentHp, block, children, upd
   /* Filtered, not just defaulted: this goes straight into an href, and the
      link came from whoever typed it (see safeLink). One of the lists' old
      links becomes today's on the way (see statBlockLink). */
-  const link = statBlockLink(monster.link);
+  const asGiven = statBlockLink(monster.link);
+  // Nothing to look up there: an open book's monsters aren't Wizards' own, and its block is whole.
+  const link = block?.credit && readLookup(asGiven) ? '' : asGiven;
   const ac = orDefault(monster.ac, 10);
   const baseHp = orDefault(currentHp ?? monster.currHp ?? monster.maxHp ?? 1, 1);
   const initiative = orDefault(monster.init, 0);
