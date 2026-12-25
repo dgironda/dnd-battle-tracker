@@ -1,5 +1,7 @@
 /** @vitest-environment jsdom */
+import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { comesWith } from '../src/monsters/bestiary';
 import { MONSTER_BOOKS } from '../src/monsters/books';
 import { fileFrom, monstersIn, monstersOf, rawLink } from '../src/monsters/fromFile';
 import { creaturesIn } from '../src/monsters/readScript';
@@ -205,8 +207,10 @@ describe('a link', () => {
     const link = 'github.com/me/stuff/blob/main/my%20imps.csv';
     answers(async () => new Response('Name,HP\nImp,10'));
     expect((await fileFrom(link)).name).toBe('my imps.csv');
-    answers(async () => new Response('', { status: 404 }));
+    const missing = vi.fn(async () => new Response('', { status: 404 }));
+    answers(missing);
     await expect(fileFrom(link)).rejects.toThrow("There's no file at that link.");
+    expect(missing).toHaveBeenCalledTimes(1);
     answers(async () => new Response('', { status: 429 }));
     expect(await waited(() => fileFrom(link))).toMatch('(429). Try again in a minute.');
     answers(() => Promise.reject(new TypeError('Failed to fetch')));
@@ -248,6 +252,45 @@ describe('the books on GitHub', () => {
     const [book] = await monstersOf(new Set(['m']), '2014');
     expect(book.monsters.map((m) => m.row.name)).toEqual(['Peryton']);
     expect(copies).toEqual([expect.stringMatching(/^https:\/\/cdn\.jsdelivr\.net\/gh\/safety-orange\/Imports-for-MPMB-s-Character-Sheet@[0-9a-f]{40}\/WotC%205e\/all_WotC_5e_pub%2BUA\.js$/)]);
+  });
+
+  it('come from the copy when GitHub never answers, and are waited for when it has begun', async () => {
+    const asked: string[] = [];
+    /** GitHub, starting to answer after `answer` ms and done `rest` ms later. */
+    const slow = (answer: number, rest: number) =>
+      vi.stubGlobal('fetch', async (url: string, { signal }: { signal: AbortSignal }) => {
+        asked.push(new URL(url).hostname);
+        const after = (ms: number) =>
+          new Promise<void>((resolve, reject) => {
+            setTimeout(resolve, ms);
+            signal.addEventListener('abort', reject);
+          });
+        if (url.includes('jsdelivr')) return new Response(part('pub_20140930_MM.js', 'Peryton'));
+        await after(answer);
+        return { ok: true, status: 200, text: () => after(rest).then(() => part('pub_20140930_MM.js', 'Peryton')) };
+      });
+    slow(6001, 0);
+    expect(await waited(() => monstersOf(new Set(['m']), '2014'))).toMatchObject([{ monsters: [{ row: { name: 'Peryton' } }] }]);
+    expect(asked.splice(0)).toEqual(['raw.githubusercontent.com', 'cdn.jsdelivr.net']);
+    slow(5900, 60_000);
+    expect(await waited(() => monstersOf(new Set(['m']), '2014'))).toMatchObject([{ monsters: [{ row: { name: 'Peryton' } }] }]);
+    expect(asked).toEqual(['raw.githubusercontent.com']);
+  });
+
+  it('are asked of both a few times before giving up, at addresses the security policy lets through', async () => {
+    const asked: string[] = [];
+    vi.stubGlobal('fetch', async (url: string) => {
+      asked.push(url);
+      return new Response('', { status: 503 });
+    });
+    // Our own lists are loaded once, so the waits below are all there is.
+    await Promise.all([comesWith('2014'), comesWith('2024')]);
+    expect(await waited(() => monstersOf(new Set(['open:tob3']), '2014'))).toMatch('(503). Try again in a minute.');
+    const [github, copy] = asked;
+    expect(asked).toEqual(Array(4).fill([github, copy]).flat());
+    expect(copy).toMatch(/^https:\/\/cdn\.jsdelivr\.net\/gh\/open5e\/open5e-api@[0-9a-f]{40}\/data\/v1\/tob3\/Monster\.json$/);
+    const allowed = /^ .*connect-src ([^;]*)/m.exec(readFileSync('public/_headers', 'utf8'))![1].split(' ');
+    for (const url of [github, copy]) expect(allowed.some((from) => from.startsWith('https:') && url.startsWith(from)), url).toBe(true);
   });
 
   it('each have an id of their own', () => {
