@@ -52,9 +52,14 @@ const SPELLED: [RegExp, string][] = [
   // "At will: minor illusion3/day: major image"
   [/(?<=[a-z])(?=\d\/day\b)/g, '\n'],
   [/(one target\.) it: /g, '$1 Hit: '],
+  // "Melee Weapon Attack. +8 to hit"
+  [/ Attack\. (?=\+\d+ to hit)/g, ' Attack: '],
   [/\b(\d+) min\b\.?(?= [a-z]|[,;)])/g, '$1 min'],
 ];
 
+const TYPES = 'acid|bludgeoning|cold|fire|force|lightning|necrotic|piercing|poison|psychic|radiant|slashing|thunder';
+/** "27 (5d10) radiant" */
+const ONE_LOT = String.raw`\d+ \([^)]*\) (?:${TYPES})`;
 const ABILITY = '(Str(?:ength)?|Dex(?:terity)?|Con(?:stitution)?|Int(?:elligence)?|Wis(?:dom)?|Cha(?:risma)?)';
 const SAVES: [RegExp, (...found: string[]) => string][] = [
   [new RegExp(`\\bDC (\\d+) ${ABILITY} save\\b`, 'gi'), (_, dc, short) => `DC ${dc} ${abilityNamed(short)} saving throw`],
@@ -63,6 +68,13 @@ const SAVES: [RegExp, (...found: string[]) => string][] = [
   [/\b([Tt])arget: DC (?=\d+ \w+ saving throw or\b)/g, (_, t) => `${t}arget must succeed on a DC `],
   [/: DC (?=\d+ \w+ saving throw or\b)/g, () => ', it must succeed on a DC '],
   [/\bmust make DC (?=\d)/g, () => 'must make a DC '],
+  [/\bmust (also )?make a successful (?=DC \d)/g, (_, also = '') => `must ${also}succeed on a `],
+  // "Each creature in the line: 27 (5d10) radiant (DC 16 Dexterity saving throw for half)."
+  [
+    new RegExp(String.raw`: ((?:${ONE_LOT}(?: damage)? (?:and|plus) )?)(${ONE_LOT})(?: damage)? \((DC \d+ \w+ saving throw) for half\)`, 'g'),
+    (_, first, last, save) =>
+      ` must make a ${save}, taking ${first.replace(/(?<! damage) (?=(?:and|plus) $)/, ' damage ')}${last} damage on a failed save, or half as much damage on a successful one`,
+  ],
 ];
 
 const DISTANCE = String.raw`\d+(?:\/\d+)? ft\.`;
@@ -79,7 +91,6 @@ function attackInFull(text: string): string {
   });
 }
 
-const TYPES = 'acid|bludgeoning|cold|fire|force|lightning|necrotic|piercing|poison|psychic|radiant|slashing|thunder';
 /** "+ 7 (2d6) lightning." after the first damage is one more lot of it. */
 const MORE_DAMAGE = new RegExp(String.raw`\bdamage \+ (\d+ \([^)]*\)) (${TYPES})\b(?: damage)?`, 'g');
 /** "17 (4d6+3) lightning." after a hit, with no "damage" said. */
