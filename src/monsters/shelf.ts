@@ -71,6 +71,14 @@ export function shelfNotes(): ShelfNote[] {
   }
 }
 
+/** Whether the window that adds monsters has never been closed here: it opens by itself the first time. */
+export const neverAsked = (): boolean => localStorage.getItem(SHELF_KEY) === null;
+
+/** They've seen the window, whatever they did in it. */
+export function haveAsked(): void {
+  if (neverAsked()) localStorage.setItem(SHELF_KEY, '[]');
+}
+
 /* ---------- hearing of changes ---------- */
 
 const listeners = new Set<() => void>();

@@ -8,7 +8,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## In flight
 
-- 2026-12-25 · More Monsters: books from MPMB's GitHub plus the DM's own CSV, JSON or MPMB script (src/monsters/), bridge v14, look-ups go to D&D Beyond. Untested by the test thread. Release before dmOS. Removing the non-SRD monsters is its own PR, on thacko's word.
+- 2026-12-25 · More Monsters: books from MPMB's GitHub plus the DM's own CSV, JSON or MPMB script (src/monsters/), bridge v14, look-ups go to D&D Beyond. Untested by the test thread. Release before dmOS. The second commit takes the non-SRD monsters out (321 and 329 stay); leave it out to ship the window alone.
 - 2026-12-24 · Big battle test fixes (#40, with dmOS #94 and Sheets #98): tested, waits for thacko. No bridge bump. Release with dmOS, Sheets and the rooms Worker. Open: healing a druid at full hit points doesn't heal their beast; Undo also takes back what a player's sheet changed, so a hero's Concentrating can differ from their sheet.
 - 2026-12-24 · /api/patreon/session says `team: true` for our own team, so Sheets can keep the team's visits apart (#39, tested). Release before Sheets.
 - 2026-12-24 · Sign-in no longer asks Patreon for the person's name (the privacy page said it didn't). Merged (#38); needs a release. Not tried against the real Patreon: sign in once after the release.
@@ -19,7 +19,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 - 2026-12-22 · Rules quick wins: merged (#33), bridge v13. Release this before dmOS deploys (with an older bridge dmOS only shows no stat block help).
 - 2026-12-16 · Battle pass 2 tested (PR from claude/battle-pass2-tests), not merged: lastHit keeps type and by (whose turn); the HP window's damage-type picker now shows for heroes too. No bridge bump. Release after the rooms Worker and dmOS, before Sheets.
 - 2026-12-16 · Bridge answers everyone + 12px type floor: merged, not released. Release with dmOS's free desktop (Pages Functions too). Condition chips at 12px not seen on screen.
-- UI/UX batch (tested, PR open): bestiary pp filled (monsters already in a roster keep their old 0), Share buttons renamed, Esc closes managers/stat panel from an empty box, turn-box hints. pp was pulled from a 5e.tools mirror: SRD monsters match the SRD exactly; non-SRD values come with the non-SRD bestiary (launch blocker). Needs a release.
+- UI/UX batch (tested, PR open): bestiary pp filled (monsters already in a roster keep their old 0), Share buttons renamed, Esc closes managers/stat panel from an empty box, turn-box hints. pp was pulled from a 5e.tools mirror: SRD monsters match the SRD exactly. Needs a release.
 - 2026-12-12 · Monster Manager search keys (arrows, Enter, Esc, exact names): tested. Needs a release. A made-up name still adds at 0 HP / 0 AC on purpose.
 - `claude/dec8-initiative-typed` (untested, to the tests thread): the initiative table re-announces itself with the DM's own boxes (`typed`), so dmOS answers dmDM for them. Ships with dmOS batch 3; no bridge version bump (an optional field on the table event).
 - `claude/bt-dead-turn-advances`: tested, in PR. A combatant killed on their own turn now passes the turn (it used to stall there). Merge and release wait on thacko.
@@ -29,7 +29,6 @@ Read at the start of a session; update before you finish. Newest first, one line
 - HpChangeModal cognitive complexity 21 (fallow warning, not an error).
 - The old-Firefox `:has()` split (`src/fixes/`) is tested against the CSS only, never in a real Firefox before 121.
 - Bridge methods dmOS no longer calls: `saveHero`, `deleteHero`, `setVitals`, `setConditionRules` (dmOS writes whole parts with `putCampaignData` now). Check dmOS before removing; removing one is a bridge version bump.
-- Non-SRD monsters still have no actions, resistances or legendary actions (only the SRD ones do, assets/statblocks/, built by tools/build-statblocks.mjs).
 
 ## Old branches
 

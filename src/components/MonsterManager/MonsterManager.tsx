@@ -14,7 +14,7 @@ import ShieldIcon from "../../assets/draftsvgs_v2/icon_shield.svg";
 import { CopyToCampaignMenu } from "./CopyToCampaign";
 import { otherCampaigns } from "../../utils/copyMonster";
 import { bestiary } from "../../monsters/bestiary";
-import { onShelfChange, shelfVersion, type Edition, type MonsterRow } from "../../monsters/shelf";
+import { haveAsked, neverAsked, onShelfChange, shelfVersion, type Edition, type MonsterRow } from "../../monsters/shelf";
 import { takeAsk, useAsked } from "../../monsters/ask";
 
 /* On demand: it brings the reader for add-on scripts, which nothing else needs. */
@@ -79,13 +79,19 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
 
   const edition: Edition = settings.version === "twentyTwentyFour" ? "2024" : "2014";
   const monstersData = useBestiary(edition);
-  /* The window that adds books and files, opened from here or by dmOS asking. */
-  const [showMore, setShowMore] = useState(false);
+  /* The window that adds books and files: by itself the first time, then from
+     here or by dmOS asking. */
+  const [showMore, setShowMore] = useState(neverAsked);
   useAsked(
     useCallback(() => {
       if (takeAsk()) setShowMore(true);
     }, []),
   );
+
+  const closeMore = useCallback(() => {
+    haveAsked();
+    setShowMore(false);
+  }, []);
 
   const blankMonster = useMemo<Omit<Monster, "id">>(
     () => ({
@@ -447,7 +453,7 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
       )}
       {showMore && (
         <Suspense fallback={null}>
-          <MoreMonsters edition={edition} onClose={() => setShowMore(false)} />
+          <MoreMonsters edition={edition} onClose={closeMore} />
         </Suspense>
       )}
       </div>

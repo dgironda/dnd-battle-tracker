@@ -5,7 +5,8 @@
  */
 import { addedMonsters, type Edition, type MonsterRow } from './shelf';
 
-/* About 750KB between the two, so each is fetched the first time it's
+/* The SRD's monsters, 321 for 2014 and 329 for 2024, the ones
+   assets/statblocks/ has blocks for. About 190KB between the two, so each is fetched the first time it's
    wanted, and kept. */
 const COMES_WITH: Record<Edition, () => Promise<{ default: unknown }>> = {
   '2014': () => import('../assets/2014monsters.json'),

@@ -220,7 +220,7 @@ export default function MoreMonsters({ edition: opensOn, onClose }: { edition: E
         ))}
       </div>
       <p className="moreOurs">
-        {ours === null ? 'Counting the monsters you have…' : `${counted(ours, 'monster')} for ${edition} come with BattleTracker. Add to them here.`}
+        {ours === null ? 'Counting the monsters you have…' : `BattleTracker comes with the ${counted(ours, 'monster')} of the ${edition} SRD, the free rules. Add the rest here. Monsters already in your lists and battles stay.`}
       </p>
       <BookList edition={edition} on={on[edition]} disabled={job.busy} onTick={(ids) => setOn({ ...on, [edition]: ids })} />
       <OwnFiles edition={edition} job={job} />

@@ -117,11 +117,6 @@
         "count": 2
       }
     },
-    "tools/add-challenge-ratings.mjs": {
-      "crap_high": {
-        "count": 1
-      }
-    },
     "tools/generate-hand-art.mjs": {
       "complexity_critical": {
         "count": 1
