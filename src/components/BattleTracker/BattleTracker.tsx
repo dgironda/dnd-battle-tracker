@@ -78,6 +78,7 @@ const BattleTracker: React.FC = () => {
     logEvent,
     clearBattleLog,
     following,
+    overOurs,
   } = useCombat();
 
   const [isBattleLogOpen, setIsBattleLogOpen] = useState(false);
@@ -240,7 +241,7 @@ const BattleTracker: React.FC = () => {
     patchCombatant,
   });
 
-  useHeroEditsReachFight(heroes, setCombatants);
+  useHeroEditsReachFight(heroes, setCombatants, overOurs);
   useTurnShortcuts(activeCombatant, updateCombatant);
 
   const battleStage = battleStageOf(combatants.length, heroes.length, monsters.length);
