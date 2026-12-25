@@ -16,6 +16,15 @@ const rows = async (name: string, text: string) => (await reads(name, text)).add
 
 afterEach(() => vi.unstubAllGlobals());
 
+/** What a fetch came to, or why it failed, with every wait before a further try passed. */
+async function waited<T>(work: () => Promise<T>): Promise<T | string> {
+  vi.useFakeTimers();
+  const done = work().catch((e: Error) => e.message);
+  await vi.runAllTimersAsync();
+  vi.useRealTimers();
+  return done;
+}
+
 describe('an MPMB add-on script', () => {
   const WOLF = `
     var iFileName = "mine.js"; RequiredSheetVersion("13.0.6");
@@ -181,6 +190,16 @@ describe('a link', () => {
     ['my monsters', null],
   ])('%s', (typed, file) => expect(rawLink(typed)).toBe(file));
 
+  it('is asked for again when GitHub is busy, and of nobody else', async () => {
+    const asked: string[] = [];
+    vi.stubGlobal('fetch', async (url: string) => {
+      asked.push(new URL(url).hostname);
+      return asked.length < 3 ? new Response('', { status: 503 }) : new Response('Name,HP\nImp,10');
+    });
+    expect(await waited(() => fileFrom('github.com/me/stuff/blob/main/imps.csv'))).toBeInstanceOf(File);
+    expect(asked).toEqual(Array(3).fill('raw.githubusercontent.com'));
+  });
+
   it('is fetched and named, or says what went wrong', async () => {
     const answers = (answer: () => Promise<Response>) => vi.stubGlobal('fetch', answer);
     const link = 'github.com/me/stuff/blob/main/my%20imps.csv';
@@ -189,9 +208,9 @@ describe('a link', () => {
     answers(async () => new Response('', { status: 404 }));
     await expect(fileFrom(link)).rejects.toThrow("There's no file at that link.");
     answers(async () => new Response('', { status: 429 }));
-    await expect(fileFrom(link)).rejects.toThrow('(429). Try again in a minute.');
+    expect(await waited(() => fileFrom(link))).toMatch('(429). Try again in a minute.');
     answers(() => Promise.reject(new TypeError('Failed to fetch')));
-    await expect(fileFrom(link)).rejects.toThrow("GitHub couldn't be reached");
+    expect(await waited(() => fileFrom(link))).toMatch("GitHub couldn't be reached");
     await expect(fileFrom('example.com/a.csv')).rejects.toThrow('Only a file on GitHub');
   });
 });
@@ -217,6 +236,18 @@ describe('the books on GitHub', () => {
       ['v', [['Cow', 'VGM', "Volo's Guide to Monsters"]]],
     ]);
     expect(await monstersOf(new Set(['mm24']), '2024')).toHaveLength(1);
+  });
+
+  it("come from jsDelivr's copy of the same commit when GitHub refuses", async () => {
+    const copies: string[] = [];
+    vi.stubGlobal('fetch', async (url: string) => {
+      if (!url.startsWith('https://cdn.jsdelivr.net/gh/')) return new Response('', { status: 503 });
+      copies.push(url);
+      return new Response(part('pub_20140930_MM.js', 'Peryton'));
+    });
+    const [book] = await monstersOf(new Set(['m']), '2014');
+    expect(book.monsters.map((m) => m.row.name)).toEqual(['Peryton']);
+    expect(copies).toEqual([expect.stringMatching(/^https:\/\/cdn\.jsdelivr\.net\/gh\/safety-orange\/Imports-for-MPMB-s-Character-Sheet@[0-9a-f]{40}\/WotC%205e\/all_WotC_5e_pub%2BUA\.js$/)]);
   });
 
   it('each have an id of their own', () => {

@@ -177,12 +177,15 @@ describe('the window', { timeout: 20_000 }, () => {
 
   it("keeps the ticks and says why when GitHub or this browser refuses", async () => {
     vi.stubGlobal('fetch', () => Promise.reject(new TypeError('Failed to fetch')));
+    // Off the network, so it says so at once instead of trying again.
+    const offline = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
     show();
     const dialog = await more();
     const mm = within(dialog).getByRole('checkbox', { name: /^Monster Manual/ });
     fireEvent.click(mm);
     fireEvent.click(within(dialog).getByRole('button', { name: 'Use these books' }));
     await within(dialog).findByText(/GitHub couldn't be reached/);
+    offline.mockRestore();
     expect(mm).toBeChecked();
 
     vi.stubGlobal('indexedDB', undefined);

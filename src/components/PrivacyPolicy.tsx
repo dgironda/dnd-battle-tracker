@@ -71,7 +71,9 @@ export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
         <p>
           Monsters you add in More Monsters stay in your browser too. A book you tick, or
           a link you paste, is fetched straight from GitHub, which sees your internet
-          address as it does for any visit. We don&apos;t see what you picked.
+          address as it does for any visit. When GitHub is too busy to send a book, it
+          comes from jsDelivr&apos;s copy instead, and jsDelivr sees that. We don&apos;t
+          see what you picked.
         </p>
 
         <h3>What we measure, if you agree</h3>
@@ -202,7 +204,7 @@ export default function PrivacyPolicy({ onClose }: PrivacyPolicyProps) {
           <a href={DISCORD_URL} target="_blank" rel="noreferrer">
             Discord
           </a>
-          . Last updated 10 September 2026.
+          . Last updated 25 December 2026.
         </p>
       </div>
     </div>
