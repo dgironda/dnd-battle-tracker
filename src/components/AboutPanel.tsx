@@ -56,6 +56,10 @@ export default function AboutPanel({ onClose }: AboutPanelProps) {
               Pick your edition — 5e 2014 or 2024 — with the rules switch in Options. It sets
               concentration checks, condition wording, and which monsters the Monster Manager offers.
             </li>
+            <li>
+              More monsters… in the Monster Manager adds the ones from books you have, or from your own
+              spreadsheet or file.
+            </li>
             <li>Monsters leave the Manager when they join the fray, so the roster is what is left in reserve.</li>
             <li>
               Concentration and death-save reminders appear on their own once the matching condition
@@ -120,7 +124,11 @@ export default function AboutPanel({ onClose }: AboutPanelProps) {
           <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noreferrer">
             CC BY 4.0
           </a>
-          .
+          . The books in the Monster Manager&apos;s More Monsters are third-party content: add-ons for{" "}
+          <a href="https://www.flapkan.com/mpmb/charsheets" target="_blank" rel="noreferrer">
+            MorePurpleMoreBetter&apos;s Character Record Sheet
+          </a>{" "}
+          that its community keeps on GitHub.
         </p>
         {/* The release, and the exact build: the same id a crash card prints,
             so a bug report can quote both. */}

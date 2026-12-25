@@ -1,5 +1,5 @@
 /**
- * The rest of an SRD monster's stat block, laid out like the printed page:
+ * The rest of a monster's printed stat block, laid out like the printed page:
  * the details line, then traits, actions, bonus actions, reactions and
  * legendary actions. The live numbers (AC, HP, abilities) stay above it in
  * MonsterStatBlockHover. Recharge actions carry their die (see MonsterLimits).
@@ -97,7 +97,7 @@ export function PrintedStatBlock({
         combatant={combatant}
         updateCombatant={updateCombatant}
       />
-      <p className="printedCredit">From the SRD, CC BY 4.0</p>
+      <p className="printedCredit">{block.from ? `From ${block.from}, added by you` : 'From the SRD, CC BY 4.0'}</p>
     </div>
   );
 }

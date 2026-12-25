@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useMonsters } from "../../hooks/useMonsters";
 import { Monster } from "../../types/Monster";
 import { createUpdateMonster, createDeleteMonster, EditableCell } from "../../utils/Utils";
@@ -13,40 +13,55 @@ import HeartIcon from "../../assets/draftsvgs_v2/icon_hp.svg";
 import ShieldIcon from "../../assets/draftsvgs_v2/icon_shield.svg";
 import { CopyToCampaignMenu } from "./CopyToCampaign";
 import { otherCampaigns } from "../../utils/copyMonster";
+import { bestiary } from "../../monsters/bestiary";
+import { onShelfChange, shelfVersion, type Edition, type MonsterRow } from "../../monsters/shelf";
+import { takeAsk, useAsked } from "../../monsters/ask";
+
+/* On demand: it brings the reader for add-on scripts, which nothing else needs. */
+const MoreMonsters = lazy(() => import("./MoreMonsters"));
 
 interface MonsterManagerProps {
   onClose: () => void;
 }
-
-/** Shape of one row in the bundled bestiary JSON. */
-type MonsterEntry = Pick<
-  Monster,
-  "name" | "link" | "hp" | "ac" | "str" | "dex" | "con" | "int" | "wis" | "cha" | "pp" | "init"
->;
 
 /** Adding more than this at once is a typo, not an encounter. */
 const MAX_DUPLICATES = 50;
 /** Rendering every match of "a" meant ~1000 list items on one keystroke. */
 const MAX_SUGGESTIONS = 20;
 
-// The two bestiaries total ~690KB. They used to be static imports, so opening
-// the manager pulled in both editions even though only one is ever in use.
-// Fetched on demand instead, and cached so switching back is free.
-const bestiaryCache: Partial<Record<"twentyFourteen" | "twentyTwentyFour", MonsterEntry[]>> = {};
-
-async function loadBestiary(version: "twentyFourteen" | "twentyTwentyFour"): Promise<MonsterEntry[]> {
-  const cached = bestiaryCache[version];
-  if (cached) return cached;
-
-  const mod =
-    version === "twentyFourteen"
-      ? await import("../../assets/2014monsters.json")
-      : await import("../../assets/2024monsters.json");
-
-  const data = (mod.default ?? mod) as MonsterEntry[];
-  bestiaryCache[version] = data;
-  return data;
+/** The edition's monsters, the DM's own additions included, and again whenever those change. */
+function useBestiary(edition: Edition): MonsterRow[] {
+  const shelf = useSyncExternalStore(onShelfChange, shelfVersion);
+  const [monsters, setMonsters] = useState<MonsterRow[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    bestiary(edition)
+      .then((data) => {
+        if (!cancelled) setMonsters(data);
+      })
+      .catch((err) => console.error("Could not load the bestiary:", err));
+    return () => {
+      cancelled = true;
+    };
+  }, [edition, shelf]);
+  return monsters;
 }
+
+/** The way to the window that adds monsters, and a word when what's typed (`missing`) isn't one yet. */
+function MoreAsk({ missing, onOpen }: { missing: boolean; onOpen: () => void }) {
+  return (
+    <span className="moreMonstersAsk" role="status">
+      {missing && <>Not in the list yet. </>}
+      <button type="button" className="moreMonstersOpen" onClick={onOpen}>
+        More monsters…
+      </button>
+    </span>
+  );
+}
+
+/** Whether something is typed that no monster is called, and that wasn't picked from the list. */
+const isMissing = (typed: Omit<Monster, "id">, all: MonsterRow[]) =>
+  typed.name.trim().length > 2 && typed.maxHp === 0 && all.length > 0 && rankByName(all, typed.name, (m) => m.name, 1).length === 0;
 
 const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
   const { monsters, setMonsters } = useMonsters();
@@ -57,28 +72,25 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
      fight to join, and a live "Join the Fray" button said otherwise. */
   const battleRunning = combatants.length > 0;
 
-  const [monstersData, setMonstersData] = useState<MonsterEntry[]>([]);
   /* "Copy to campaign…", open on one monster: right-click its row or press
      its copy button. Offered only when there is another campaign to copy to. */
   const [copyMenu, setCopyMenu] = useState<{ monster: Monster; at: { x: number; y: number } } | null>(null);
   const canCopy = useMemo(() => otherCampaigns().length > 0, []);
 
-  useEffect(() => {
-    let cancelled = false;
-    loadBestiary(settings.version)
-      .then((data) => {
-        if (!cancelled) setMonstersData(data);
-      })
-      .catch((err) => console.error("Could not load the bestiary:", err));
-    return () => {
-      cancelled = true;
-    };
-  }, [settings.version]);
+  const edition: Edition = settings.version === "twentyTwentyFour" ? "2024" : "2014";
+  const monstersData = useBestiary(edition);
+  /* The window that adds books and files, opened from here or by dmOS asking. */
+  const [showMore, setShowMore] = useState(false);
+  useAsked(
+    useCallback(() => {
+      if (takeAsk()) setShowMore(true);
+    }, []),
+  );
 
   const blankMonster = useMemo<Omit<Monster, "id">>(
     () => ({
       name: "",
-      link: "https://5e.tools",
+      link: "",
       hp: 0,
       currHp: 0,
       maxHp: 0,
@@ -299,6 +311,7 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
             aria-label="How many to add"
           />
         </label>
+        <MoreAsk missing={isMissing(newMonster, monstersData)} onOpen={() => setShowMore(true)} />
       </div>
     </div>
     
@@ -431,6 +444,11 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
       </div>
       {copyMenu && (
         <CopyToCampaignMenu monster={copyMenu.monster} at={copyMenu.at} onClose={() => setCopyMenu(null)} />
+      )}
+      {showMore && (
+        <Suspense fallback={null}>
+          <MoreMonsters edition={edition} onClose={() => setShowMore(false)} />
+        </Suspense>
       )}
       </div>
     </div>

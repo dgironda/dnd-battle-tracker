@@ -8,6 +8,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## In flight
 
+- 2026-12-25 · More Monsters: books from MPMB's GitHub plus the DM's own CSV, JSON or MPMB script (src/monsters/), bridge v14, look-ups go to D&D Beyond. Untested by the test thread. Release before dmOS. Removing the non-SRD monsters is its own PR, on thacko's word.
 - 2026-12-24 · Big battle test fixes (#40, with dmOS #94 and Sheets #98): tested, waits for thacko. No bridge bump. Release with dmOS, Sheets and the rooms Worker. Open: healing a druid at full hit points doesn't heal their beast; Undo also takes back what a player's sheet changed, so a hero's Concentrating can differ from their sheet.
 - 2026-12-24 · /api/patreon/session says `team: true` for our own team, so Sheets can keep the team's visits apart (#39, tested). Release before Sheets.
 - 2026-12-24 · Sign-in no longer asks Patreon for the person's name (the privacy page said it didn't). Merged (#38); needs a release. Not tried against the real Patreon: sign in once after the release.

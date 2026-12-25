@@ -34,25 +34,65 @@ export function safeLink(link: unknown): string {
   }
 }
 
-/* The broken tail of an old 5e.tools link: `_['creature', 'mm', ...]`, as the
-   list stored it or as a browser escapes it (%20 for a space, %27 for a quote).
-   The book is the second item. */
-const BROKEN_BESTIARY_BOOK =
-  /_\[(?:\s|%20)*(?:'|%27)creature(?:'|%27),(?:\s|%20)*(?:'|%27)([a-z0-9]+)(?:'|%27)[^\]]*\]$/i;
+/** The page to look a monster up on: D&D Beyond's own search, by its name. The edition rides along after the "#". */
+export function lookupLink(name: string, edition?: "2014" | "2024"): string {
+  return `https://www.dndbeyond.com/monsters?filter-search=${encodeURIComponent(name)}${edition ? `#${edition}` : ""}`;
+}
+
+/** What a look-up link says: the monster's name in lower case, and its edition when the link knows it. */
+export interface Lookup {
+  name: string;
+  edition?: "2014" | "2024";
+}
+
+/* The links the lists had until 1.0: "…/bestiary.html#adult%20red%20dragon_mm",
+   the name then the book, where a 2024 book starts with x. Monsters saved
+   before 0.5.3 have the whole tag list where the book goes,
+   "#skeleton_['creature', 'mm', 'undead', …]", plain or as a browser escapes it. */
+const OLD_LINK = /\/bestiary\.html#(.+)$/i;
+const OLD_BOOK = /_([a-z0-9]+)$/i;
+const BROKEN_BOOK = /_\[(?:\s|%20)*(?:'|%27)creature(?:'|%27),(?:\s|%20)*(?:'|%27)([a-z0-9]+)(?:'|%27)[^\]]*\]$/i;
+
+function unescaped(words: string): string {
+  try {
+    return decodeURIComponent(words);
+  } catch {
+    return words;
+  }
+}
+
+function oldLookup(link: string): Lookup | null {
+  const fragment = link.match(OLD_LINK)?.[1].replace(BROKEN_BOOK, "_$1");
+  if (!fragment) return null;
+  const book = fragment.match(OLD_BOOK)?.[1];
+  return {
+    name: unescaped(fragment.replace(OLD_BOOK, "")).toLowerCase(),
+    ...(book ? { edition: /^x/i.test(book) && !/^xge$/i.test(book) ? "2024" : "2014" } : {}),
+  };
+}
+
+/** Which monster a link looks up, today's kind or the old one; null for any other link. */
+export function readLookup(link: unknown): Lookup | null {
+  if (typeof link !== "string") return null;
+  if (!URL.canParse(link)) return null;
+  const url = new URL(link);
+  const name = url.hostname === "www.dndbeyond.com" && url.pathname === "/monsters" ? url.searchParams.get("filter-search") : null;
+  if (!name) return oldLookup(link);
+  const edition = url.hash.slice(1);
+  return { name: name.toLowerCase(), ...(edition === "2014" || edition === "2024" ? { edition } : {}) };
+}
 
 /**
- * A monster's "full stat block" link, mended if it needs it, and made safe.
- *
- * Monsters taken from the 2014 list before 0.5.3 carry a broken 5e.tools link.
- * Whatever built the list wrote the creature's whole tag list where its book
- * belongs, "#skeleton_['creature', 'mm', 'undead', ...]" rather than
- * "#skeleton_mm", so 5e.tools opened without finding the monster. The list is
- * fixed now; this mends the copies already saved in rosters, battles, backups
- * and shared encounters. Every other link goes through to safeLink untouched.
+ * Where a monster's name leads, made safe. A monster saved with the lists' old
+ * link is looked up on D&D Beyond like the rest, and a site's bare front page
+ * (which made-up monsters were given until 1.0) is no link at all. Anything
+ * else somebody typed goes through safeLink untouched.
  */
 export function statBlockLink(link: unknown): string {
-  if (typeof link !== "string" || !/^https?:\/\/5e\.tools\/bestiary\.html#/i.test(link)) {
-    return safeLink(link);
-  }
-  return safeLink(link.replace(BROKEN_BESTIARY_BOOK, (_, book: string) => `_${book.toLowerCase()}`));
+  const safe = safeLink(link);
+  if (!safe) return "";
+  const lookup = readLookup(link);
+  if (lookup) return lookupLink(lookup.name, lookup.edition);
+  const { pathname, search, hash } = new URL(safe);
+  return pathname === "/" && !search && !hash ? "" : safe;
 }
