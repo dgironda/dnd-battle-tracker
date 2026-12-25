@@ -4,7 +4,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## Release
 
-- 0.6.11 (2026-12-17). Live: battletracker.simulacrumtechnologies.com. Bridge v12.
+- 1.0.0 (81d0aa7) is live since 2026-12-25, bridge v13. Everything merged before it went out too: lines below that say "needs a release" are done, and only what they call open still counts.
 
 ## In flight
 
