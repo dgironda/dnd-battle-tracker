@@ -234,7 +234,7 @@ export function CombatantRow({
           {combatant.form && (
             <span className="hpForm" title={`In Wild Shape: ${combatant.form.name}, AC ${combatant.form.ac}. A hit comes off the beast first.`}>
               🐾 {combatant.form.name}
-              {combatant.form.hp !== null && combatant.form.maxHp !== null && ` ${combatant.form.hp} / ${combatant.form.maxHp}`}
+              {combatant.form.hp !== null && combatant.form.maxHp !== null && ` ${combatant.form.hp}/${combatant.form.maxHp}`}
               {` · AC ${combatant.form.ac}`}
             </span>
           )}

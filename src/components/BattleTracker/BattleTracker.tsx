@@ -5,7 +5,7 @@ import {
   conditionDescriptionsTwentyFourteen,
 } from "../../constants/Conditions";
 import { HpChangeModal } from "../../utils/dmg-heal";
-import { stampHit } from "../../utils/damage";
+import { beastHurt, stampHit } from "../../utils/damage";
 import { getTurnStart, storeTurnStart } from "../../utils/LocalStorage";
 import { onFightFromElsewhere } from "../../utils/fightSync";
 import { useHeroes } from "../../hooks/useHeroes";
@@ -78,6 +78,7 @@ const BattleTracker: React.FC = () => {
     logEvent,
     clearBattleLog,
     following,
+    overOurs,
   } = useCombat();
 
   const [isBattleLogOpen, setIsBattleLogOpen] = useState(false);
@@ -214,6 +215,15 @@ const BattleTracker: React.FC = () => {
     clearBattleLog();
   }, [setCombatants, setCurrentTurnIndex, setRoundNumber, setLastRun, clearBattleLog]);
 
+  /** A hit on a druid in a 2014 Wild Shape: off the beast first. The HP window sees to what's left. */
+  const hitBeast = (druid: Combatant, amount: number) => {
+    const beast = beastHurt(druid, amount);
+    if (!beast) return;
+    const { form, who, ...lost } = beast;
+    logEvent("damage", who, lost);
+    patchCombatant(druid.id, { form });
+  };
+
   const { handleNextTurn, removeFromBattle } = useTurnFlow({
     combatants,
     setCombatants,
@@ -231,7 +241,7 @@ const BattleTracker: React.FC = () => {
     patchCombatant,
   });
 
-  useHeroEditsReachFight(heroes, setCombatants);
+  useHeroEditsReachFight(heroes, setCombatants, overOurs);
   useTurnShortcuts(activeCombatant, updateCombatant);
 
   const battleStage = battleStageOf(combatants.length, heroes.length, monsters.length);
@@ -368,6 +378,7 @@ const BattleTracker: React.FC = () => {
           }}
           onHit={(amount, crit, type, kind) => {
             patchCombatant(hpModalCombatant.id, { lastHit: stampHit(amount, crit, Date.now(), { type, kind, by: hitBy(activeCombatant, hpModalCombatant) }) });
+            hitBeast(hpModalCombatant, amount);
           }}
           onClose={() => closeHpWindow(handleNextTurn)}
         />

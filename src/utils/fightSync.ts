@@ -87,15 +87,22 @@ export function onFightFromElsewhere(listener: Listener): () => void {
   };
 }
 
+type Fight = Pick<BattleSync, "combatants" | "turnIndex" | "round" | "log">;
+
+/** Save the whole fight, as it's shown here. */
+export function saveFight({ combatants, turnIndex, round, log }: Fight): void {
+  storeTurnIndex(turnIndex);
+  storeCombatants(combatants, round);
+  storeBattleLog(log);
+}
+
 /**
  * Announce this tracker's fight. It's saved again first: another tracker may
  * have saved its own since, and the one announced must be the one shown here.
  */
-export function announceFight({ combatants, turnIndex, round, log }: Pick<BattleSync, "combatants" | "turnIndex" | "round" | "log">): void {
+export function announceFight(fight: Fight): void {
   try {
-    storeTurnIndex(turnIndex);
-    storeCombatants(combatants, round);
-    storeBattleLog(log);
+    saveFight(fight);
     storeCampaignBattleSync(currentCampaignId(), "tracker");
     lastAt = readStored()?.at ?? lastAt;
   } catch (error) {

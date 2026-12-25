@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import type { Combatant } from '../src/types/index';
-import { describeUndo, isUndoKey, remember, sameFight, type FightSnapshot } from '../src/utils/fightHistory';
+import { describeUndo, hitsTakenBack, isUndoKey, onlyHeroStats, remember, sameFight, withAlliesNow, type FightSnapshot } from '../src/utils/fightHistory';
 import { describe as describeLog } from '../src/utils/battleLog';
 import { passTurn } from '../src/utils/turnOrder';
 
@@ -25,6 +25,41 @@ describe('the history', () => {
     expect(sameFight(fight([who('a')]), fight([who('a', { currHp: 3 })]))).toBe(false);
     expect(sameFight(fight([who('a')], 0, 1), fight([who('a')], 0, 2))).toBe(false);
   });
+
+  it("a hero's AC from their sheet is no step of its own; a hit is, and so is a monster's AC", () => {
+    const druid = (over: Partial<Combatant>) => fight([who('Druid', { type: 'hero', ac: 11, ...over })]);
+    expect(onlyHeroStats(druid({}), druid({ ac: 15 }))).toBe(true);
+    expect(onlyHeroStats(druid({}), druid({ ac: 15, currHp: 14 }))).toBe(false);
+    expect(onlyHeroStats(fight([who('Ogre', { ac: 11 })]), fight([who('Ogre', { ac: 12 })]))).toBe(false);
+  });
+});
+
+describe("the heroes' summons, which their sheets put in and take out", () => {
+  const druid = who('Druid', { type: 'hero', initiative: 15 });
+  const ogre = who('Ogre', { initiative: 5 });
+  const bear = who('Druid~bear', { owner: 'Druid', ac: 11 });
+
+  it('the same fight in the order dmOS keeps it is no step, nor is a summon coming or going', () => {
+    const now = fight([druid, bear, ogre]);
+    expect(sameFight(now, fight([druid, ogre, bear]))).toBe(true);
+    expect(sameFight(withAlliesNow(fight([druid, ogre]), now), now)).toBe(true);
+    expect(sameFight(withAlliesNow(now, fight([druid, ogre])), fight([druid, ogre]))).toBe(true);
+  });
+
+  it('going back keeps the summons there now, with their numbers now, gives back what a hit took, and leaves the turn with whoever had it', () => {
+    const now = fight([druid, { ...bear, ac: 13, currHp: 3 }, { ...ogre, currHp: 1 }], 2);
+    const back = withAlliesNow(fight([druid, ogre], 1), now);
+    expect([back.combatants.map((c) => c.id), back.turnIndex]).toEqual([['Druid', 'Druid~bear', 'Ogre'], 2]);
+    expect(withAlliesNow(fight([druid, bear, ogre]), now).combatants[1]).toMatchObject({ ac: 13, currHp: 20 });
+    expect(withAlliesNow(fight([ogre]), now).combatants.map((c) => c.id)).toEqual(['Ogre']);
+  });
+});
+
+it("a hero's hit taken back is told as a hit of 0; a monster's, or one still landed, isn't", () => {
+  const hit = (at: number) => ({ lastHit: { amount: 7, crit: false, at } });
+  const [mira, tobin] = ['Mira', 'Tobin'].map((id) => who(id, { type: 'hero', ...hit(1) }));
+  const back = hitsTakenBack(fight([{ ...mira, ...hit(5) }, tobin, who('Ogre', hit(5))]), fight([mira, tobin, who('Ogre')]), 9);
+  expect(back.combatants.map((c) => c.lastHit)).toEqual([{ amount: 0, crit: false, at: 9 }, tobin.lastHit, undefined]);
 });
 
 describe('what an undo says it took back', () => {

@@ -53,8 +53,19 @@ export interface Combatant {
    * 0 still counts there as a failed death save (two on a crit). See stampHit.
    * `type`: the damage type picked in the HP window; `by`: the name of the
    * combatant whose turn it was, when not the one hit. Absent: not known.
+   * dmOS adds `how` (a melee or ranged attack) and `parts` (each damage type's
+   * share) when its swing card dealt the hit.
    */
-  lastHit?: { amount: number; crit: boolean; at: number; type?: string; by?: string; kind?: 'attack' | 'save' | 'effect' };
+  lastHit?: {
+    amount: number;
+    crit: boolean;
+    at: number;
+    type?: string;
+    by?: string;
+    kind?: 'attack' | 'save' | 'effect';
+    how?: 'melee' | 'ranged';
+    parts?: { type: string; amount: number }[];
+  };
   /** A linked druid's Wild Shape, put here by dmOS from their sheet: the beast's name, AC and (2014) its own hit points. */
   form?: { name: string; ac: number; hp: number | null; maxHp: number | null };
 

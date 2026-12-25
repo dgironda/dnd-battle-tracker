@@ -47,6 +47,14 @@ export function nextTurn(
 /** Whose turn begins with `nextId`'s: theirs, and that of an ally of theirs with no turn of its own. */
 const startsTurn = (c: Combatant, nextId: string): boolean => c.id === nextId || (c.noTurn === true && c.owner === nextId);
 
+/** A dead combatant as the turn passes to `nextId`: their turn this round gone if their place came before it, still to come if not. */
+function deadPassed(c: Combatant, combatants: readonly Combatant[], nextId: string, isNewRound: boolean): Combatant {
+  const order = [...combatants].sort(byInitiative);
+  const missed = order.indexOf(c) < order.findIndex((x) => x.id === nextId);
+  if (missed) return { ...c, action: true, bonus: true, move: true };
+  return isNewRound ? { ...c, action: false, bonus: false, move: false } : c;
+}
+
 /**
  * The fight once the turn has passed to `nextId`, sorted by initiative.
  *
@@ -56,12 +64,13 @@ const startsTurn = (c: Combatant, nextId: string): boolean => c.id === nextId ||
  * start of its owner's turn and only then, and a readied action lapses with it,
  * since nothing lets it be carried past your own turn. An ally with no turn of
  * its own (a companion acting on its hero's) refreshes with its hero. The dead
- * are left as they are.
+ * only miss turns: one whose place has gone by this round is marked done with
+ * it, so brought back they wait for the next round (deadPassed).
  */
 export function passTurn(combatants: readonly Combatant[], nextId: string, isNewRound: boolean): Combatant[] {
   return combatants
     .map((c) => {
-      if (c.conditions.includes("Dead")) return c;
+      if (c.conditions.includes("Dead")) return deadPassed(c, combatants, nextId, isNewRound);
       let next = c;
       if (isNewRound) next = { ...next, action: false, bonus: false, move: false };
       if (startsTurn(c, nextId)) {

@@ -64,6 +64,8 @@ interface CombatContextType {
   undo: () => void;
   /** The fight shown is another open tracker's doing: see useSharedFight. */
   following: boolean;
+  /** Goes up when a fight heard from elsewhere replaced a change made here: see useSharedFight. */
+  overOurs: number;
 }
 
 const CombatContext = createContext<CombatContextType | null>(null);
@@ -176,7 +178,7 @@ export function CombatProvider({ children }: { children: React.ReactNode }) {
 
   /* Every other open tracker, and dmOS, change this same fight. Whoever
      changed it logs any new round, so the heading isn't added again here. */
-  const { heard, following } = useSharedFight(
+  const { heard, following, overOurs } = useSharedFight(
     { combatants, turnIndex: currentTurnIndex, round: roundNumber, log: battleLog },
     useCallback(
       (fight: SharedFight) => {
@@ -345,8 +347,10 @@ export function CombatProvider({ children }: { children: React.ReactNode }) {
       canUndo,
       undo,
       following,
+      overOurs,
     }),
     [
+      overOurs,
       following,
       canUndo,
       undo,
