@@ -47,6 +47,18 @@ export function remember(history: readonly FightSnapshot[], before: FightSnapsho
   return next.length > UNDO_LIMIT ? next.slice(next.length - UNDO_LIMIT) : next;
 }
 
+/**
+ * The step to go back to, for a hero whose last hit it takes back: a hit of 0 now, so dmOS tells their sheet to stop
+ * asking about it (Shield, the save to keep concentrating). The older hit it had then would be no news there.
+ */
+export function hitsTakenBack(from: FightSnapshot, to: FightSnapshot, at = Date.now()): FightSnapshot {
+  const hitAt = new Map(from.combatants.map((c) => [c.id, c.lastHit?.at ?? 0]));
+  return {
+    ...to,
+    combatants: to.combatants.map((c) => (c.type === 'hero' && (hitAt.get(c.id) ?? 0) > (c.lastHit?.at ?? 0) ? { ...c, lastHit: { amount: 0, crit: false, at } } : c)),
+  };
+}
+
 const ticksOf = (c: Combatant) => [c.action, c.bonus, c.move, c.reaction].join();
 
 /** What changed in one combatant between `old` and `now`, the first that applies, or empty for nothing. */

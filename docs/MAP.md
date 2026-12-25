@@ -82,7 +82,7 @@ Files without a header comment show "(no header)": adding one is welcome.
 - `useConditionReminder.ts`: The condition reminder: a card that comes up for whoever's turn it is, when they have any conditions on them (a dying hero gets the death save window instead).
 - `useConditionTip.tsx`: (no header)
 - `useFightHistory.ts`: The eraser's memory: the fight as it stood before each change, newest last, in memory only (see utils/fightHistory.ts for the rules).
-- `useHeroEditsReachFight.ts`: Edits in the Hero Manager reach the hero who is already fighting.
+- `useHeroEditsReachFight.ts`: What a hero's roster entry changes on their combatant; null for nothing.
 - `useHpWindow.ts`: The HP window: who it is open on, and opening by itself for a dying hero's turn.
 - `usePlayerRolls.ts`: How long after the DM's last keystroke their boxes are said to dmOS.
 - `useSharedFight.ts`: Keeps this tracker and every other open one on the same fight, announcing its own changes and taking theirs.

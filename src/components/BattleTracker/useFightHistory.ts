@@ -8,7 +8,7 @@
  * ending one forgets it.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { describeUndo, onlyHeroStats, remember, sameFight, UNDO_COALESCE_MS, type FightSnapshot } from '../../utils/fightHistory';
+import { describeUndo, hitsTakenBack, onlyHeroStats, remember, sameFight, UNDO_COALESCE_MS, type FightSnapshot } from '../../utils/fightHistory';
 
 export function useFightHistory(now: FightSnapshot, restore: (step: FightSnapshot, detail: string) => void) {
   const history = useRef<FightSnapshot[]>([]);
@@ -37,8 +37,9 @@ export function useFightHistory(now: FightSnapshot, restore: (step: FightSnapsho
   }, [combatants, turnIndex, round]);
 
   const undo = useCallback(() => {
-    const step = history.current.at(-1);
-    if (!step) return;
+    const last = history.current.at(-1);
+    if (!last) return;
+    const step = hitsTakenBack(shown.current, last);
     history.current = history.current.slice(0, -1);
     const detail = describeUndo(shown.current, step);
     // Marked as shown first, so the effect above doesn't take it for a new change.
