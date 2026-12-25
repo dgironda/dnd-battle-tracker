@@ -19,11 +19,15 @@ export interface FightSnapshot {
   round: number;
 }
 
+/** The combatants whatever order they're kept in: dmOS puts a hero's summons after them, and here it's by initiative. */
+const contentOf = (combatants: readonly Combatant[]): string => JSON.stringify([...combatants].sort((x, y) => (x.id < y.id ? -1 : 1)));
+
+/** Whether nothing has changed. The same fight back from dmOS in another order isn't a step: undone, it only came back again. */
 export function sameFight(a: FightSnapshot, b: FightSnapshot): boolean {
   return (
     a.turnIndex === b.turnIndex &&
     a.round === b.round &&
-    (a.combatants === b.combatants || JSON.stringify(a.combatants) === JSON.stringify(b.combatants))
+    (a.combatants === b.combatants || contentOf(a.combatants) === contentOf(b.combatants))
   );
 }
 
