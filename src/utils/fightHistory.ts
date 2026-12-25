@@ -8,7 +8,7 @@
  * third box and the turn passing on its own, is undone in one go.
  */
 import type { Combatant } from '../types/index';
-import { byInitiative } from './turnOrder';
+import { byInitiative, followTurn } from './turnOrder';
 
 const UNDO_LIMIT = 20;
 /** Changes closer together than this (ms) are one step. */
@@ -46,20 +46,28 @@ const withoutStats = (fight: FightSnapshot): FightSnapshot => ({
  */
 export const onlyHeroStats = (a: FightSnapshot, b: FightSnapshot): boolean => sameFight(withoutStats(a), withoutStats(b));
 
+/** What a hero's sheet says of their summon: dmOS puts it back whatever is done here. */
+const ALLY_STATS = ['name', 'ac', 'maxHp', 'noTurn', 'str', 'dex', 'con', 'int', 'wis', 'cha'] as const;
+
+const statsOf = (ally: Combatant): Partial<Combatant> => Object.fromEntries(ALLY_STATS.map((key) => [key, ally[key]]));
+
 /**
- * A step with the summons and companions there are now: those come and go with their hero's sheet, through dmOS,
- * which would put back one an undo took out. The turn stays with whoever had it.
+ * `fight` with the heroes' summons that are there `now`: which there are, and their numbers, is the sheets' to say
+ * (`owner`: dmOS puts them in and takes them out). A summon joining isn't a step to undo: taken out, dmOS put it
+ * straight back, which was a step again, without end.
  */
-export function withAlliesNow(step: FightSnapshot, now: FightSnapshot): FightSnapshot {
-  const here = new Set(now.combatants.map((c) => c.id));
-  const there = new Set(step.combatants.map((c) => c.id));
-  const kept = step.combatants.filter((c) => !c.owner || here.has(c.id));
-  const joined = now.combatants.filter((c) => c.owner && !there.has(c.id));
-  if (kept.length === step.combatants.length && !joined.length) return step;
-  const combatants = [...kept, ...joined];
-  const acting = [...step.combatants].sort(byInitiative)[step.turnIndex]?.id;
-  const at = [...combatants].sort(byInitiative).findIndex((c) => c.id === acting);
-  return { ...step, combatants, turnIndex: at < 0 ? now.turnIndex : at };
+export function withAlliesNow(fight: FightSnapshot, now: FightSnapshot): FightSnapshot {
+  const summons = new Map(now.combatants.flatMap((c) => (c.owner ? [[c.id, c] as const] : [])));
+  const here = new Set(fight.combatants.map((c) => c.id));
+  const combatants = fight.combatants
+    .flatMap((c) => {
+      if (!c.owner) return [c, ...[...summons.values()].filter((s) => s.owner === c.id && !here.has(s.id))];
+      const summon = summons.get(c.id);
+      return summon ? [{ ...c, ...statsOf(summon) }] : [];
+    })
+    .sort(byInitiative);
+  const turnIndex = Math.max(0, Math.min(followTurn(fight.combatants, fight.turnIndex, combatants), combatants.length - 1));
+  return { ...fight, combatants, turnIndex };
 }
 
 /** The history once `before` has been replaced; the newest step last. */
