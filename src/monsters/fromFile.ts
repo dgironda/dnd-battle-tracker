@@ -96,7 +96,7 @@ function read(text: string, edition: Edition, name: string): ReadFile {
     const monsters = creatures.flatMap((c) => fromMpmb(c, edition, name, name) ?? []);
     return { monsters, skipped: creatures.length - monsters.length };
   } catch {
-    throw new Error(`${name} looks like an MPMB script, but it's broken partway through.`);
+    throw new Error(`${name} looks like an add-on script, but it's broken partway through.`);
   }
 }
 
@@ -106,7 +106,7 @@ export async function monstersIn(file: File, edition: Edition): Promise<{ added:
   const text = (await file.text()).replace(/^\uFEFF/, '');
   const { monsters, skipped } = read(text, edition, file.name);
   if (!monsters.length) {
-    throw new Error(`There are no monsters in ${file.name}. It needs a name and hit points for each one: an MPMB add-on script, JSON, or a spreadsheet saved as CSV with headings like Name, HP, AC, Str, Dex and CR.`);
+    throw new Error(`There are no monsters in ${file.name}. It needs a name and hit points for each one: an add-on script (.js), JSON, or a spreadsheet saved as CSV with headings like Name, HP, AC, Str, Dex and CR.`);
   }
   return { added: { id: `file:${file.name}`, edition, name: file.name, monsters }, skipped };
 }

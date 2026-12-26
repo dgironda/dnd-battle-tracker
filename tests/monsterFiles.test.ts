@@ -85,7 +85,7 @@ describe('an MPMB add-on script', () => {
   });
 
   it('says so when it breaks off partway', async () => {
-    await expect(reads('cut.js', WOLF.slice(0, 300))).rejects.toThrow('cut.js looks like an MPMB script, but it\'s broken partway through.');
+    await expect(reads('cut.js', WOLF.slice(0, 300))).rejects.toThrow('cut.js looks like an add-on script, but it\'s broken partway through.');
   });
 });
 

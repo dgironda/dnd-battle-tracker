@@ -127,7 +127,7 @@ function OwnFiles({ edition, job }: { edition: Edition; job: Job }) {
       <h4>Your own</h4>
       <p className="moreNote">
         The rest has to come from you: a spreadsheet saved as CSV (headings like Name, HP, AC, Str, Dex,
-        CR), JSON, or an MPMB add-on script. They stay in this browser.
+        CR), JSON, or an add-on script (.js). They stay in this browser.
       </p>
       {files.length > 0 && (
         <ul className="moreFiles">
