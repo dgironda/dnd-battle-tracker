@@ -4,7 +4,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## Release
 
-- 1.0.0 is live since 2026-12-25, now at 692ac56, bridge v14 (thacko kept the number, so go by the build code). Everything merged before it went out too: lines below that say "needs a release" are done, and only what they call open still counts.
+- 1.0.1 (f9253a1) is live since 2026-12-27, with all three apps at 1.0.1 (the rooms Workers had no changes). Everything merged before it went out: lines below that say "not deployed", "needs a deploy" or "needs a release" are done, and only what they call open still counts.
 
 ## In flight
 
