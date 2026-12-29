@@ -28,6 +28,37 @@ export const ENDED_TTL_MS = 24 * 60 * 60 * 1000;
 /** A table is a handful of people. This stops one link being a broadcast channel. */
 export const MAX_PLAYERS = 64;
 
+/**
+ * How many messages one socket may send in a window before the room stops
+ * acting on them. Claiming a room needs no sign-in (sharing is free, on
+ * purpose), so anyone can take an unused code and, with nothing capping it,
+ * loop `view` hundreds of times a second — every one a storage write out of
+ * the account's shared daily allowance. The DM's own tracker throttles to at
+ * most four pushes a second (src/utils/roomHost.ts), so this leaves ample
+ * room. Players are turned away the moment they send anything, so this is
+ * really the cap on a host. overRate (exported) is the tested unit; this is
+ * the cap it uses. battleRoom.ts keeps the timestamps per socket.
+ */
+const MSG_RATE = { max: 40, windowMs: 10_000 };
+
+/** Three times over the cap is nobody legitimate: the socket is closed, not just ignored. */
+const MSG_RATE_CLOSE = MSG_RATE.max * 3;
+
+/**
+ * Where a socket stands against MSG_RATE, given the times it last sent (within
+ * the window) and now: the times to keep, whether to drop this message, and
+ * whether the socket should be closed for sustained flooding.
+ */
+export function overRate(
+  times: readonly number[],
+  now: number,
+  rate: { max: number; windowMs: number } = MSG_RATE,
+): { times: number[]; drop: boolean; close: boolean } {
+  const kept = times.filter((at) => now - at < rate.windowMs);
+  kept.push(now);
+  return { times: kept, drop: kept.length > rate.max, close: kept.length > MSG_RATE_CLOSE };
+}
+
 /** What a room keeps in storage. */
 export interface RoomRecord {
   /** The DM's write key. Set by the first host to arrive; checked for every later one. */

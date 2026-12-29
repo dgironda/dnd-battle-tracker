@@ -107,13 +107,29 @@ async function forward(request: Request, upstream: string): Promise<Response> {
   headers.delete("authorization");
   headers.delete("host");
 
-  return fetch(upstream, {
+  const response = await fetch(upstream, {
     method: request.method,
     headers,
     /* GET and HEAD must not carry one, and passing null is not the same as
        omitting it in every runtime. */
     body: request.method === "GET" || request.method === "HEAD" ? undefined : request.body,
   });
+  return sealed(response);
+}
+
+/**
+ * The upstream response, made safe to hand back from our own origin: any
+ * `Set-Cookie` PostHog sent is dropped (nothing on this site reads a PostHog
+ * cookie, and we don't want one planted under our domain), and the response is
+ * marked not to be sniffed into a different type than it was sent as. The
+ * `/array/` and `/static/` paths serve JavaScript, so they are served from our
+ * origin; this keeps the browser from treating any of it as something it isn't.
+ */
+function sealed(response: Response): Response {
+  const headers = new Headers(response.headers);
+  headers.delete("set-cookie");
+  headers.set("X-Content-Type-Options", "nosniff");
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
 /**
@@ -133,7 +149,7 @@ async function retrieveStatic(
   const cached = await cache.match(request);
   if (cached) return cached;
 
-  const response = await fetch(upstream);
+  const response = sealed(await fetch(upstream));
   /* Only cache a good answer: caching a 500 would pin the outage in place. */
   if (response.ok) {
     waitUntil(cache.put(request, response.clone()));
