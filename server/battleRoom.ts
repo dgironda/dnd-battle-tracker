@@ -5,6 +5,7 @@ import {
   onAlarm,
   onConnect,
   onMessage,
+  overRate,
   type Effect,
   type RoomRecord,
   type SocketMeta,
@@ -28,6 +29,15 @@ import {
  * through the BATTLE_ROOMS binding.
  */
 export class BattleRoom extends DurableObject {
+  /**
+   * When each socket last sent, within MSG_RATE's window: the backstop against
+   * a flood (overRate). Kept in memory, not in storage — a flood keeps the
+   * object awake, so the count is there; a trickle slow enough to let it
+   * hibernate was never a flood. Keyed on the socket, so it empties itself as
+   * sockets close.
+   */
+  private sent = new WeakMap<WebSocket, number[]>();
+
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair(PING, PONG));
@@ -52,7 +62,14 @@ export class BattleRoom extends DurableObject {
 
   async webSocketMessage(ws: WebSocket, message: string | ArrayBuffer): Promise<void> {
     const meta = ws.deserializeAttachment() as SocketMeta;
-    await this.carryOut(ws, onMessage(await this.read(), meta, message, Date.now()));
+    const now = Date.now();
+    // A socket flooding: drop the message before it can write, and close one
+    // that keeps it up. Pings answer without reaching here (setWebSocketAutoResponse).
+    const { times, drop, close: hangUp } = overRate(this.sent.get(ws) ?? [], now);
+    this.sent.set(ws, times);
+    if (hangUp) return close(ws, 1008, "too_fast");
+    if (drop) return;
+    await this.carryOut(ws, onMessage(await this.read(), meta, message, now));
   }
 
   async webSocketClose(ws: WebSocket, code: number, reason: string): Promise<void> {
