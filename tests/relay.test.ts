@@ -59,6 +59,24 @@ describe("the analytics relay", () => {
     expect(headers.get("content-type")).toBe("text/plain");
   });
 
+  it.each(["/e/", "/static/recorder.js"])("hands %s back with no cookie of PostHog's, and not to be sniffed", async (path) => {
+    fetchMock.mockResolvedValueOnce(
+      new Response("upstream", { status: 203, headers: { "Set-Cookie": "ph=1", "Content-Type": "application/javascript" } }),
+    );
+    const response = await relay(path);
+    expect(response.status).toBe(203);
+    expect(await response.text()).toBe("upstream");
+    expect(response.headers.get("set-cookie")).toBeNull();
+    expect(response.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(response.headers.get("content-type")).toBe("application/javascript");
+  });
+
+  it("keeps PostHog's cookie out of the cached copy too", async () => {
+    fetchMock.mockResolvedValueOnce(new Response("js", { headers: { "Set-Cookie": "ph=1" } }));
+    await relay("/static/recorder.js");
+    expect(cache.put.mock.calls[0][1].headers.get("set-cookie")).toBeNull();
+  });
+
   it("serves posthog-js's own bundles from the asset host, and caches a good answer", async () => {
     await relay("/static/recorder.js");
     expect(fetchMock.mock.calls[0][0]).toBe("https://us-assets.i.posthog.com/static/recorder.js");

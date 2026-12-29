@@ -34,20 +34,18 @@ export const MAX_PLAYERS = 64;
  * purpose), so anyone can take an unused code and, with nothing capping it,
  * loop `view` hundreds of times a second — every one a storage write out of
  * the account's shared daily allowance. The DM's own tracker throttles to at
- * most four pushes a second (src/utils/roomHost.ts), so this leaves ample
- * room. Players are turned away the moment they send anything, so this is
+ * most four pushes a second (src/utils/roomHost.ts), 41 in ten seconds with its
+ * key, so this is half as much again: a dropped view, or a dropped "end", would
+ * leave players looking at an old fight. Players are turned away the moment they send anything, so this is
  * really the cap on a host. overRate (exported) is the tested unit; this is
  * the cap it uses. battleRoom.ts keeps the timestamps per socket.
  */
-const MSG_RATE = { max: 40, windowMs: 10_000 };
-
-/** Three times over the cap is nobody legitimate: the socket is closed, not just ignored. */
-const MSG_RATE_CLOSE = MSG_RATE.max * 3;
+const MSG_RATE = { max: 60, windowMs: 10_000 };
 
 /**
  * Where a socket stands against MSG_RATE, given the times it last sent (within
  * the window) and now: the times to keep, whether to drop this message, and
- * whether the socket should be closed for sustained flooding.
+ * whether the socket should be closed: three times the cap is nobody legitimate.
  */
 export function overRate(
   times: readonly number[],
@@ -56,7 +54,7 @@ export function overRate(
 ): { times: number[]; drop: boolean; close: boolean } {
   const kept = times.filter((at) => now - at < rate.windowMs);
   kept.push(now);
-  return { times: kept, drop: kept.length > rate.max, close: kept.length > MSG_RATE_CLOSE };
+  return { times: kept, drop: kept.length > rate.max, close: kept.length > rate.max * 3 };
 }
 
 /** What a room keeps in storage. */

@@ -6,6 +6,7 @@ import {
   onAlarm,
   onConnect,
   onMessage,
+  overRate,
   ROOM_TTL_MS,
   type Effect,
   type RoomRecord,
@@ -225,5 +226,33 @@ describe("reading messages", () => {
       t: "refused",
       reason: "wrong_key",
     });
+  });
+});
+
+describe("a socket sending too fast", () => {
+  /** Where the socket stands after sending `count` messages, `gap` ms apart. */
+  const after = (count: number, gap: number) => {
+    let standing: ReturnType<typeof overRate> = { times: [], drop: false, close: false };
+    for (let i = 0; i < count; i++) standing = overRate(standing.times, NOW + i * gap);
+    return standing;
+  };
+
+  it("is heard up to 60 messages in ten seconds, ignored past that, and hung up on past 180", () => {
+    expect(after(60, 0)).toMatchObject({ drop: false, close: false });
+    expect(after(61, 0)).toMatchObject({ drop: true, close: false });
+    expect(after(180, 0)).toMatchObject({ drop: true, close: false });
+    expect(after(181, 0)).toMatchObject({ drop: true, close: true });
+  });
+
+  it("is heard again ten seconds after a burst, with nothing older kept", () => {
+    const { times } = after(100, 0);
+    expect(overRate(times, NOW + 9_999).drop).toBe(true);
+    expect(overRate(times, NOW + 10_000)).toEqual({ times: [NOW + 10_000], drop: false, close: false });
+  });
+
+  it("never loses a DM's update at the tracker's fastest, four a second (roomHost.ts), however long", () => {
+    const { times } = after(500, 250);
+    /* Its key and "Stop sharing" come on top of the updates. */
+    expect(overRate([...times, NOW + 499 * 250], NOW + 499 * 250)).toMatchObject({ drop: false, close: false });
   });
 });
