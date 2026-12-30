@@ -8,6 +8,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## In flight
 
+- 2026-12-30 · Battle table values in one dark ink in both themes, and HP turns deep red at half or less: PR open, with the tests thread. Needs a release. Not tried in Safari or Firefox.
 - 2026-12-25 · MPMB's name is out of More Monsters' file instructions and errors: tested (#44), waits for thacko. Open, thacko's call: the credits in About and over "A few from each".
 - 2026-12-25 · Whole open books in More Monsters (#42, tested): 8 from Open5e's GitHub, credits in public/monster-licenses.html. A book's license asks for its credit wherever its monsters show: keep `credit` on rows and blocks. Open: about 400 saves in odd wording stay text in dmOS, with no save card.
 - 2026-12-25 · More Monsters (#42, tested): books from MPMB's GitHub, the DM's own CSV, JSON or script, bridge v14, D&D Beyond look-ups; only the SRD's monsters stay in the lists. Release before dmOS. Open: added monsters aren't in Download everything or Send to a DM's link. Safari not tried.

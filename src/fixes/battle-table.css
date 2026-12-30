@@ -214,8 +214,8 @@
        is what a 1024px window with a tower ad in the rail needs: the ad floors
        the rail at 328px and leaves the table 684. */
     padding: 0 0.2cqw;
-    /* Goldenrod on the red header plaques. The body cells' tan
-       (--color-chk2) is too dark against that red to read. */
+    /* Goldenrod on the red header plaques. The body cells' ink
+       (--color-plaque-ink) is too dark against that red to read. */
     color: var(--color-header-ink);
   }
 }
@@ -497,9 +497,12 @@
      the pale bloodied ink on top of it, white on white. An image layer
      composites over the tint instead of standing in for it. */
   background-image: linear-gradient(
-    rgba(255, 252, 245, 0.22),
-    rgba(255, 252, 245, 0.22)
+    rgba(255, 252, 245, 0.12),
+    rgba(255, 252, 245, 0.12)
   );
+  /* index.css brightens every hovered button by 130%, which on top of the
+     wash turned the red coral under the pale number being pointed at. */
+  filter: brightness(1.07);
 }
 
 #battleTracker .combatantHP .hpValue {

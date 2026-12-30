@@ -47,29 +47,35 @@ function combatantToMonster(c: Combatant): Monster {
   };
 }
 
-/** How red the HP plaque goes: parchment at full health to #880808 at none. */
+/** Bloodied is half or less, the same line playerView.ts draws. */
+function isBloodied(currHp: number, maxHp: number): boolean {
+  return maxHp > 0 && currHp <= maxHp / 2;
+}
+
+/** How red the HP plaque goes: parchment at full health, a blush down to half, then deep red to #880808 at none. */
 function hpTint(currHp: number, maxHp: number): string {
   // At full health the plaque shows through untouched. Painting parchment
   // over parchment would otherwise leave a faint rectangle wherever the two
   // tones did not match exactly.
   if (maxHp === 0 || currHp >= maxHp) return "transparent";
 
-  const percentage = Math.max(0, Math.min(1, currHp / maxHp));
+  const left = Math.max(0, Math.min(1, currHp / maxHp));
 
-  // Start colour: the parchment, in both themes. It used to follow the theme
-  // (#484c51 in dark), which made sense when the row was a themed table cell
-  // — but the row is drawn artwork now and the artwork does not follow the
-  // theme, so dark mode ramped from a dark grey sitting on a light plaque.
-  const [startR, startG, startB] = [0xf8, 0xf2, 0xeb];
-  // End color: #880808 (0% HP)
-  const [endR, endG, endB] = [0x88, 0x08, 0x08];
+  // Two slopes with a step at bloodied, not one ramp: halfway between
+  // parchment and #880808 is a mid pink that neither dark nor pale ink reads
+  // on. The blush stays light enough for the plaque's dark ink, and the deep
+  // red starts dark enough for the pale one. The same in both themes, because
+  // the plaque is drawn artwork and does not follow the theme.
+  return isBloodied(currHp, maxHp)
+    ? mixRgb([0x88, 0x08, 0x08], [0xa3, 0x2a, 0x28], left * 2)
+    : mixRgb([0xd6, 0xa5, 0x9f], [0xf8, 0xf2, 0xeb], left * 2 - 1);
+}
 
-  const mix = (start: number, end: number) =>
-    Math.round(end + (start - end) * percentage)
-      .toString(16)
-      .padStart(2, "0");
+type Rgb = [number, number, number];
 
-  return `#${mix(startR, endR)}${mix(startG, endG)}${mix(startB, endB)}`;
+/** `from` at 0, `to` at 1. */
+function mixRgb(from: Rgb, to: Rgb, share: number): string {
+  return `rgb(${from.map((channel, i) => Math.round(channel + (to[i] - channel) * share)).join(", ")})`;
 }
 
 const ACTION_CELLS: { key: "action" | "bonus" | "move" | "reaction"; cls: string; label: string }[] = [
@@ -203,7 +209,7 @@ export function CombatantRow({
           // overrides it, because by then the cell's ground has
           // gone dark red and that ink no longer reads on it.
           color:
-            combatant.currHp < combatant.maxHp * 0.5
+            isBloodied(combatant.currHp, combatant.maxHp)
               ? "var(--color-hpbloodied)"
               : undefined,
         }}
