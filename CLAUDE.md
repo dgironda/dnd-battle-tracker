@@ -11,8 +11,9 @@ Read only what the task needs, in this order, and stop as soon as you know enoug
 
 1. `docs/STATUS.md`: what's in flight, what's known broken, the last release. Update it before you finish (see below).
 2. `docs/MAP.md`: one line per source file, from its header comment. Read the section for the folder you need, then open only those files. Many older files have no header yet; add one when you touch a file.
-3. dmOS's `docs/CONNECTED.md`: the bridge methods dmOS calls here, generated from `src/bridge.ts`. Check it before changing the bridge.
-4. dmOS's HANDBOOK.md Part 4 is BattleTracker; open a single Part, never the whole file.
+3. `docs/HOW-IT-WORKS.md`: how a change travels through the code, and the one function for each job. Read it before you write a helper or change how data moves; add a line when you make something others should use.
+4. dmOS's `docs/CONNECTED.md`: the bridge methods dmOS calls here, generated from `src/bridge.ts`. Check it before changing the bridge.
+5. dmOS's HANDBOOK.md Part 4 is BattleTracker; open a single Part, never the whole file.
 
 Use `grep` before opening a file.
 

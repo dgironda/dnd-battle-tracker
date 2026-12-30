@@ -5,7 +5,7 @@ Read this instead of rediscovering the setup.
 ## Run
 
 ```bash
-npm test                     # vitest run   (~18 s, 59 files, ~490 tests)
+npm test                     # vitest run   (about 50 s, 69 files, ~650 tests)
 npx vitest run tests/initiative.test.ts
 npm run lint
 npm run fallow               # dead code, dupes, complexity vs the two fallow-*-baseline.json files
@@ -32,6 +32,6 @@ jsdom startup is most of the run (about 20 s of environment time spread over wor
 - The messenger in dmOS and Sheets is **dmDM** (formerly PIM).
 - Made-up characters only.
 
-## Known state (2026-11-13)
+## Known state (2026-12-30)
 
-- fallow dead code: clean. Health (25 findings) and dupes (8 groups) baselines saved 2026-11-13, so `npm run fallow` fails only on new growth. Run `npm run fallow:changed` whenever BattleTracker code changed.
+- fallow dead code: clean. The health baseline is 2026-11-13's; the dupes one was saved again on 2026-12-30 (six groups, all lists of CSS selectors), so `npm run fallow` fails only on new growth. Run `npm run fallow:changed` whenever BattleTracker code changed.
