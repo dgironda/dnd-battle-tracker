@@ -22,6 +22,8 @@ export default defineConfig({
   plugins: [stubSvgImports(), react()],
   test: {
     environment: 'node',
+    /* The biggest renders take half a second alone, but over 5 s on a busy PC. */
+    testTimeout: 20_000,
     setupFiles: ['./tests/setupTests.ts'],
     include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
   },
