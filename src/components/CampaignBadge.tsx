@@ -1,3 +1,5 @@
+import { whenStored } from '../utils/storedElsewhere';
+
 import { useEffect, useState } from "react";
 import { ACTIVE_CAMPAIGN_KEY, readActiveCampaign } from "../utils/LocalStorage";
 
@@ -12,13 +14,7 @@ import { ACTIVE_CAMPAIGN_KEY, readActiveCampaign } from "../utils/LocalStorage";
 export function CampaignBadge() {
   const [campaign, setCampaign] = useState(readActiveCampaign);
 
-  useEffect(() => {
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === ACTIVE_CAMPAIGN_KEY) setCampaign(readActiveCampaign());
-    };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, []);
+  useEffect(() => whenStored(ACTIVE_CAMPAIGN_KEY, () => setCampaign(readActiveCampaign())), []);
 
   if (!campaign) return null;
   return (

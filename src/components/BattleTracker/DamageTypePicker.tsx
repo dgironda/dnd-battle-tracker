@@ -16,6 +16,7 @@ import {
   useCombatantStatBlock,
   type DamageType,
 } from '../../utils/statBlocks';
+import { capital } from '../../utils/words';
 
 /** How a hit landed, as the hero's sheet reads it (dmOS protocol's HitKind). */
 const HIT_KINDS = ['attack', 'save', 'effect'] as const;
@@ -44,7 +45,7 @@ export function useDamageType(combatant: Combatant, typedAmount: string) {
           const note = damageNote(t, block);
           return (
             <option key={t} value={t}>
-              {t.charAt(0).toUpperCase() + t.slice(1)}
+              {capital(t)}
               {note ? ` (${note})` : ''}
             </option>
           );

@@ -7,8 +7,8 @@
  * leaving "Goblin" next to "Goblin 1" reads as though the first is the odd one
  * out.
  *
- * Kept out of the component so it can be tested on its own; the component
- * applies the rename and appends the new names.
+ * Kept out of the component so it can be tested on its own. renumbered()
+ * applies the rename; whoever's adding appends the new names.
  */
 export interface NamingPlan {
   /** The roster entry to renumber, or null when nothing needs renaming. */
@@ -53,6 +53,10 @@ export function planMonsterNames(
     newNames,
   };
 }
+
+/** The roster with the first of its kind given its number, where the plan says to. */
+export const renumbered = <M extends { name: string }>(roster: readonly M[], plan: NamingPlan): M[] =>
+  roster.map((m) => (plan.renameFrom !== null && m.name === plan.renameFrom ? { ...m, name: plan.renameTo as string } : m));
 
 /* ---------------------------------------------------------------------------
    EXPERIMENT: group initiative (see utils/experiments.ts)

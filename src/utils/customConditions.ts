@@ -1,3 +1,6 @@
+import { capital } from './words';
+import { whenStored } from './storedElsewhere';
+
 import { useSyncExternalStore } from "react";
 import { predefinedConditions } from "../constants/Conditions";
 import { STORAGE_KEYS, writeKey } from "./LocalStorage";
@@ -41,7 +44,7 @@ export const isCustomCondition = (name: string) => !predefinedConditions.include
 export function cleanConditionName(typed: string): string | null {
   const name = typed.replace(/\s+/g, " ").trim().slice(0, CONDITION_NAME_LIMIT).trim();
   if (!name) return null;
-  return name[0].toUpperCase() + name.slice(1);
+  return capital(name);
 }
 
 /**
@@ -100,13 +103,10 @@ const listeners = new Set<() => void>();
 function subscribe(listener: () => void) {
   listeners.add(listener);
   /* A name made in another tab turns up in this one's picker too. */
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === null || e.key === STORAGE_KEYS.customConditions) listener();
-  };
-  window.addEventListener("storage", onStorage);
+  const stop = whenStored(STORAGE_KEYS.customConditions, listener);
   return () => {
     listeners.delete(listener);
-    window.removeEventListener("storage", onStorage);
+    stop();
   };
 }
 

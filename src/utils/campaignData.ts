@@ -1,3 +1,5 @@
+import { isFields, type Fields } from './checks';
+
 import type { Combatant, Hero } from "../types/index";
 import type { LogEntry } from "./battleLog";
 import {
@@ -117,11 +119,6 @@ export function getCampaignData(campaignId: string): CampaignData {
 }
 
 /* --------------------------------------------------------- what dmOS sends */
-
-type Fields = Record<string, unknown>;
-
-const isFields = (value: unknown): value is Fields =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
 
 const isCount = (value: unknown): value is number =>
   typeof value === "number" && Number.isInteger(value) && value >= 0;

@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, ReactNode } from "react";
+import { Dispatch, SetStateAction, ReactNode, KeyboardEvent } from "react";
 import { useEffect, useState } from "react";
 import EditIcon from "../assets/draftsvgs_v2/icon_edit.svg";
 
@@ -47,6 +47,16 @@ export const EditableCell = <T extends { id: string }>({
 
   const stopEditing = () => setEditingField(null);
 
+  /** Words are kept as they're typed. */
+  const typed = (words: string) => {
+    setInputValue(words);
+    updateEntity(entityId, field, words);
+  };
+
+  const doneOnKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter' || e.key === 'Escape') e.currentTarget.blur();
+  };
+
   if (isEditing && type === 'number') {
 
     return (
@@ -74,12 +84,7 @@ export const EditableCell = <T extends { id: string }>({
           }
           stopEditing();
         }}
-        onKeyDown={(e) =>
-        {
-          if (e.key === 'Enter' || e.key === 'Escape') {
-            e.currentTarget.blur();
-          }
-        }}
+        onKeyDown={doneOnKey}
         autoFocus
         className="editableCellNum"
       />
@@ -91,18 +96,9 @@ export const EditableCell = <T extends { id: string }>({
       <input
         type="text"
         value={inputValue}
-        onChange={(e) =>
-        {
-          setInputValue(e.target.value);
-          updateEntity(entityId, field, e.target.value);
-        }}
+        onChange={(e) => typed(e.target.value)}
         onBlur={stopEditing}
-        onKeyDown={(e) =>
-        {
-          if (e.key === 'Enter' || e.key === 'Escape') {
-            e.currentTarget.blur();
-          }
-        }}
+        onKeyDown={doneOnKey}
         autoFocus
         className="editableCellTxt"
       />
@@ -113,11 +109,7 @@ export const EditableCell = <T extends { id: string }>({
     return (
       <textarea
         value={inputValue}
-        onChange={(e) =>
-        {
-          setInputValue(e.target.value);
-          updateEntity(entityId, field, e.target.value);
-        }}
+        onChange={(e) => typed(e.target.value)}
         onBlur={stopEditing}
         onKeyDown={(e) =>
         {

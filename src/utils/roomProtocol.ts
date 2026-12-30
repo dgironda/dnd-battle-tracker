@@ -1,3 +1,5 @@
+import { isFields } from './checks';
+
 import type { HpBand, PlayerCombatant, PlayerView } from "./playerView";
 
 /**
@@ -56,9 +58,6 @@ const MAX_COMBATANTS = 200;
 const MAX_TEXT = 120;
 const MAX_CONDITIONS = 40;
 
-const isObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
-
 const isText = (value: unknown, max = MAX_TEXT): value is string =>
   typeof value === "string" && value.length <= max;
 
@@ -81,7 +80,7 @@ const COMBATANT_FIELDS: { [K in keyof PlayerCombatant]: (value: unknown) => bool
 };
 
 function isPlayerCombatant(value: unknown): value is PlayerCombatant {
-  if (!isObject(value)) return false;
+  if (!isFields(value)) return false;
   return (Object.keys(COMBATANT_FIELDS) as (keyof PlayerCombatant)[]).every((field) =>
     COMBATANT_FIELDS[field](value[field]),
   );
@@ -95,7 +94,7 @@ function isPlayerCombatant(value: unknown): value is PlayerCombatant {
  * in front of players that their page cannot draw.
  */
 export function isPlayerView(value: unknown): value is PlayerView {
-  if (!isObject(value)) return false;
+  if (!isFields(value)) return false;
   return (
     value.v === 1 &&
     isFiniteNumber(value.round) &&
@@ -110,7 +109,7 @@ function parse(raw: unknown): Record<string, unknown> | null {
   if (typeof raw !== "string" || raw.length > MAX_MESSAGE_CHARS) return null;
   try {
     const value: unknown = JSON.parse(raw);
-    return isObject(value) ? value : null;
+    return isFields(value) ? value : null;
   } catch {
     return null;
   }

@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import InitIcon from '../../assets/draftsvgs_v2/icon_init.svg';
 import { formatModifier, rollInitiative } from '../../utils/initiative';
+import { useEscape } from '../../hooks/useEscape';
 
 interface InitiativeDialogProps {
   combatantName: string;
@@ -21,17 +22,7 @@ export function InitiativeDialog({
   // Escape backs out of the whole start-battle flow. Without this the only way
   // out of an accidental "Start Battle" was to roll for every combatant or
   // reload the page.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        e.stopPropagation();
-        onCancel();
-      }
-    };
-    window.addEventListener('keydown', onKey, true);
-    return () => window.removeEventListener('keydown', onKey, true);
-  }, [onCancel]);
+  useEscape(onCancel);
 
   const handleSubmit = () => {
     const trimmed = inputValue.trim();

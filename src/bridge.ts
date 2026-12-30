@@ -43,6 +43,8 @@
  * reloads itself when the active campaign changes (reloadOnCampaignSwitch).
  */
 
+import { renumbered } from './utils/monsterNaming';
+
 import { READIED_CONDITION } from "./constants/Conditions";
 import type { Attack, Hero, Monster } from "./types/index";
 import { appendEntry, makeEntry, type LogEntry } from "./utils/battleLog";
@@ -131,6 +133,17 @@ function supporterState(fresh = false): Promise<SupporterState> {
 const everyone = () => Promise.resolve(true);
 
 type Params = Record<string, unknown>;
+
+/** A campaign's battle log, to add lines to and then store. */
+function logOf(campaignId: string) {
+  let log: LogEntry[] = getCampaignBattleLog(campaignId);
+  return {
+    add: (...entry: Parameters<typeof makeEntry>): void => {
+      log = appendEntry(log, makeEntry(...entry));
+    },
+    store: (): void => storeCampaignBattleLog(campaignId, log),
+  };
+}
 
 function campaignParam(params: Params): string {
   const id = params.campaignId;
@@ -308,17 +321,14 @@ const METHODS: Record<string, (params: Params) => unknown> = {
     const { updated, result } = hitCombatant(target, amount, params.crit === true);
     storeCampaignCombatants(campaignId, battle.combatants.map((c) => (c.id === target.id ? updated : c)));
 
-    let log: LogEntry[] = getCampaignBattleLog(campaignId);
+    const log = logOf(campaignId);
     const note = text(params.note, 120) || undefined;
-    const add = (...entry: Parameters<typeof makeEntry>) => {
-      log = appendEntry(log, makeEntry(...entry));
-    };
     for (const { who, ...lost } of hurtBy(target, amount, updated)) {
-      add("damage", who, battle.round, { ...lost, detail: note });
+      log.add("damage", who, battle.round, { ...lost, detail: note });
     }
-    if (result.newtHp !== target.tHp) add("temp-hp", target.name, battle.round, { amount: result.newtHp });
-    if (target.currHp > 0 && result.newHp <= 0) add("down", target.name, battle.round);
-    storeCampaignBattleLog(campaignId, log);
+    if (result.newtHp !== target.tHp) log.add("temp-hp", target.name, battle.round, { amount: result.newtHp });
+    if (target.currHp > 0 && result.newHp <= 0) log.add("down", target.name, battle.round);
+    log.store();
     storeCampaignBattleSync(campaignId);
     return updated;
   },
@@ -343,28 +353,19 @@ const METHODS: Record<string, (params: Params) => unknown> = {
     const updated = { ...target, currHp, tHp };
     storeCampaignCombatants(campaignId, battle.combatants.map((c) => (c.id === target.id ? updated : c)));
 
-    let log: LogEntry[] = getCampaignBattleLog(campaignId);
+    const log = logOf(campaignId);
     const detail = text(params.note, 120) || undefined;
-    const add = (...entry: Parameters<typeof makeEntry>) => {
-      log = appendEntry(log, makeEntry(...entry));
-    };
     const moved = { amount: Math.abs(currHp - target.currHp), from: target.currHp, to: currHp, detail };
-    if (currHp < target.currHp) add("damage", target.name, battle.round, moved);
-    else if (currHp > target.currHp) add("heal", target.name, battle.round, moved);
-    if (tHp !== target.tHp) add("temp-hp", target.name, battle.round, { amount: tHp });
-    if (target.currHp > 0 && currHp <= 0) add("down", target.name, battle.round);
-    else if (target.currHp <= 0 && currHp > 0) add("revived", target.name, battle.round);
-    storeCampaignBattleLog(campaignId, log);
+    if (currHp < target.currHp) log.add("damage", target.name, battle.round, moved);
+    else if (currHp > target.currHp) log.add("heal", target.name, battle.round, moved);
+    if (tHp !== target.tHp) log.add("temp-hp", target.name, battle.round, { amount: tHp });
+    if (target.currHp > 0 && currHp <= 0) log.add("down", target.name, battle.round);
+    else if (target.currHp <= 0 && currHp > 0) log.add("revived", target.name, battle.round);
+    log.store();
     storeCampaignBattleSync(campaignId);
     return updated;
   },
 
-  /**
-   * End the acting combatant's turn as ticking Action, Bonus and Move would:
-   * mark them done and pass the turn on by the tracker's own rule (nextTurn,
-   * passTurn), logging a new round and any readied action that lapses.
-   * Returns the battle as it now stands.
-   */
   /**
    * Players' initiative totals from dmDM, by hero id, for the campaign's open
    * initiative table: it fills them into the boxes the DM hasn't typed in.
@@ -376,6 +377,12 @@ const METHODS: Record<string, (params: Params) => unknown> = {
     return null;
   },
 
+  /**
+   * End the acting combatant's turn as ticking Action, Bonus and Move would:
+   * mark them done and pass the turn on by the tracker's own rule (nextTurn,
+   * passTurn), logging a new round and any readied action that lapses.
+   * Returns the battle as it now stands.
+   */
   endTurn: (params) => {
     const campaignId = campaignParam(params);
     const battle = getCampaignBattle(campaignId);
@@ -438,9 +445,7 @@ const METHODS: Record<string, (params: Params) => unknown> = {
     const monster = monsterParam(params);
     const library = getCampaignMonsters(campaignId);
     const plan = planMonsterNames(library.map((m) => m.name), monster.name, whole(params.count, 1, 1, 50));
-    const renamed = library.map((m) =>
-      plan.renameFrom !== null && m.name === plan.renameFrom ? { ...m, name: plan.renameTo as string } : m,
-    );
+    const renamed = renumbered(library, plan);
     const added = plan.newNames.map((name) => ({ ...monster, id: crypto.randomUUID(), name }));
     storeCampaignMonsters(campaignId, [...renamed, ...added]);
     return { monsters: [...renamed, ...added], added: plan.newNames };

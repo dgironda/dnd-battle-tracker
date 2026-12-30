@@ -14,6 +14,8 @@
  * someone is, keeps the team's visits apart from everyone else's.
  */
 
+import { json } from '../../../server/answers';
+
 import {
   cookieFrom,
   onTheTeam,
@@ -62,16 +64,5 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 };
 
 export const onRequestDelete: PagesFunction<Env> = async ({ request }) => {
-  return json(ANONYMOUS, signOutCookies(new URL(request.url)));
+  return json(ANONYMOUS, 200, signOutCookies(new URL(request.url)));
 };
-
-function json(body: unknown, cookies: string[] = []): Response {
-  const headers = new Headers({
-    "Content-Type": "application/json",
-    /* Never cached: a shared cache holding one visitor's answer and serving
-       it to the next would hand out somebody else's supporter status. */
-    "Cache-Control": "no-store, private",
-  });
-  for (const cookie of cookies) headers.append("Set-Cookie", cookie);
-  return new Response(JSON.stringify(body), { status: 200, headers });
-}

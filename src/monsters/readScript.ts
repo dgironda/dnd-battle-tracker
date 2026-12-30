@@ -5,6 +5,7 @@
  * have to work out is left out, so nothing in somebody's file ever runs here.
  */
 import { parse, type Expression, type Node, type Pattern, type SpreadElement } from 'acorn';
+import { isFields } from '../utils/checks';
 
 /** An entry as the script has it, field by field. */
 export type Creature = Record<string, unknown>;
@@ -67,18 +68,17 @@ function nameOf(node: Node): string | undefined {
 }
 
 const LIST = /^(Base_)?CreatureList$/;
-const isObject = (v: unknown): v is Creature => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /** What `left = right` puts in the list: one monster, a whole list of them, or nothing. */
 function assigned(left: Node, right: Node | null | undefined): Creature[] {
   if (left.type === 'Identifier' && LIST.test(nameOf(left) ?? '')) {
     const list = valueOf(right);
-    return isObject(list) ? Object.values(list).filter(isObject) : [];
+    return isFields(list) ? Object.values(list).filter(isFields) : [];
   }
   if (left.type !== 'MemberExpression') return [];
   const { object } = left as Extract<Expression, { type: 'MemberExpression' }>;
   const one = object.type === 'Identifier' && LIST.test(object.name) ? valueOf(right) : null;
-  return isObject(one) ? [one] : [];
+  return isFields(one) ? [one] : [];
 }
 
 /** Every monster the script lists, in its order. Throws when it isn't a script at all. */

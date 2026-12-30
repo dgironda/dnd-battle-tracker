@@ -1,3 +1,5 @@
+import { whenStored } from '../../utils/storedElsewhere';
+
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { announceTable, readRolls, ROLLS_KEY } from "../../utils/initiativeCall";
 import type { InitiativeEntry } from "./InitiativeTable";
@@ -56,11 +58,7 @@ export function usePlayerRolls(entries: InitiativeEntry[], values: Record<string
       });
       redraw((n) => n + 1);
     };
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === ROLLS_KEY) take();
-    };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
+    return whenStored(ROLLS_KEY, take);
   }, [entries, setValues]);
 
   return {

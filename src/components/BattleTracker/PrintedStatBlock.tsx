@@ -9,8 +9,7 @@ import type { StatBlock, StatEntry } from '../../utils/statBlocks';
 import { LEGENDARY_ACTIONS } from '../../utils/statBlocks';
 import { RechargeDie } from './MonsterLimits';
 import type { UpdateCombatant } from './useCombatantEdits';
-
-const capFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+import { capital } from '../../utils/words';
 
 function Line({ label, value }: { label: string; value?: string | string[] }) {
   if (!value || (Array.isArray(value) && !value.length)) return null;
@@ -78,9 +77,9 @@ export function PrintedStatBlock({
         <Line label="Speed" value={block.speed} />
         <Line label="Saving Throws" value={block.saves} />
         <Line label="Skills" value={block.skills} />
-        <Line label="Damage Vulnerabilities" value={block.vuln?.map(capFirst)} />
-        <Line label="Damage Resistances" value={block.resist?.map(capFirst)} />
-        <Line label="Damage Immunities" value={block.immune?.map(capFirst)} />
+        <Line label="Damage Vulnerabilities" value={block.vuln?.map(capital)} />
+        <Line label="Damage Resistances" value={block.resist?.map(capital)} />
+        <Line label="Damage Immunities" value={block.immune?.map(capital)} />
         <Line label="Condition Immunities" value={block.condImmune?.join(', ')} />
         <Line label="Senses" value={block.senses} />
         <Line label="Languages" value={block.languages} />

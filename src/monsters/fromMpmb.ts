@@ -8,6 +8,7 @@ import type { StatBlock, StatEntry } from '../utils/statBlocks';
 import { entryOf, listed, modifierOf, numberIn, proficiencyFor, ratingIn, ratingNumber, rowOf, signed, type Abilities } from './numbers';
 import type { Creature } from './readScript';
 import type { AddedMonster, Edition } from './shelf';
+import { capital } from '../utils/words';
 
 const SIZES = ['Gargantuan', 'Huge', 'Large', 'Medium', 'Small', 'Tiny'];
 const KEYS = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const;
@@ -20,7 +21,6 @@ const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 const entries = (value: unknown): Creature[] => list(value).filter((v): v is Creature => !!v && typeof v === 'object');
 /** "60 ft" as the books print it: "60 ft." */
 const feet = (value: string) => value.replace(/\bft\b(?!\.)/g, 'ft.');
-const capital = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 
 /** What the sums in an attack start from. */
 interface Sums {

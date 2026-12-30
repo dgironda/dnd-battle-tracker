@@ -19,6 +19,7 @@ Files without a header comment show "(no header)": adding one is welcome.
 
 ## server/
 
+- `answers.ts`: A JSON answer from /api/patreon, with any cookies it sets.
 - `battleRoom.ts`: One shared battle.
 - `origin.ts`: Whether a request was sent by a page on another site.
 - `patreon.ts`: The Patreon exchange, and the session it produces.
@@ -112,6 +113,7 @@ Files without a header comment show "(no header)": adding one is welcome.
 
 - `optionsContext.tsx`: (no header)
 - `rosterContext.tsx`: One shared copy of the hero and monster rosters.
+- `useEscape.ts`: Escape backs out of the prompt that's up, before anything under it hears the key.
 - `useHeroes.ts`: Heroes now live in one shared context; see hooks/rosterContext.tsx.
 - `useMonsters.ts`: Monsters now live in one shared context; see hooks/rosterContext.tsx.
 - `usePlayerLink.ts`: Sharing the fight with the table.
@@ -156,6 +158,7 @@ Files without a header comment show "(no header)": adding one is welcome.
 - `backupImport.ts`: The most entries any one list may hold once an import has merged in.
 - `battleLog.ts`: What happened, in order.
 - `campaignData.ts`: A campaign's data as dmOS keeps it in step: three parts, party, fight and rules, each with `at`, when it last changed here (0 for a campaign from before anythi…
+- `checks.ts`: Checking a value nobody vouches for: a file, a message, something stored.
 - `concentrationCheck.tsx`: (no header)
 - `conditionRounds.ts`: How long a condition has been on somebody.
 - `conditionRules.ts`: A campaign's own list of conditions, set in dmOS's Rules Manager.
@@ -196,9 +199,11 @@ Files without a header comment show "(no header)": adding one is welcome.
 - `searchRank.ts`: Relevance ranking for the monster name autocomplete.
 - `shortcuts.ts`: Whether a key press is a bare keyboard shortcut rather than typing.
 - `statBlocks.ts`: Full stat blocks for the SRD monsters, loaded on demand.
+- `storedElsewhere.ts`: Hearing of what another tab, or dmOS through the bridge, writes to this browser's storage: the browser tells every page but the one that wrote it.
 - `telemetry.ts`: What we ask PostHog to remember, and the one place that decides it.
 - `turnOrder.ts`: The fight's order, and keeping the turn on the right person when that order changes underneath it.
 - `version.ts`: Which release this is: package.json's "version", stamped in at build time by vite.config.ts (see appVersion there for how to raise it).
+- `words.ts`: Small bits of wording used all over: capitals and "1 monster, 2 monsters".
 
 ## workers/battle-rooms/
 

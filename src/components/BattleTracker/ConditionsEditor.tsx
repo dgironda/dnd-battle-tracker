@@ -35,6 +35,9 @@ export const ConditionsEditor: React.FC<ConditionsEditorProps> = ({
   onRemove,
 }) => {
   const { showTip, hideTip, tipNode, tipId, tipName } = useConditionTip(combatant.id);
+  /** Show what a condition does, and how long it's been on. */
+  const explain = (e: React.MouseEvent | React.FocusEvent, name: string) =>
+    showTip(e, name, conditionDescriptions[name], roundsHeld(combatant, name, roundNumber));
 
   /* An empty cell IS the editor. "Click to add conditions" was a button whose
      only job was to reveal the control right behind it — one click of pure
@@ -71,9 +74,9 @@ export const ConditionsEditor: React.FC<ConditionsEditorProps> = ({
                 hideTip();
                 onRemove(combatant.id, conditionName);
               }}
-              onMouseEnter={(e) => showTip(e, conditionName, conditionDescriptions[conditionName], roundsHeld(combatant, conditionName, roundNumber))}
+              onMouseEnter={(e) => explain(e, conditionName)}
               onMouseLeave={hideTip}
-              onFocus={(e) => showTip(e, conditionName, conditionDescriptions[conditionName], roundsHeld(combatant, conditionName, roundNumber))}
+              onFocus={(e) => explain(e, conditionName)}
               onBlur={hideTip}
               aria-label={`Remove ${conditionName}`}
               aria-describedby={tipName === conditionName ? tipId : undefined}
@@ -123,7 +126,7 @@ export const ConditionsEditor: React.FC<ConditionsEditorProps> = ({
           <span
             key={conditionName}
             className="conditionName"
-            onMouseEnter={(e) => showTip(e, conditionName, conditionDescriptions[conditionName], roundsHeld(combatant, conditionName, roundNumber))}
+            onMouseEnter={(e) => explain(e, conditionName)}
             onMouseLeave={hideTip}
             aria-describedby={tipName === conditionName ? tipId : undefined}
           >
