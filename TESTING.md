@@ -23,7 +23,7 @@ npm run fallow:changed       # fallow audit: only files changed since the base b
 
 ## Where the time goes
 
-jsdom startup is most of the run (about 20 s of environment time spread over workers). The slowest files are all integration renders: `turnShift` 1.8 s, `customConditions` 1.3 s, `allyTurnFlow` 1.1 s, `initiativeTable` 1.0 s. Prefer a pure helper test over a new jsdom render when the logic can be pulled out.
+jsdom startup is most of the run (about 20 s of environment time spread over workers). The slowest files are all integration renders: `turnShift` 1.8 s, `customConditions` 1.3 s, `allyTurnFlow` 1.1 s, `initiativeTable` 1.0 s. Prefer a pure helper test over a new jsdom render when the logic can be pulled out. The time limits are long (20 s a test, 5 s a `waitFor`) because a busy PC once timed `turnShift` out during a deploy; a test that hits one is stuck, not slow.
 
 ## Conventions
 

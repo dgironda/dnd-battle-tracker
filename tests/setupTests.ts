@@ -6,7 +6,10 @@ import { afterEach } from 'vitest';
 const inDom = typeof document !== 'undefined';
 if (inDom) {
   await import('@testing-library/jest-dom/vitest');
-  const { cleanup } = await import('@testing-library/react');
+  const { cleanup, configure } = await import('@testing-library/react');
+  /* A busy PC (a deploy builds and tests at once) can take longer than the
+     usual second to draw. It costs a passing test nothing. */
+  configure({ asyncUtilTimeout: 5_000 });
   afterEach(() => cleanup());
 }
 
