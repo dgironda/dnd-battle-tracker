@@ -36,10 +36,14 @@ export function planMonsterNames(
     names.add(`${baseName} 1`);
   }
 
+  // Once any of its kind has a number, a new one gets one too: the third
+  // Goblin is "Goblin 3", not a bare "Goblin" beside 1 and 2.
+  const alone = !plainNameTaken && !existing.some((n) => n !== baseName && baseMonsterName(n) === baseName);
+
   const newNames: string[] = [];
   let next = 1;
   for (let i = 0; i < howMany; i++) {
-    let candidate = howMany === 1 && !plainNameTaken ? baseName : `${baseName} ${next++}`;
+    let candidate = howMany === 1 && alone ? baseName : `${baseName} ${next++}`;
     while (names.has(candidate)) {
       candidate = `${baseName} ${next++}`;
     }

@@ -8,7 +8,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## Merged or ready, not live yet
 
-- 2026-12-30 · Functions that did the same job made one, and docs/HOW-IT-WORKS.md. `npm run fallow` passes again. Nothing should look different; no bridge bump.
+- 2026-12-30 · Functions that did the same job made one, and docs/HOW-IT-WORKS.md. `npm run fallow` passes again. Tested. One change to see: a third Goblin added alone is "Goblin 3", not "Goblin" (dmOS's adds too). No bridge bump.
 
 ## Open, by feature (all live)
 
