@@ -4,7 +4,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## Release
 
-- 1.0.2 (7dd35cd) is live since 2026-12-29, with all three apps at 1.0.2 and both rooms Workers. Everything merged before it went out: lines below that say "not deployed", "needs a deploy" or "needs a release" are done, and only what they call open still counts.
+- 1.0.3 (8c4189e) is live since 2026-12-30, with all three apps at 1.0.3 (the rooms Workers hadn't changed). Everything merged before it went out: lines below that say "not deployed", "needs a deploy" or "needs a release" are done, and only what they call open still counts.
 
 ## In flight
 
