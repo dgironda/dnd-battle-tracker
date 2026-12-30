@@ -82,49 +82,34 @@ export function appendEntry(log: readonly LogEntry[], entry: LogEntry): LogEntry
   return next.length > LOG_LIMIT ? next.slice(next.length - LOG_LIMIT) : next;
 }
 
+/** ", 22 to 10", or nothing when the entry doesn't say. */
+const swing = ({ from, to }: LogEntry) => (from !== undefined && to !== undefined ? `, ${from} to ${to}` : "");
+
+/* What each kind of entry says. */
+const SAID: Record<LogKind, (e: LogEntry) => string> = {
+  /* `detail` says what did it, when dmOS's jFight knows: "Longsword from Kessa". */
+  damage: (e) => `${e.who} took ${e.amount}${e.detail ? ` (${e.detail})` : ""}${swing(e)}`,
+  heal: (e) => `${e.who} healed ${e.amount}${swing(e)}`,
+  "temp-hp": (e) => (e.amount ? `${e.who} gained ${e.amount} temporary hit points` : `${e.who} lost their temporary hit points`),
+  "condition-on": (e) => `${e.who} is ${e.detail}`,
+  "condition-off": (e) => `${e.who} is no longer ${e.detail}`,
+  down: (e) => `${e.who} went down`,
+  revived: (e) => `${e.who} is back up`,
+  joined: (e) => `${e.who} joined the battle`,
+  left: (e) => `${e.who} left the battle`,
+  round: (e) => `Round ${e.round}`,
+  recharge: (e) => `${e.who} rolled ${e.amount} for ${e.detail}: ${(e.amount ?? 0) >= (e.from ?? 6) ? "recharged" : "not yet"}`,
+  undone: (e) => (e.detail ? `Undone: ${e.detail}` : "Undid the last change"),
+};
+
 /**
  * One line of prose.
  *
  * Written the way a DM would say it out loud, because the log is read aloud
- * as often as it is read: "Gerwin took 12, down to 10."
+ * as often as it is read: "Gerwin took 12, down to 10." An entry of a kind
+ * this version doesn't know is just the name.
  */
-export function describe(entry: LogEntry): string {
-  const { who, amount, from, to, detail } = entry;
-  const swing =
-    from !== undefined && to !== undefined ? `, ${from} to ${to}` : "";
-
-  switch (entry.kind) {
-    case "damage":
-      /* `detail` says what did it, when dmOS's jFight knows: "Longsword from Kessa". */
-      return `${who} took ${amount}${detail ? ` (${detail})` : ""}${swing}`;
-    case "heal":
-      return `${who} healed ${amount}${swing}`;
-    case "temp-hp":
-      return amount
-        ? `${who} gained ${amount} temporary hit points`
-        : `${who} lost their temporary hit points`;
-    case "condition-on":
-      return `${who} is ${detail}`;
-    case "condition-off":
-      return `${who} is no longer ${detail}`;
-    case "down":
-      return `${who} went down`;
-    case "revived":
-      return `${who} is back up`;
-    case "joined":
-      return `${who} joined the battle`;
-    case "left":
-      return `${who} left the battle`;
-    case "round":
-      return `Round ${entry.round}`;
-    case "recharge":
-      return `${who} rolled ${amount} for ${detail}: ${(amount ?? 0) >= (from ?? 6) ? "recharged" : "not yet"}`;
-    case "undone":
-      return detail ? `Undone: ${detail}` : "Undid the last change";
-    default:
-      return who;
-  }
-}
+export const describe = (entry: LogEntry): string => (Object.hasOwn(SAID, entry.kind) ? SAID[entry.kind](entry) : entry.who);
 
 /** hh:mm, in whatever the reader's locale says that looks like. */
 export function timeOf(entry: LogEntry): string {

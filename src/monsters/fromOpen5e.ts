@@ -11,13 +11,10 @@ import type { OpenBook } from './books';
 import { fromRecords } from './fromTable';
 import { modifierOf, numberIn, signed } from './numbers';
 import type { AddedMonster, Edition } from './shelf';
-
-type Fields = Record<string, unknown>;
-
-const isFields = (v: unknown): v is Fields => !!v && typeof v === 'object' && !Array.isArray(v);
+import { capital } from '../utils/words';
+import { isFields, type Fields } from '../utils/checks';
 
 const ABILITIES = ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'] as const;
-const capital = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 const abilityNamed = (short: string) => capital(ABILITIES.find((a) => a.startsWith(short.toLowerCase())) ?? short);
 
 /** Text, with the ways this data writes "nothing" taken as nothing. */

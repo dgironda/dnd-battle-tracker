@@ -7,6 +7,8 @@
  * refresh token never travel any further than this function.
  */
 
+import { json } from '../../../server/answers';
+
 import {
   countsAsSupporter,
   exchangeCode,
@@ -69,13 +71,3 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     signInCookies(token, new URL(request.url)),
   );
 };
-
-function json(body: unknown, status: number, cookies: string[] = []): Response {
-  const headers = new Headers({
-    "Content-Type": "application/json",
-    /* A session answer must never be held by a cache, ours or a proxy's. */
-    "Cache-Control": "no-store",
-  });
-  for (const cookie of cookies) headers.append("Set-Cookie", cookie);
-  return new Response(JSON.stringify(body), { status, headers });
-}

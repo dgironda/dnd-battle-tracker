@@ -1,3 +1,5 @@
+import { whenStored } from './storedElsewhere';
+
 import { useSyncExternalStore } from "react";
 import { conditionOptions } from "../constants/Conditions";
 import { cleanConditionName } from "./customConditions";
@@ -89,13 +91,7 @@ function readActive(): ConditionRules | null {
 
 /* dmOS writes through the bridge, in another frame: that reaches an open
    tracker as a storage event. */
-function subscribe(listener: () => void) {
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === null || e.key === STORAGE_KEYS.conditionRules) listener();
-  };
-  window.addEventListener("storage", onStorage);
-  return () => window.removeEventListener("storage", onStorage);
-}
+const subscribe = (listener: () => void) => whenStored(STORAGE_KEYS.conditionRules, listener);
 
 /** The active campaign's conditions, or null to use what we ship. */
 export function useConditionRules(): ConditionRules | null {

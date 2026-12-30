@@ -9,11 +9,11 @@ import { booksFor, MONSTER_BOOKS, OPEN_BOOKS, type MonsterBook, type OpenBook } 
 import { comesWith } from '../../monsters/bestiary';
 import { fileFrom, monstersIn, monstersOf } from '../../monsters/fromFile';
 import { changeShelf, onShelfChange, shelfNotes, shelfVersion, type Edition, type ShelfNote } from '../../monsters/shelf';
+import { howMany } from '../../utils/words';
 
 const EDITIONS: Edition[] = ['2014', '2024'];
 type Ticks = Record<Edition, ReadonlySet<string>>;
 
-const counted = (n: number, thing: string) => `${n.toLocaleString()} ${thing}${n === 1 ? '' : 's'}`;
 /** By name, so a series is together: OPEN_BOOKS itself goes by age. */
 const WHOLE_BOOKS = [...OPEN_BOOKS].sort((a, b) => a.name.localeCompare(b.name));
 const isBook = (note: ShelfNote) => booksFor(note.edition).some((b) => b.id === note.id);
@@ -96,7 +96,7 @@ function BookList({ title, children, books, on, disabled, onTick }: BookListProp
               {book.name}
               {'publisher' in book && <small className="moreBy"> {book.publisher}</small>}
             </span>
-            <small>{counted(book.count, 'monster')}</small>
+            <small>{howMany(book.count, 'monster')}</small>
           </label>
         ))}
       </div>
@@ -113,8 +113,8 @@ function OwnFiles({ edition, job }: { edition: Edition; job: Job }) {
     job.run('Reading it…', async () => {
       const { added, skipped } = await monstersIn(await file(), edition);
       await changeShelf([added], []);
-      const passed = skipped ? ` ${counted(skipped, 'entry').replace('entrys', 'entries')} had no name or hit points, so ${skipped === 1 ? "it's" : "they're"} left out.` : '';
-      return `${counted(added.monsters.length, 'monster')} from ${added.name}, ready to search for.${passed}`;
+      const passed = skipped ? ` ${howMany(skipped, 'entry', 'entries')} had no name or hit points, so ${skipped === 1 ? "it's" : "they're"} left out.` : '';
+      return `${howMany(added.monsters.length, 'monster')} from ${added.name}, ready to search for.${passed}`;
     });
 
   const fetchLink = async (e: FormEvent) => {
@@ -134,7 +134,7 @@ function OwnFiles({ edition, job }: { edition: Edition; job: Job }) {
           {files.map((f) => (
             <li key={f.id}>
               <span>
-                {f.name} <small>{counted(f.count, 'monster')}</small>
+                {f.name} <small>{howMany(f.count, 'monster')}</small>
               </span>
               <button
                 type="button"
@@ -232,7 +232,7 @@ export default function MoreMonsters({ edition: opensOn, onClose }: { edition: E
         ))}
       </div>
       <p className="moreOurs">
-        {ours === null ? 'Counting the monsters you have…' : `BattleTracker comes with the ${counted(ours, 'monster')} of the ${edition} SRD, the free rules. Add the rest here. Monsters already in your lists and battles stay.`}
+        {ours === null ? 'Counting the monsters you have…' : `BattleTracker comes with the ${howMany(ours, 'monster')} of the ${edition} SRD, the free rules. Add the rest here. Monsters already in your lists and battles stay.`}
       </p>
       <BookList title="Whole books" books={WHOLE_BOOKS} on={on[edition]} disabled={job.busy} onTick={tick}>
         Every monster, with its full stat block. Their publishers gave them an open license, and Open5e keeps them on GitHub.

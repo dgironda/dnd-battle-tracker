@@ -8,11 +8,12 @@ import type { StatBlock, StatEntry } from '../utils/statBlocks';
 import { lookupLink, readLookup, statBlockLink } from '../utils/links';
 import { entryOf, listed, numberIn, ratingIn, ratingNumber, rowOf, type Abilities } from './numbers';
 import type { AddedMonster, Edition } from './shelf';
+import { capital } from '../utils/words';
+import { isFields } from '../utils/checks';
 
 /** A record with its field names in lower case and bare: "Hit Points" is "hitpoints". */
 type Fields = Map<string, unknown>;
 
-const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const fieldsOf = (record: Record<string, unknown>): Fields =>
   new Map(Object.entries(record).map(([key, value]) => [key.toLowerCase().replace(/[^a-z]/g, ''), value]));
 
@@ -48,7 +49,7 @@ function wordsOf(value: unknown, between = ', '): string {
   if (typeof value === 'string') return plain(value);
   if (typeof value === 'number') return String(value);
   if (Array.isArray(value)) return value.map((v) => wordsOf(v, between)).filter(Boolean).join(between);
-  return isRecord(value) ? partsOf(value).map((v) => wordsOf(v, between)).filter(Boolean).join('. ') : '';
+  return isFields(value) ? partsOf(value).map((v) => wordsOf(v, between)).filter(Boolean).join('. ') : '';
 }
 
 /** A structured entry's name, and whatever it has to say. */
@@ -59,10 +60,10 @@ const partsOf = (entry: Record<string, unknown>): unknown[] => [
 
 /** "walk 30 ft., fly 60 ft.", from words, or from a number under each way of moving. */
 function speedOf(value: unknown): string {
-  if (!isRecord(value)) return wordsOf(value);
+  if (!isFields(value)) return wordsOf(value);
   return Object.entries(value)
     .flatMap(([way, far]) => {
-      const feet = isRecord(far) ? `${numberIn(far.number) ?? 0} ft. ${wordsOf(far.condition)}` : typeof far === 'number' ? `${far} ft.` : wordsOf(far);
+      const feet = isFields(far) ? `${numberIn(far.number) ?? 0} ft. ${wordsOf(far.condition)}` : typeof far === 'number' ? `${far} ft.` : wordsOf(far);
       return feet ? [`${way === 'walk' ? '' : `${way} `}${feet}`.trim()] : [];
     })
     .join(', ');
@@ -70,10 +71,10 @@ function speedOf(value: unknown): string {
 
 /** "Dex +5, Con +2", from words, or from a bonus under each name. */
 function bonusesOf(value: unknown): string {
-  if (!isRecord(value)) return wordsOf(value);
+  if (!isFields(value)) return wordsOf(value);
   return Object.entries(value)
     .filter(([, bonus]) => numberIn(bonus) !== undefined)
-    .map(([name, bonus]) => `${name.charAt(0).toUpperCase()}${name.slice(1)} ${numberIn(bonus)! < 0 ? '' : '+'}${numberIn(bonus)}`)
+    .map(([name, bonus]) => `${capital(name)} ${numberIn(bonus)! < 0 ? '' : '+'}${numberIn(bonus)}`)
     .join(', ');
 }
 
@@ -81,7 +82,7 @@ function bonusesOf(value: unknown): string {
 function typesOf(value: unknown): string[] | undefined {
   if (!Array.isArray(value)) return listed(wordsOf(value));
   const lines = value.flatMap((v) => {
-    if (!isRecord(v)) return listed(wordsOf(v)) ?? [];
+    if (!isFields(v)) return listed(wordsOf(v)) ?? [];
     const inner = v.resist ?? v.immune ?? v.vulnerable ?? v.conditionImmune ?? v.name;
     return [`${wordsOf(inner)} ${wordsOf(v.note)}`.trim()];
   });
@@ -91,7 +92,7 @@ function typesOf(value: unknown): string[] | undefined {
 /** Traits or actions: each with a name and what it does. */
 function entriesOf(value: unknown): StatEntry[] | undefined {
   if (!Array.isArray(value)) return undefined;
-  const found = value.filter(isRecord).flatMap((e) => {
+  const found = value.filter(isFields).flatMap((e) => {
     const name = wordsOf(e.name);
     const words = wordsOf(e.desc ?? e.description ?? e.entries ?? e.text, ' ');
     return name && words ? [entryOf(name, words)] : [];
@@ -111,7 +112,7 @@ const spelled = (value: unknown, letters: Record<string, string>) =>
 /** The number in a value however it's wrapped: 15, "15 (chain mail)", [15], [{ value: 15 }], { average: 7 }. */
 function deepNumber(value: unknown): number | undefined {
   const first: unknown = Array.isArray(value) ? value[0] : value;
-  if (!isRecord(first)) return numberIn(first);
+  if (!isFields(first)) return numberIn(first);
   const inside = fieldsOf(first);
   return numberIn(pick(inside, 'average', 'value', 'ac', 'hp', 'number', 'cr', 'max'));
 }
@@ -123,7 +124,7 @@ const ABILITIES: [keyof Abilities, string][] = [
 
 function abilitiesOf(fields: Fields): Partial<Abilities> {
   const nested = pick(fields, 'abilities', 'abilityscores', 'stats', 'scores');
-  const inside = isRecord(nested) ? fieldsOf(nested) : fields;
+  const inside = isFields(nested) ? fieldsOf(nested) : fields;
   return Object.fromEntries(
     ABILITIES.flatMap(([short, long]) => {
       const score = deepNumber(pick(inside, short, long) ?? pick(fields, short, long));
@@ -134,19 +135,19 @@ function abilitiesOf(fields: Fields): Partial<Abilities> {
 
 function ratingOf(fields: Fields): string | undefined {
   const value = pick(fields, 'cr', 'challengerating', 'challenge');
-  return ratingIn(isRecord(value) ? (value.cr ?? value.rating) : value);
+  return ratingIn(isFields(value) ? (value.cr ?? value.rating) : value);
 }
 
 function passiveOf(fields: Fields): number | undefined {
   const senses = pick(fields, 'senses');
-  const nested = isRecord(senses) ? pick(fieldsOf(senses), 'passiveperception') : wordsOf(senses).match(/passive perception (\d+)/i)?.[1];
+  const nested = isFields(senses) ? pick(fieldsOf(senses), 'passiveperception') : wordsOf(senses).match(/passive perception (\d+)/i)?.[1];
   return numberIn(pick(fields, 'pp', 'passive', 'passiveperception') ?? nested);
 }
 
 /** Its senses in words, with its passive Perception last. */
 function sensesOf(fields: Fields, passive: number): string {
   const senses = pick(fields, 'senses');
-  const seen = isRecord(senses) ? '' : wordsOf(senses).replace(/,?\s*passive perception \d+/i, '');
+  const seen = isFields(senses) ? '' : wordsOf(senses).replace(/,?\s*passive perception \d+/i, '');
   return [seen, `passive Perception ${passive}`].filter(Boolean).join(', ');
 }
 
@@ -225,7 +226,7 @@ export interface ReadFile {
 }
 
 export function fromRecords(records: unknown[], edition: Edition, file: string): ReadFile {
-  const monsters = records.map((r) => (isRecord(r) ? monsterFrom(r, edition, file) : null));
+  const monsters = records.map((r) => (isFields(r) ? monsterFrom(r, edition, file) : null));
   const found = monsters.filter((m) => m !== null);
   return { monsters: found, skipped: monsters.length - found.length };
 }
@@ -233,8 +234,8 @@ export function fromRecords(records: unknown[], edition: Edition, file: string):
 /** The records in some JSON: a list, the lists inside one ("monster", "results"…), or a single monster. */
 export function recordsIn(json: unknown): unknown[] {
   if (Array.isArray(json)) return json;
-  if (!isRecord(json)) return [];
-  const lists = Object.values(json).filter((v): v is unknown[] => Array.isArray(v) && v.some((r) => isRecord(r) && 'name' in r));
+  if (!isFields(json)) return [];
+  const lists = Object.values(json).filter((v): v is unknown[] => Array.isArray(v) && v.some((r) => isFields(r) && 'name' in r));
   const { name } = json;
   return typeof name === 'string' && fieldsOf(json).size > 4 ? [json] : lists.flat();
 }

@@ -1,11 +1,11 @@
 import {
-  useEffect,
   useMemo,
   useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
+import { useEscape } from "../../hooks/useEscape";
 import InitIcon from "../../assets/draftsvgs_v2/icon_init.svg";
 import { baseMonsterName } from "../../utils/monsterNaming";
 import { formatModifier, parseInitiative, rollInitiative } from "../../utils/initiative";
@@ -61,17 +61,7 @@ export function InitiativeTable({ groups, onSubmit, onCancel }: InitiativeTableP
   /* Escape backs out of starting the battle, as it does from the single
      prompt. A click outside does not: here it would throw away a whole
      table of totals. */
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        e.stopPropagation();
-        onCancel();
-      }
-    };
-    window.addEventListener("keydown", onKey, true);
-    return () => window.removeEventListener("keydown", onKey, true);
-  }, [onCancel]);
+  useEscape(onCancel);
 
   const raw = (id: string) => values[id] ?? "";
   const isBlank = (id: string) => parseInitiative(raw(id)) === null;

@@ -83,6 +83,10 @@ function getSettings(): Settings {
   }
 }
 
+/* Stored outside the state updater that calls this (see the note in Utils.tsx):
+   StrictMode runs updaters twice, so side effects don't belong in one. */
+const keepSoon = (settings: Settings) => queueMicrotask(() => writeKey(STORAGE_KEYS.settings, JSON.stringify(settings)));
+
 export const GlobalProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [settings, setSettings] = useState<Settings>(getSettings);
 
@@ -118,9 +122,7 @@ export const GlobalProvider: React.FC<{ children: ReactNode }> = ({ children }) 
   const updateSetting = useCallback(<K extends keyof Settings>(key: K, value: Settings[K]) => {
     setSettings((prevSettings: Settings) => {
       const newSettings = { ...prevSettings, [key]: value };
-      // Persist outside the updater — see the note in Utils.tsx; StrictMode
-      // runs updaters twice, so side effects don't belong in one.
-      queueMicrotask(() => writeKey(STORAGE_KEYS.settings, JSON.stringify(newSettings)));
+      keepSoon(newSettings);
       if (DEVMODE) console.log(`Setting ${String(key)} updated:`, value);
       return newSettings;
     });
@@ -132,7 +134,7 @@ export const GlobalProvider: React.FC<{ children: ReactNode }> = ({ children }) 
         ...prev,
         version: prev.version === 'twentyFourteen' ? 'twentyTwentyFour' : 'twentyFourteen',
       };
-      queueMicrotask(() => writeKey(STORAGE_KEYS.settings, JSON.stringify(newSettings)));
+      keepSoon(newSettings);
       return newSettings;
     });
   }, []);

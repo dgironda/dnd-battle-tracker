@@ -13,6 +13,13 @@ let buildTour: ((driver: typeof DriverFactory) => TourDriver) | null = null;
 let driverObj: TourDriver | null = null
 let tourCompletedNormally = false;
 
+/** Put a fresh copy in place of each element the tour has marked, so its clicks no longer move the tour on. */
+function dropTourClicks(): void {
+  document.querySelectorAll('[data-driver-element]').forEach((marked) => {
+    marked.parentNode?.replaceChild(marked.cloneNode(true), marked);
+  });
+}
+
 export function Tour() {
 
 const { updateSetting } = useGlobalContext();
@@ -119,11 +126,7 @@ useEffect(() => {
         description: 'Click here to close the Monster Manager and return to BattleTracker.',
         onNextClick: () => {
           instance.moveTo(6);
-          const buttons = document.querySelectorAll('[data-driver-element]');
-  buttons.forEach(button => {
-    const newButton = button.cloneNode(true);
-    button.parentNode?.replaceChild(newButton, button);
-  });
+          dropTourClicks();
         },
         onPrevClick: () => {
           instance.moveTo(4);
@@ -140,11 +143,7 @@ useEffect(() => {
         description: 'If everything is ready to go, press here to Start Battle.',
         onNextClick: () => {
           instance.moveTo(7);
-          const buttons = document.querySelectorAll('[data-driver-element]');
-  buttons.forEach(button => {
-    const newButton = button.cloneNode(true);
-    button.parentNode?.replaceChild(newButton, button);
-  });
+          dropTourClicks();
         },
         onPrevClick: () => {
             const element = document.getElementById("monsterManagerButton");
@@ -152,11 +151,7 @@ useEffect(() => {
                 element.click()}
           setTimeout(() => {
             instance.moveTo(5)
-        const buttons = document.querySelectorAll('[data-driver-element]');
-  buttons.forEach(button => {
-    const newButton = button.cloneNode(true);
-    button.parentNode?.replaceChild(newButton, button);
-  });}, 50);
+        dropTourClicks();}, 50);
         },
         showButtons: ['previous', 'close'],
       },
@@ -257,11 +252,7 @@ useEffect(() => {
   }
 },
 onDestroyed: () => {
-  const buttons = document.querySelectorAll('[data-driver-element]');
-  buttons.forEach(button => {
-    const newButton = button.cloneNode(true);
-    button.parentNode?.replaceChild(newButton, button);
-  });
+  dropTourClicks();
   
   if (tourCompletedNormally) {
     updateSetting('tourReady', false)
@@ -292,11 +283,7 @@ export async function startTour() {
   driverObj ??= buildTour(driver);
 
   driverObj.destroy();
-  const buttons = document.querySelectorAll('[data-driver-element]');
-  buttons.forEach(button => {
-    const newButton = button.cloneNode(true);
-    button.parentNode?.replaceChild(newButton, button);
-  });
+  dropTourClicks();
   driverObj.refresh();
   driverObj.drive();
 }

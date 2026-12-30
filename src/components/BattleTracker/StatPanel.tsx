@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode, type FocusEvent, type MouseEvent } from 'react';
 import { useStatPanel } from './useStatPanel';
 import type { Combatant } from '../../types/index';
 import { EditableCell } from '../../utils/Utils';
@@ -112,6 +112,8 @@ export function StatConditions({
     settings.version === 'twentyFourteen' ? conditionDescriptionsTwentyFourteen : conditionDescriptionsTwentyTwentyFour,
   );
   const held = (name: string) => (holder ? roundsHeld(holder, name, roundNumber) : null);
+  /** Show what a condition does, and how long it's been on. */
+  const explain = (e: MouseEvent | FocusEvent, name: string) => showTip(e, name, descriptions[name], held(name));
 
   return (
     <div className={className}>
@@ -122,9 +124,9 @@ export function StatConditions({
             key={conditionName}
             className='conditionName'
             tabIndex={0}
-            onMouseEnter={(e) => showTip(e, conditionName, descriptions[conditionName], held(conditionName))}
+            onMouseEnter={(e) => explain(e, conditionName)}
             onMouseLeave={hideTip}
-            onFocus={(e) => showTip(e, conditionName, descriptions[conditionName], held(conditionName))}
+            onFocus={(e) => explain(e, conditionName)}
             onBlur={hideTip}
             aria-describedby={tipName === conditionName ? tipId : undefined}
           >

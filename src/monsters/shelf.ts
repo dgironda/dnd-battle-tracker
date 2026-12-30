@@ -11,6 +11,7 @@
 import type { StatBlock } from '../utils/statBlocks';
 import type { Monster } from '../types/index';
 import { booksFor } from './books';
+import { whenStored } from '../utils/storedElsewhere';
 
 export type Edition = '2014' | '2024';
 
@@ -93,11 +94,7 @@ function changed(): void {
   listeners.forEach((hear) => hear());
 }
 
-if (typeof window !== 'undefined') {
-  window.addEventListener('storage', (e) => {
-    if (e.key === SHELF_KEY || e.key === null) changed();
-  });
-}
+if (typeof window !== 'undefined') whenStored(SHELF_KEY, changed);
 
 /** Hear whenever monsters are added or taken away, here or in another tab. */
 export function onShelfChange(hear: () => void): () => void {

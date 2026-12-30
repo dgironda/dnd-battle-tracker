@@ -34,20 +34,27 @@ const TRY_AGAIN_AFTER = [300, 1000, 3000];
 /** How long (ms) a host has to start answering before it counts as a refusal. The file itself may take longer. */
 const ANSWER_WITHIN = 6000;
 
-/** What a host answered, or null when it's busy, out of reach or silent: worth asking again. A file that isn't there is an answer. */
-async function answerFrom(url: string): Promise<{ status: number; text: string | null } | null> {
+/** What a host answered: the file's text, or null with its status when it refused, 0 when it's out of reach or silent. */
+async function answerFrom(url: string): Promise<{ status: number; text: string | null }> {
   const slow = new AbortController();
   const timer = setTimeout(() => slow.abort(), ANSWER_WITHIN);
   try {
     const response = await fetch(url, { signal: slow.signal }).finally(() => clearTimeout(timer));
     return { status: response.status, text: response.ok ? await response.text() : null };
   } catch {
-    return null;
+    return { status: 0, text: null };
   }
 }
 
 /** The same file, at the same commit, from jsDelivr: a free service that hands out copies of what's on GitHub. */
 const copyOf = (url: string) => url.replace(/^https:\/\/raw\.githubusercontent\.com\/([^/]+\/[^/]+)\//, 'https://cdn.jsdelivr.net/gh/$1@');
+
+/** One go at a file on GitHub, then at jsDelivr's copy where that's allowed: its text, or what GitHub answered instead. */
+async function oneGo(url: string, copy: boolean): Promise<{ status: number; text: string | null }> {
+  const { status, text } = await answerFrom(url);
+  if (status === 404) throw new Error("There's no file at that link.");
+  return { status, text: text ?? (copy ? (await answerFrom(copyOf(url))).text : null) };
+}
 
 /**
  * A file on GitHub. When it's busy GitHub refuses files, sometimes for minutes, so a refused one is asked for again
@@ -55,19 +62,17 @@ const copyOf = (url: string) => url.replace(/^https:\/\/raw\.githubusercontent\.
  * which is nobody else's business and could be an old copy there.
  */
 async function fetched(url: string, { copy = false } = {}): Promise<string> {
-  let status: number | undefined;
+  let status = 0;
   for (const wait of [0, ...TRY_AGAIN_AFTER]) {
     if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
-    const github = await answerFrom(url);
-    if (github?.text != null) return github.text;
-    if (github?.status === 404) throw new Error("There's no file at that link.");
-    status = github?.status;
-    const copied = copy ? await answerFrom(copyOf(url)) : null;
-    if (copied?.text != null) return copied.text;
+    const got = await oneGo(url, copy);
+    if (got.text !== null) return got.text;
+    status = got.status;
     if (!navigator.onLine) break;
   }
-  if (!status) throw new Error("GitHub couldn't be reached. Check your connection and try again.");
-  throw new Error(`GitHub wouldn't give the file just now (${status}). Try again in a minute.`);
+  throw new Error(
+    status ? `GitHub wouldn't give the file just now (${status}). Try again in a minute.` : "GitHub couldn't be reached. Check your connection and try again.",
+  );
 }
 
 /** The file a link leads to. */

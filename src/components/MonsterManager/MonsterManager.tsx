@@ -3,7 +3,7 @@ import { useMonsters } from "../../hooks/useMonsters";
 import { Monster } from "../../types/Monster";
 import { createUpdateMonster, createDeleteMonster, EditableCell } from "../../utils/Utils";
 import { rankByName } from "../../utils/searchRank";
-import { planMonsterNames } from "../../utils/monsterNaming";
+import { planMonsterNames, renumbered } from "../../utils/monsterNaming";
 import { useGlobalContext } from "../../hooks/optionsContext";
 import { useCombat } from "../BattleTracker/CombatContext";
 import Icon from "../Icon";
@@ -26,6 +26,8 @@ interface MonsterManagerProps {
 
 /** Adding more than this at once is a typo, not an encounter. */
 const MAX_DUPLICATES = 50;
+/** How many to add, from what's typed. Without an upper bound a stray "999999" locked the tab in the name-uniquing loop. */
+const countFrom = (typed: string) => Math.min(Math.max(parseInt(typed, 10) || 1, 1), MAX_DUPLICATES);
 /** Rendering every match of "a" meant ~1000 list items on one keystroke. */
 const MAX_SUGGESTIONS = 20;
 
@@ -47,6 +49,22 @@ function useBestiary(edition: Edition): MonsterRow[] {
   return monsters;
 }
 
+/** The window that adds books and files: up by itself the first time, then from the manager or by dmOS asking. */
+function useMoreMonsters(): [shown: boolean, open: () => void, close: () => void] {
+  const [shown, setShown] = useState(neverAsked);
+  const open = useCallback(() => setShown(true), []);
+  const close = useCallback(() => {
+    haveAsked();
+    setShown(false);
+  }, []);
+  useAsked(
+    useCallback(() => {
+      if (takeAsk()) setShown(true);
+    }, []),
+  );
+  return [shown, open, close];
+}
+
 /** The way to the window that adds monsters, and a word when what's typed (`missing`) isn't one yet. */
 function MoreAsk({ missing, onOpen }: { missing: boolean; onOpen: () => void }) {
   return (
@@ -60,80 +78,56 @@ function MoreAsk({ missing, onOpen }: { missing: boolean; onOpen: () => void }) 
 }
 
 /** Whether something is typed that no monster is called, and that wasn't picked from the list. */
-const isMissing = (typed: Omit<Monster, "id">, all: MonsterRow[]) =>
+const isMissing = (typed: NewMonster, all: MonsterRow[]) =>
   typed.name.trim().length > 2 && typed.maxHp === 0 && all.length > 0 && rankByName(all, typed.name, (m) => m.name, 1).length === 0;
 
-const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
-  const { monsters, setMonsters } = useMonsters();
-  const { settings } = useGlobalContext();
-  const { addMonsterToCombat, combatants } = useCombat();
-  /* The same test the tracker itself uses for "a battle is running" —
-     combatants exist (battleStage in BattleTracker). Before that there is no
-     fight to join, and a live "Join the Fray" button said otherwise. */
-  const battleRunning = combatants.length > 0;
+/** The suggestion the arrow keys light next, round and round; up from none is the last. */
+const nextLit = (lit: number, step: 1 | -1, count: number): number => (lit < 0 && step < 0 ? count - 1 : (lit + step + count) % count);
 
-  /* "Copy to campaign…", open on one monster: right-click its row or press
-     its copy button. Offered only when there is another campaign to copy to. */
-  const [copyMenu, setCopyMenu] = useState<{ monster: Monster; at: { x: number; y: number } } | null>(null);
-  const canCopy = useMemo(() => otherCampaigns().length > 0, []);
+/** A monster put out of the players' sight, or back in it: Invisible goes on and off with it. */
+const hiddenOrShown = (m: Monster): Monster => ({
+  ...m,
+  hidden: !m.hidden,
+  conditions: m.hidden ? m.conditions.filter((c) => c !== "Invisible") : [...new Set([...m.conditions, "Invisible"])],
+});
 
-  const edition: Edition = settings.version === "twentyTwentyFour" ? "2024" : "2014";
-  const monstersData = useBestiary(edition);
-  /* The window that adds books and files: by itself the first time, then from
-     here or by dmOS asking. */
-  const [showMore, setShowMore] = useState(neverAsked);
-  useAsked(
-    useCallback(() => {
-      if (takeAsk()) setShowMore(true);
-    }, []),
-  );
+type NewMonster = Omit<Monster, "id">;
 
-  const closeMore = useCallback(() => {
-    haveAsked();
-    setShowMore(false);
-  }, []);
+const BLANK_MONSTER: NewMonster = {
+  name: "",
+  link: "",
+  hp: 0,
+  currHp: 0,
+  maxHp: 0,
+  ac: 0,
+  str: 10,
+  dex: 10,
+  con: 10,
+  int: 10,
+  wis: 10,
+  cha: 10,
+  pp: 10,
+  init: 0,
+  hidden: false,
+  // Monsters join a battle from the Monster Manager, so a freshly added one
+  // is ready by default. It used to default to false, which is why newly
+  // added monsters silently sat out the next battle.
+  present: true,
+  conditions: [],
+};
 
-  const blankMonster = useMemo<Omit<Monster, "id">>(
-    () => ({
-      name: "",
-      link: "",
-      hp: 0,
-      currHp: 0,
-      maxHp: 0,
-      ac: 0,
-      str: 10,
-      dex: 10,
-      con: 10,
-      int: 10,
-      wis: 10,
-      cha: 10,
-      pp: 10,
-      init: 0,
-      hidden: false,
-      // Monsters join a battle from the Monster Manager, so a freshly added one
-      // is ready by default. It used to default to false, which is why newly
-      // added monsters silently sat out the next battle.
-      present: true,
-      conditions: [],
-    }),
-    []
-  );
-
-  const [newMonster, setNewMonster] = useState<Omit<Monster, "id">>(blankMonster);
-  const [duplicateCount, setDuplicateCount] = useState(1);
+/** The name box and the list under it: what's typed, what it could be, and which one the arrow keys have lit. */
+function useMonsterSearch(monstersData: MonsterRow[]) {
+  const [newMonster, setNewMonster] = useState<NewMonster>(BLANK_MONSTER);
   const [filteredSuggestions, setFilteredSuggestions] = useState<string[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   /* The suggestion lit by the arrow keys (or the pointer), -1 for none. Enter
      adds that one. Before, Down did nothing and Enter added whatever had been
      typed ("Gobl") as a made-up monster with 0 HP and 0 AC. */
   const [highlighted, setHighlighted] = useState(-1);
-  const [editingField, setEditingField] = useState<string | null>(null);
-
-  const handleDuplicateCountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const parsed = parseInt(e.target.value, 10);
-    // Clamped: the old version had no upper bound, so a stray "999999" locked
-    // the tab in the name-uniquing loop.
-    setDuplicateCount(Number.isFinite(parsed) ? Math.min(Math.max(parsed, 1), MAX_DUPLICATES) : 1);
+  const closeSuggestions = () => {
+    setShowSuggestions(false);
+    setHighlighted(-1);
   };
 
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -161,20 +155,121 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
     setHighlighted(-1);
   };
 
+  /** The bestiary monster a typed name is, whatever its capitals. */
+  const inBestiaryAs = (typed: string) => monstersData.find((m) => m.name.toLowerCase() === typed.trim().toLowerCase());
+
   /** The bestiary monster called `name`, ready to add; null when there is none. */
-  const fromBestiary = (name: string): Omit<Monster, "id"> | null => {
+  const fromBestiary = (name: string | undefined): NewMonster | null => {
     const selected = monstersData.find((m) => m.name === name);
-    return selected ? { ...blankMonster, ...selected, currHp: selected.hp, maxHp: selected.hp } : null;
+    return selected ? { ...BLANK_MONSTER, ...selected, currHp: selected.hp, maxHp: selected.hp } : null;
   };
 
   const handleSelectSuggestion = (name: string) => {
     const picked = fromBestiary(name);
     if (picked) setNewMonster(picked);
-    setShowSuggestions(false);
-    setHighlighted(-1);
+    closeSuggestions();
   };
 
-  const addMonsters = (count: number, monster: Omit<Monster, "id"> = newMonster) => {
+  /* What Enter adds: the lit suggestion; else, when the name typed is a
+     bestiary monster's own (any case) and wasn't picked from the list, that
+     monster with its stats; else the name as it stands (a made-up monster,
+     or one already picked). */
+  const monsterForEnter = (): NewMonster => {
+    const lit = showSuggestions ? filteredSuggestions[highlighted] : undefined;
+    const typed = newMonster.maxHp > 0 ? undefined : inBestiaryAs(newMonster.name)?.name;
+    return fromBestiary(lit ?? typed) ?? newMonster;
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>, onEnter: (monster: NewMonster) => void) => {
+    const count = filteredSuggestions.length;
+    if ((event.key === "ArrowDown" || event.key === "ArrowUp") && count > 0) {
+      event.preventDefault();
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      setShowSuggestions(true);
+      setHighlighted((h) => nextLit(h, step, count));
+    } else if (event.key === "Escape" && showSuggestions) {
+      // Closes the list only; a second Esc is for whatever holds the manager.
+      event.preventDefault();
+      event.stopPropagation();
+      closeSuggestions();
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      onEnter(monsterForEnter());
+    }
+  };
+
+  const reset = () => {
+    setNewMonster(BLANK_MONSTER);
+    setFilteredSuggestions([]);
+    closeSuggestions();
+  };
+
+  return { newMonster, filteredSuggestions, showSuggestions, highlighted, setHighlighted, handleNameChange, handleSelectSuggestion, handleKeyDown, reset };
+}
+
+/** The name box, with the monsters it could mean listed under it. */
+function NameBox({ search, onEnter }: { search: ReturnType<typeof useMonsterSearch>; onEnter: (monster: NewMonster) => void }) {
+  const { newMonster, filteredSuggestions, showSuggestions, highlighted } = search;
+  return (
+    <div className="nameInputWrapper">
+      <input
+        id="monsterNameInput"
+        type="text"
+        placeholder="Search"
+        value={newMonster.name}
+        onKeyDown={(e) => search.handleKeyDown(e, onEnter)}
+        onChange={search.handleNameChange}
+        autoComplete="off"
+        role="combobox"
+        aria-expanded={showSuggestions}
+        aria-controls="monsterSuggestions"
+        aria-autocomplete="list"
+        aria-activedescendant={showSuggestions && highlighted >= 0 ? `monsterSuggestion-${highlighted}` : undefined}
+      />
+      {showSuggestions && (
+        <ul className="suggestion-list" id="monsterSuggestions" role="listbox">
+          {filteredSuggestions.map((s, i) => (
+            <li
+              key={s}
+              id={`monsterSuggestion-${i}`}
+              role="option"
+              aria-selected={i === highlighted}
+              onClick={() => search.handleSelectSuggestion(s)}
+              onMouseEnter={() => search.setHighlighted(i)}
+              className={i === highlighted ? "filteredSuggestions isHighlighted" : "filteredSuggestions"}
+            >
+              {s}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
+  const { monsters, setMonsters } = useMonsters();
+  const { settings } = useGlobalContext();
+  const { addMonsterToCombat, combatants } = useCombat();
+  /* The same test the tracker itself uses for "a battle is running" —
+     combatants exist (battleStage in BattleTracker). Before that there is no
+     fight to join, and a live "Join the Fray" button said otherwise. */
+  const battleRunning = combatants.length > 0;
+
+  /* "Copy to campaign…", open on one monster: right-click its row or press
+     its copy button. Offered only when there is another campaign to copy to. */
+  const [copyMenu, setCopyMenu] = useState<{ monster: Monster; at: { x: number; y: number } } | null>(null);
+  const canCopy = useMemo(() => otherCampaigns().length > 0, []);
+
+  const edition: Edition = settings.version === "twentyTwentyFour" ? "2024" : "2014";
+  const monstersData = useBestiary(edition);
+  const [showMore, openMore, closeMore] = useMoreMonsters();
+
+  const search = useMonsterSearch(monstersData);
+  const [duplicateCount, setDuplicateCount] = useState(1);
+  const [editingField, setEditingField] = useState<string | null>(null);
+
+  const addMonsters = (count: number, monster: NewMonster = search.newMonster) => {
     const baseName = monster.name.trim();
     if (!baseName) return;
 
@@ -190,71 +285,15 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
       name,
     }));
 
-    setMonsters((prev) => [
-      ...prev.map((m) =>
-        plan.renameFrom !== null && m.name === plan.renameFrom
-          ? { ...m, name: plan.renameTo as string }
-          : m,
-      ),
-      ...newMonsters,
-    ]);
-    setNewMonster(blankMonster);
-    setFilteredSuggestions([]);
-    setShowSuggestions(false);
-    setHighlighted(-1);
+    setMonsters((prev) => [...renumbered(prev, plan), ...newMonsters]);
+    search.reset();
     setDuplicateCount(1);
   };
 
-  const toggleHidden = (id: string) => {
-    setMonsters(
-      monsters.map((m) =>
-        m.id === id
-          ? {
-              ...m,
-              hidden: !m.hidden,
-              conditions: m.hidden
-                ? m.conditions.filter((c) => c !== "Invisible")
-                : [...new Set([...m.conditions, "Invisible"])],
-            }
-          : m
-      )
-    );
-  };
+  const toggleHidden = (id: string) => setMonsters(monsters.map((m) => (m.id === id ? hiddenOrShown(m) : m)));
 
   const updateMonster = createUpdateMonster(setMonsters);
   const deleteMonster = createDeleteMonster(monsters, setMonsters);
-
-  /* What Enter adds: the lit suggestion; else, when the name typed is a
-     bestiary monster's own (any case) and wasn't picked from the list, that
-     monster with its stats; else the name as it stands (a made-up monster,
-     or one already picked). */
-  const monsterForEnter = (): Omit<Monster, "id"> => {
-    const lit = showSuggestions ? filteredSuggestions[highlighted] : undefined;
-    if (lit) return fromBestiary(lit) ?? newMonster;
-    if (newMonster.maxHp > 0) return newMonster;
-    const typed = newMonster.name.trim().toLowerCase();
-    const exact = monstersData.find((m) => m.name.toLowerCase() === typed);
-    return (exact && fromBestiary(exact.name)) || newMonster;
-  };
-
-  const keyDownAddMonster = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    const count = filteredSuggestions.length;
-    if ((event.key === "ArrowDown" || event.key === "ArrowUp") && count > 0) {
-      event.preventDefault();
-      const step = event.key === "ArrowDown" ? 1 : -1;
-      setShowSuggestions(true);
-      setHighlighted((h) => (h < 0 && step < 0 ? count - 1 : (h + step + count) % count));
-    } else if (event.key === "Escape" && showSuggestions) {
-      // Closes the list only; a second Esc is for whatever holds the manager.
-      event.preventDefault();
-      event.stopPropagation();
-      setShowSuggestions(false);
-      setHighlighted(-1);
-    } else if (event.key === "Enter") {
-      event.preventDefault();
-      addMonsters(duplicateCount, monsterForEnter());
-    }
-  };
 
   return (
     <div id="monsterAddManage">
@@ -265,39 +304,7 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
       
 
         <div id="addMonsterOuter">
-      <div className="nameInputWrapper">
-        <input
-          id="monsterNameInput"
-          type="text"
-          placeholder="Search"
-          value={newMonster.name}
-          onKeyDown={keyDownAddMonster}
-          onChange={handleNameChange}
-          autoComplete="off"
-          role="combobox"
-          aria-expanded={showSuggestions}
-          aria-controls="monsterSuggestions"
-          aria-autocomplete="list"
-          aria-activedescendant={showSuggestions && highlighted >= 0 ? `monsterSuggestion-${highlighted}` : undefined}
-        />
-        {showSuggestions && (
-          <ul className="suggestion-list" id="monsterSuggestions" role="listbox">
-            {filteredSuggestions.map((s, i) => (
-              <li
-                key={s}
-                id={`monsterSuggestion-${i}`}
-                role="option"
-                aria-selected={i === highlighted}
-                onClick={() => handleSelectSuggestion(s)}
-                onMouseEnter={() => setHighlighted(i)}
-                className={i === highlighted ? "filteredSuggestions isHighlighted" : "filteredSuggestions"}
-              >
-                {s}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+      <NameBox search={search} onEnter={(monster) => addMonsters(duplicateCount, monster)} />
 
       {/* One button, and a count beside it reading "Add Monster x 3". There
           used to be a second "Add Monsters" button here doing the same job
@@ -313,11 +320,11 @@ const MonsterManager: React.FC<MonsterManagerProps> = ({ onClose }) => {
             min="1"
             max={MAX_DUPLICATES}
             value={duplicateCount}
-            onChange={handleDuplicateCountChange}
+            onChange={(e) => setDuplicateCount(countFrom(e.target.value))}
             aria-label="How many to add"
           />
         </label>
-        <MoreAsk missing={isMissing(newMonster, monstersData)} onOpen={() => setShowMore(true)} />
+        <MoreAsk missing={isMissing(search.newMonster, monstersData)} onOpen={openMore} />
       </div>
     </div>
     

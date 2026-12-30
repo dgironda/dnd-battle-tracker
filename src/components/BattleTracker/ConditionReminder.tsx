@@ -46,24 +46,19 @@ export const ConditionReminder: React.FC<ConditionReminderProps> = ({
       onClose();
     }, timeout);
 
-    // Dismiss on key press
-    const handleKeyPress = () => {
+    // Any key or click puts it away, once that press has done what it was for.
+    const dismiss = () => {
       setTimeout(() => onClose(), 0);
     };
 
-    // Dismiss on mouse click
-    const handleClick = () => {
-      setTimeout(() => onClose(), 0);
-    };
-
-    window.addEventListener('keydown', handleKeyPress);
-    window.addEventListener('click', handleClick);
+    window.addEventListener('keydown', dismiss);
+    window.addEventListener('click', dismiss);
 
     // Cleanup
     return () => {
       clearTimeout(timer);
-      window.removeEventListener('keydown', handleKeyPress);
-      window.removeEventListener('click', handleClick);
+      window.removeEventListener('keydown', dismiss);
+      window.removeEventListener('click', dismiss);
     };
   }, [isOpen, onClose, timeout]);
 

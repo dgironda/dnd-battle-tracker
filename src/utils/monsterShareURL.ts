@@ -1,3 +1,5 @@
+import { howMany } from './words';
+
 import { getMonsters, storeMonsters } from "./LocalStorage";
 import { notify, confirmDialog, promptDialog } from "./notify";
 import {
@@ -63,7 +65,7 @@ export async function shareEncounter(
   try {
     await navigator.clipboard.writeText(url);
     await notify(
-      `A link to "${name}" (${monsters.length} monster${monsters.length === 1 ? "" : "s"}) is on your clipboard. ` +
+      `A link to "${name}" (${howMany(monsters.length, "monster")}) is on your clipboard. ` +
         `Paste it anywhere — put it behind the words "${name}" if you want it tidy.`,
       { title: "Link copied" },
     );
@@ -107,7 +109,7 @@ async function loadEncounterFromURL(): Promise<void> {
   const count = encounter.monsters.length;
   const label = encounter.name ? `"${encounter.name}"` : "This encounter";
   const ok = await confirmDialog(
-    `${label} has ${count} monster${count === 1 ? "" : "s"}. Add ${count === 1 ? "it" : "them"} to your Monster Manager?`,
+    `${label} has ${howMany(count, "monster")}. Add ${count === 1 ? "it" : "them"} to your Monster Manager?`,
     { title: "Encounter shared with you", tone: "info", confirmLabel: "Add to roster" },
   );
   if (!ok) return;
@@ -126,7 +128,7 @@ async function loadEncounterFromURL(): Promise<void> {
 
   storeMonsters(merged);
   await notify(
-    `${count} monster${count === 1 ? "" : "s"} added to your Monster Manager.`,
+    `${howMany(count, "monster")} added to your Monster Manager.`,
     { title: encounter.name || "Encounter added" },
   );
 
