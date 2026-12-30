@@ -13,7 +13,6 @@ Read at the start of a session; update before you finish. Newest first, one line
 ## Open, by feature (all live)
 
 - More Monsters: added monsters aren't in Download everything or Send to a DM's link; about 400 saves in odd wording stay text in dmOS, with no save card. A book's license asks for its credit wherever its monsters show: keep `credit` on rows and blocks.
-- MPMB credits: whether to keep the ones in About and over "A few from each" is thacko's call.
 - Healing a druid at full hit points doesn't heal their beast. Undo also takes back what a player's sheet changed, so a hero's Concentrating can differ from their sheet.
 - Monsters already in a roster from before the bestiary had passive Perception keep their old 0. A made-up monster name still adds at 0 HP / 0 AC on purpose.
 - Not tried in real Safari: the battle table's dark ink (#47), More Monsters, the drawn buttons (#34), and the Hero and Monster Manager banners (#35).
