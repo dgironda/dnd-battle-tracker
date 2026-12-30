@@ -24,3 +24,9 @@
 /* The name itself carries the line. `.strike` already exists in index.css for
    the Dead condition — line-through plus the muted ink — so a monster on zero
    simply gets the same treatment the condition has always given. */
+
+/* The struck name is on drawn parchment in both themes, so its muted ink is
+   fixed too: dark mode's light grey all but vanished there. */
+#battleTracker .strike {
+  color: #555555;
+}

@@ -174,6 +174,7 @@ Files without a header comment show "(no header)": adding one is welcome.
 - `fightHistory.ts`: The eraser: the last few states of the fight, to step back through.
 - `fightSync.ts`: Keeping every open BattleTracker on the same fight.
 - `handArt.ts`: The per-entity variation behind the hand-drawn art.
+- `hpTint.ts`: The colour behind a combatant's hit points in the battle table, and when they count as bloodied.
 - `imageCompression.ts`: (no header)
 - `initiative.ts`: The arithmetic behind both ways of asking for initiative: one combatant at a time (InitiativeDialog) and everyone at once in a table (InitiativeTable).
 - `initiativeCall.ts`: The initiative table and dmOS, talking through this browser's storage.
