@@ -9,7 +9,9 @@
      SVGs that the app then imports. Without this they show up as "unused
      files" on every run, and a report with known-wrong entries in it stops
      being read. */
-  "entry": ["tools/*.mjs"],
+  /* hangWatch.mjs is started as a thread by path (tests/setupTests.ts), so no
+     import leads to it. */
+  "entry": ["tools/*.mjs", "tests/hangWatch.mjs"],
 
   /* Tools run by hand (releasing, drawing, the source map). A score that
      weighs complexity against test coverage means nothing for them, so only

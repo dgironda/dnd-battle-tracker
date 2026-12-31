@@ -19,6 +19,7 @@ npm run fallow:changed       # fallow audit: only files changed since the base b
 - Everything lives in `tests/`, flat. `*.integration.test.tsx` render the app with Testing Library; `*.test.ts` are pure helpers in node.
 - Default environment is **node**. A test that renders opts in with a docblock on line 1: `// @vitest-environment jsdom`. There is no filename rule; `environmentMatchGlobs` was removed (Vitest 4 dropped it).
 - `tests/setupTests.ts` stubs `matchMedia` and loads jest-dom and Testing Library's `cleanup` **only in jsdom tests**, so node tests stay fast.
+- `tests/hangWatch.mjs` stops a test that spins without a break for 60 s, which the 20 s limit can't, and prints `STUCK TEST` with the file and the lines it was on. Keep that output: it's the only clue. To try it, put an endless loop in a scratch test and run with `HANG_LIMIT_S=5`.
 - SVG imports are stubbed to `/stub/<filename>.svg` by `vitest.config.ts`, so a test can check which asset was used.
 
 ## Where the time goes

@@ -1,4 +1,13 @@
-import { afterEach } from 'vitest';
+import { setInterval as every } from 'node:timers';
+import { Worker } from 'node:worker_threads';
+import { afterEach, expect } from 'vitest';
+
+/* A test that spins forever is stopped after a minute, and says where it was (hangWatch.mjs). */
+const beats = new Int32Array(new SharedArrayBuffer(4));
+every(() => Atomics.add(beats, 0, 1), 1000).unref();
+new Worker(`${import.meta.dirname}/hangWatch.mjs`, {
+  workerData: { beats, file: expect.getState().testPath, limitS: Number(process.env.HANG_LIMIT_S ?? 60) },
+}).unref();
 
 /* Only the jsdom tests (the ones with a `@vitest-environment jsdom` docblock)
    render anything. Loading Testing Library into the plain node tests too cost

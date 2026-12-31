@@ -135,7 +135,12 @@ describe('the window', { timeout: 20_000 }, () => {
         </RosterProvider>
       </GlobalProvider>,
     );
-  const more = () => screen.findByRole('dialog', { name: 'More Monsters' });
+  const more = async () => {
+    const dialog = await screen.findByRole('dialog', { name: 'More Monsters' });
+    // On the page a moment before it listens for Esc, on a busy PC.
+    await act(async () => {});
+    return dialog;
+  };
   const gone = () => expect(screen.queryByRole('dialog', { name: 'More Monsters' })).toBeNull();
   const pick = (name: string, text: string) =>
     fireEvent.change(document.querySelector('input[type=file]')!, { target: { files: [new File([text], name)] } });
