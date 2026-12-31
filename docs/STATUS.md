@@ -4,11 +4,11 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## Release
 
-- 1.0.3 (8c4189e) is live since 2026-12-30, with all three apps at 1.0.3 and both rooms Workers up to date.
+- 1.0.4 (8d5df7d) is live since 2026-12-30, with all three apps at 1.0.4 and both rooms Workers up to date.
 
 ## Merged or ready, not live yet
 
-- 2026-12-30 · Functions that did the same job made one, and docs/HOW-IT-WORKS.md. `npm run fallow` passes again. Tested. One change to see: a third Goblin added alone is "Goblin 3", not "Goblin" (dmOS's adds too). No bridge bump.
+- Nothing. (Test-only changes need no deploy.)
 
 ## Open, by feature (all live)
 
@@ -28,4 +28,4 @@ About 25 branches on GitHub were never merged and are a month or more old (`Anal
 
 ## Known broken
 
-- Nothing logged.
+- One test spun at full CPU for 28 minutes during the first 1.0.4 deploy try (Dec 30). Never seen since, cause unknown; not known whether it's in the app. If it returns, the run stops in about a minute and prints STUCK TEST with the file and lines: keep that output.
