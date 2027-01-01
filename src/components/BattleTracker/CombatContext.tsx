@@ -40,6 +40,8 @@ interface CombatContextType {
   askForInitiatives: (groups: InitiativeEntry[][]) => Promise<Record<string, number>>;
   /** Abort a pending initiative prompt, rejecting whoever is awaiting it. */
   cancelInitiative: () => void;
+  /** Close the initiative table if any of these monsters (ids) is in it. */
+  callOffTable: (monsters: string[]) => void;
   /** Put these into the running fight, the turn staying where it is. */
   joinFight: (newcomers: Combatant[]) => void;
 
@@ -222,6 +224,12 @@ export function CombatProvider({ children }: { children: React.ReactNode }) {
     reject?.(INITIATIVE_CANCELLED);
   }, []);
 
+  const tableRef = useRef(tablePrompt);
+  tableRef.current = tablePrompt;
+  const callOffTable = useCallback((monsters: string[]) => {
+    if (tableRef.current?.groups.flat().some((e) => monsters.includes(e.id))) cancelInitiative();
+  }, [cancelInitiative]);
+
   const askForInitiative = useCallback((entity: Hero | Monster): Promise<number> => {
     return new Promise<number>((resolve, reject) => {
       initiativeRejecter.current = reject;
@@ -322,6 +330,7 @@ export function CombatProvider({ children }: { children: React.ReactNode }) {
       askForInitiative,
       askForInitiatives,
       cancelInitiative,
+      callOffTable,
       joinFight,
       battleLog,
       logEvent,
@@ -349,6 +358,7 @@ export function CombatProvider({ children }: { children: React.ReactNode }) {
       askForInitiative,
       askForInitiatives,
       cancelInitiative,
+      callOffTable,
       joinFight,
     ]
   );

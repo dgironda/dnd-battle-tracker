@@ -76,6 +76,7 @@ const BattleTracker: React.FC = () => {
     askForInitiative,
     askForInitiatives,
     joinFight,
+    callOffTable,
     battleLog,
     logEvent,
     clearBattleLog,
@@ -202,7 +203,7 @@ const BattleTracker: React.FC = () => {
     joinFight,
     getCurrentBattle: useCallback(() => battleRef.current, []),
   });
-  useBattleCall(handleStartBattle);
+  useBattleCall(handleStartBattle, callOffTable);
 
   /** Everyone out, and the battle back to not having started. */
   const clearBattle = useCallback(() => {

@@ -18,6 +18,7 @@ const TYPED_WAIT_MS = 600;
 export function usePlayerRolls(entries: InitiativeEntry[], values: Record<string, string>, setValues: Dispatch<SetStateAction<Record<string, string>>>) {
   const openedAt = useRef(Date.now());
   const announcedAt = useRef(0);
+  const dropped = useRef<string[]>([]);
   const fromPlayers = useRef(new Set<string>());
   const [, redraw] = useState(0);
 
@@ -27,7 +28,7 @@ export function usePlayerRolls(entries: InitiativeEntry[], values: Record<string
   useEffect(() => {
     announcedAt.current = Date.now();
     announceTable(true, waitingOn ? waitingOn.split(" ") : [], announcedAt.current);
-    return () => announceTable(false, []);
+    return () => announceTable(false, [], Date.now(), {}, dropped.current);
   }, [waitingOn]);
 
   // The DM's own boxes, said again as they change (a moment after the last
@@ -65,6 +66,10 @@ export function usePlayerRolls(entries: InitiativeEntry[], values: Record<string
   }, [entries, setValues]);
 
   return {
+    /** The DM is cancelling: dmOS hears which monsters it needn't wait for. */
+    giveUp: () => {
+      dropped.current = entries.filter((e) => e.type === "monster").map((e) => e.id);
+    },
     /** Whether this box holds the player's own roll from dmDM. */
     isFromPlayer: (id: string) => fromPlayers.current.has(id),
     /** The DM typed or rolled in these boxes: theirs now. */
