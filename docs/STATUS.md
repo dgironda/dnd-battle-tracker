@@ -4,7 +4,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## Release
 
-- 1.0.6 (975275d) is live since 2027-01-01, with dmOS and Sheets at 1.0.7; the Battle Link rooms Worker had nothing new. Roll back to aebbd0c, and dmOS to c465aeb with it: dmOS 1.0.7's Start battle needs bridge v16, which is here.
+- 1.0.6 (975275d) is live since 2027-01-01, with dmOS and Sheets at 1.0.8; the Battle Link rooms Worker had nothing new. Roll back to aebbd0c, and dmOS to c465aeb with it: dmOS's Start battle (since 1.0.7) needs bridge v16, which is here.
 
 ## Merged or ready, not live yet
 
