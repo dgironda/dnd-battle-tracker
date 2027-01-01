@@ -4,12 +4,11 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## Release
 
-- 1.0.5 (aebbd0c) is live since 2026-12-31, with all three apps at 1.0.5 and both rooms Workers up to date.
+- 1.0.6 (975275d) is live since 2027-01-01, with dmOS and Sheets at 1.0.7; the Battle Link rooms Worker had nothing new. Roll back to aebbd0c, and dmOS to c465aeb with it: dmOS 1.0.7's Start battle needs bridge v16, which is here.
 
 ## Merged or ready, not live yet
 
-- dmOS's Start battle (merged) opens the initiative table here. Deploy this before dmOS.
-- Cancelling that table also clears the dungeon room, and Never mind there closes the table: bridge v16, branch `claude/project-thread-lcw3j6` here and in dmOS, tested Jan 1. Deploy before dmOS.
+- Nothing.
 
 ## Open, by feature (all live)
 
