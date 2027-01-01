@@ -23,6 +23,8 @@ Write with `writeKey` and `removeKey`: they stamp the campaign's part (party, fi
 
 **dmOS changes something.** It calls a method in `src/bridge.ts`, which checks what it was given and writes the campaign's keys. An open tracker hears that as a storage event (fightSync, the rosters, the condition rules). `BRIDGE_VERSION` goes up, with its test, when a method changes shape. What a tracker hears it never saves back: that would stamp an old copy as the newest edit, over whatever dmOS sent next.
 
+**dmOS starts a battle.** The bridge's `startBattle` leaves word in storage (`callBattle` in `utils/initiativeCall.ts`), and the window inside dmOS takes it (`useBattleCall`) and opens the initiative table for the heroes and monsters dmOS named. `handleStartBattle` does both kinds of start: dmOS's keeps heroes' hit points, and joins a fight that's still on.
+
 **BattleTracker tells dmOS.** The bridge page hears every write as a storage event, waits a moment for a burst to settle, and posts `battleChanged`, `heroesChanged`, `rulesChanged` or `monstersChanged` with the part's stamp.
 
 **Players watching a shared fight** (Battle Link, nothing to do with dmOS): `utils/playerView.ts` cuts the fight down to what players may see, `utils/roomHost.ts` sends it, `server/roomLogic.ts` checks and passes it on, `player/useRoomView.ts` shows it. `utils/roomProtocol.ts` is what may be said.
@@ -41,6 +43,7 @@ Look here, then `grep`, before writing a helper.
 | Escape backs out of a prompt | `useEscape` in `hooks/useEscape.ts` |
 | Name the monsters being added ("Goblin 2") | `planMonsterNames`, then `renumbered`, in `utils/monsterNaming.ts` |
 | Roll or read an initiative | `utils/initiative.ts` |
+| Put a hero or a monster into a fight | `heroAsTheyAre`, `monsterCombatant` in `utils/newCombatant.ts`, then `joinFight` from `useCombat` |
 | A line in the battle log, and its words | `makeEntry`, `appendEntry`, `describe` in `utils/battleLog.ts`; `logOf` in the bridge |
 | Read a number, a modifier or a rating out of anybody's file | `monsters/numbers.ts` |
 | Ask or tell the DM something | `notify`, `confirmDialog` in `utils/notify.tsx` |

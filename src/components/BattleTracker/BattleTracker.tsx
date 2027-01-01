@@ -24,6 +24,7 @@ import { EditBattleDialog } from "./EditBattleDialog";
 import { BattleLogDialog } from "./BattleLogDialog";
 import { useTurnFlow } from "./useTurnFlow";
 import { useTurnTimer } from "./useTurnTimer";
+import { useBattleCall } from "./useBattleCall";
 import { useTurnShortcuts } from "./useTurnShortcuts";
 import { useHeroEditsReachFight } from "./useHeroEditsReachFight";
 import { BattlePrompt } from "./BattlePrompt";
@@ -74,6 +75,7 @@ const BattleTracker: React.FC = () => {
     setRoundNumber,
     askForInitiative,
     askForInitiatives,
+    joinFight,
     battleLog,
     logEvent,
     clearBattleLog,
@@ -177,8 +179,8 @@ const BattleTracker: React.FC = () => {
   /* Read by useBattleManager when a new fight replaces this one; a ref rather
      than a dependency so starting a battle does not re-make the callback on
      every round change. */
-  const battleRef = useRef({ rounds: roundNumber, combatants: combatants.length });
-  battleRef.current = { rounds: roundNumber, combatants: combatants.length };
+  const battleRef = useRef({ rounds: roundNumber, combatants });
+  battleRef.current = { rounds: roundNumber, combatants };
   useEffect(() => {
     heroesRef.current = heroes;
   }, [heroes]);
@@ -196,13 +198,17 @@ const BattleTracker: React.FC = () => {
     removeMonstersFromRoster,
     setCombatants,
     setCurrentTurnIndex,
+    setLastRun,
+    joinFight,
     getCurrentBattle: useCallback(() => battleRef.current, []),
   });
+  useBattleCall(handleStartBattle);
 
   /** Everyone out, and the battle back to not having started. */
   const clearBattle = useCallback(() => {
-    if (battleRef.current.combatants > 0) {
-      track("battle_ended", { ...battleRef.current, ending: "cleared" });
+    const { rounds, combatants: fought } = battleRef.current;
+    if (fought.length > 0) {
+      track("battle_ended", { rounds, combatants: fought.length, ending: "cleared" });
     }
     setCombatants([]);
     setCurrentTurnIndex(0);
@@ -264,10 +270,7 @@ const BattleTracker: React.FC = () => {
               title="Start a new Battle"
               id="buttonStartBattle"
               aria-label="Start the battle"
-              onClick={() => {
-                setLastRun(Date.now());
-                handleStartBattle();
-              }}
+              onClick={() => void handleStartBattle()}
             />
           )}
         </div>

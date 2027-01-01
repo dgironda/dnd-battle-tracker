@@ -14,7 +14,7 @@ import {
 } from '../../utils/LocalStorage';
 import { appendEntry, makeEntry, type LogEntry, type LogKind } from '../../utils/battleLog';
 import { stampConditionRounds } from '../../utils/conditionRounds';
-import { monsterCombatant } from '../../utils/newCombatant';
+import { heroAsTheyAre, monsterCombatant } from '../../utils/newCombatant';
 import { byInitiative, followTurn } from '../../utils/turnOrder';
 import { useMonsters } from "../../hooks/useMonsters";
 import type { FightSnapshot } from '../../utils/fightHistory';
@@ -40,6 +40,8 @@ interface CombatContextType {
   askForInitiatives: (groups: InitiativeEntry[][]) => Promise<Record<string, number>>;
   /** Abort a pending initiative prompt, rejecting whoever is awaiting it. */
   cancelInitiative: () => void;
+  /** Put these into the running fight, the turn staying where it is. */
+  joinFight: (newcomers: Combatant[]) => void;
 
   /** What has happened this battle, oldest first. */
   battleLog: LogEntry[];
@@ -231,30 +233,37 @@ export function CombatProvider({ children }: { children: React.ReactNode }) {
   const askForInitiatives = useCallback(
     (groups: InitiativeEntry[][]): Promise<Record<string, number>> =>
       new Promise<Record<string, number>>((resolve, reject) => {
+        /* Asked again with the table still up (dmOS's Start battle, pressed
+           twice): whoever asked first is told no, and the table that's open
+           takes the new list, totals so far included. */
+        initiativeRejecter.current?.(INITIATIVE_CANCELLED);
         initiativeRejecter.current = reject;
+        setInitiativeResolver(null);
+        setCurrentCombatant(null);
         setTablePrompt({ groups, resolve });
       }),
     [],
   );
 
   /**
-   * Put someone into the running fight without taking the turn off whoever
+   * Put newcomers into the running fight without taking the turn off whoever
    * is acting.
    *
    * The turn is a position in initiative order, so a newcomer sorted in above
    * the active combatant used to push the turn onto the wrong person. Now the
    * turn stays put; a newcomer whose place in this round has already gone by
    * takes their turn as soon as the one in progress ends (see useTurnFlow).
-   * Returns false, and changes nothing, if they are already in it.
+   * Anyone already in it is left as they are.
    */
-  const joinFight = useCallback((newcomer: Combatant) => {
+  const joinFight = useCallback((newcomers: Combatant[]) => {
     const before = combatantsRef.current;
-    if (before.some((c) => c.id === newcomer.id)) return false;
-    const after = [...before, newcomer].sort(byInitiative);
+    const fresh = newcomers.filter((n) => !before.some((c) => c.id === n.id));
+    if (fresh.length === 0) return;
+    const after = [...before, ...fresh].sort(byInitiative);
     setCombatants(after);
     setCurrentTurnIndex(followTurn(before, turnIndexRef.current, after));
-    return true;
-  }, [setCombatants]);
+    for (const c of fresh) logEvent("joined", c.name);
+  }, [setCombatants, logEvent]);
 
   /**
    * Adds a monster into an *existing combat*, with initiative dialog
@@ -269,15 +278,13 @@ export function CombatProvider({ children }: { children: React.ReactNode }) {
       return; // cancelled - leave the monster in the manager
     }
 
-    const newCombatant = monsterCombatant(monster, initiative);
-
-    if (joinFight(newCombatant)) logEvent("joined", newCombatant.name);
+    joinFight([monsterCombatant(monster, initiative)]);
 
     // Remove from the selection pool through the shared roster so the manager
     // updates too. This used to write localStorage directly, leaving every
     // mounted copy of the monster list stale.
     setMonsters((prev) => prev.filter((m) => m.id !== monster.id));
-  }, [askForInitiative, setMonsters, logEvent, joinFight]);
+  }, [askForInitiative, setMonsters, joinFight]);
 
   /**
    * Adds a hero into an *existing combat*, with the initiative dialog.
@@ -298,34 +305,8 @@ export function CombatProvider({ children }: { children: React.ReactNode }) {
       return; // cancelled
     }
 
-    const newCombatant: Combatant = {
-      id: hero.id,
-      name: hero.name,
-      link: hero.link,
-      type: 'hero',
-      currHp: hero.currHp ?? hero.hp,
-      maxHp: hero.maxHp ?? hero.hp,
-      tHp: hero.tHp ?? 0,
-      initiative,
-      action: false,
-      bonus: false,
-      move: false,
-      reaction: false,
-      conditions: hero.conditions ?? [],
-      init: hero.init,
-      deathsaves: [],
-      ac: hero.ac,
-      str: hero.str,
-      dex: hero.dex,
-      con: hero.con,
-      int: hero.int,
-      wis: hero.wis,
-      cha: hero.cha,
-      pp: hero.pp,
-    };
-
-    if (joinFight(newCombatant)) logEvent("joined", newCombatant.name);
-  }, [askForInitiative, combatants, logEvent, joinFight]);
+    joinFight([heroAsTheyAre(hero, initiative)]);
+  }, [askForInitiative, combatants, joinFight]);
 
   const value = useMemo(
     () => ({
@@ -341,6 +322,7 @@ export function CombatProvider({ children }: { children: React.ReactNode }) {
       askForInitiative,
       askForInitiatives,
       cancelInitiative,
+      joinFight,
       battleLog,
       logEvent,
       clearBattleLog,
@@ -367,6 +349,7 @@ export function CombatProvider({ children }: { children: React.ReactNode }) {
       askForInitiative,
       askForInitiatives,
       cancelInitiative,
+      joinFight,
     ]
   );
 

@@ -8,7 +8,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## Merged or ready, not live yet
 
-- Nothing.
+- dmOS's Start battle (branch `claude/project-thread-lcw3j6`, here and in dmOS): bridge v15's `startBattle` opens the initiative table here. Deploy this before dmOS. Waiting on the test thread.
 
 ## Open, by feature (all live)
 
