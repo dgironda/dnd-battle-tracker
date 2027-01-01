@@ -180,7 +180,8 @@ function fightParam(value: unknown): FightData {
   if (!isCount(value.round) || !isCount(value.turnIndex)) {
     throw new Error("fight.round and fight.turnIndex must be whole numbers.");
   }
-  const startedAt = value.turnStartedAt;
+  // dmOS says 0 for a fight with no turn yet, which is how it ends one.
+  const startedAt = value.turnStartedAt === 0 ? null : value.turnStartedAt;
   if (startedAt !== null && !(typeof startedAt === "number" && Number.isFinite(startedAt) && startedAt > 0)) {
     throw new Error("fight.turnStartedAt must be a time in milliseconds, or null.");
   }

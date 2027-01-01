@@ -8,7 +8,7 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## Merged or ready, not live yet
 
-- Nothing. (Test-only changes need no deploy.)
+- 2027-01-01 · A roster from dmOS is never saved back as a new edit (an area attack lost the second hero's damage), and a fight ended from dmOS ends here (branch claude/project-thread-3tveav). Deploy before dmOS's branch of the same name, or with it.
 
 ## Open, by feature (all live)
 

@@ -3,6 +3,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -50,41 +51,40 @@ export function RosterProvider({ children }: { children: React.ReactNode }) {
   const [heroes, setHeroes] = useState<Hero[]>(loadHeroes);
   const [monsters, setMonsters] = useState<Monster[]>(loadMonsters);
 
-  // Skip the write-back on the very first run of each effect: that value came
-  // straight out of storage, so re-writing it is pure churn.
-  const heroesLoaded = useRef(false);
-  const monstersLoaded = useRef(false);
+  /* The rosters as last read from storage. A roster that is still the one read
+     is never written back: it's already there, and by the time the write ran
+     something newer could be. dmOS sends one hero's damage and then the next's;
+     writing back the first stamped it as the newest, and dmOS, taking the
+     latest edit, lost the second hero's damage. A change made here is written as
+     it's drawn (a layout effect), so nothing read in between can part the two. */
+  const heroesRead = useRef(heroes);
+  const monstersRead = useRef(monsters);
 
-  useEffect(() => {
-    if (!heroesLoaded.current) {
-      heroesLoaded.current = true;
-      return;
-    }
-    storeHeroes(heroes);
+  const readHeroes = useCallback(() => setHeroes((heroesRead.current = loadHeroes())), []);
+  const readMonsters = useCallback(() => setMonsters((monstersRead.current = loadMonsters())), []);
+
+  useLayoutEffect(() => {
+    if (heroes !== heroesRead.current) storeHeroes(heroes);
   }, [heroes]);
 
-  useEffect(() => {
-    if (!monstersLoaded.current) {
-      monstersLoaded.current = true;
-      return;
-    }
-    storeMonsters(monsters);
+  useLayoutEffect(() => {
+    if (monsters !== monstersRead.current) storeMonsters(monsters);
   }, [monsters]);
 
   const reloadRosters = useCallback(() => {
-    setHeroes(loadHeroes());
-    setMonsters(loadMonsters());
-  }, []);
+    readHeroes();
+    readMonsters();
+  }, [readHeroes, readMonsters]);
 
   // Keep other tabs of the app in step.
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEYS.heroes) setHeroes(loadHeroes());
-      if (e.key === STORAGE_KEYS.monsters) setMonsters(loadMonsters());
+      if (e.key === STORAGE_KEYS.heroes) readHeroes();
+      if (e.key === STORAGE_KEYS.monsters) readMonsters();
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
-  }, []);
+  }, [readHeroes, readMonsters]);
 
   const value = useMemo(
     () => ({ heroes, setHeroes, monsters, setMonsters, reloadRosters }),
