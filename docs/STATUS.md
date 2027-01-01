@@ -4,11 +4,11 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## Release
 
-- 1.0.4 (8d5df7d) is live since 2026-12-30, with all three apps at 1.0.4 and both rooms Workers up to date.
+- 1.0.5 (aebbd0c) is live since 2026-12-31, with all three apps at 1.0.5 and both rooms Workers up to date.
 
 ## Merged or ready, not live yet
 
-- 2027-01-01 · A roster from dmOS is never saved back as a new edit (an area attack lost the second hero's damage), and a fight ended from dmOS ends here (branch claude/project-thread-3tveav). Deploy before dmOS's branch of the same name, or with it.
+- Nothing.
 
 ## Open, by feature (all live)
 
