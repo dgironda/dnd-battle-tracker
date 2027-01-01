@@ -79,6 +79,7 @@ Files without a header comment show "(no header)": adding one is welcome.
 - `StatPanel.tsx`: What the hero and monster side-car stat panels have in common.
 - `UndoButton.tsx`: Undo, by the round number: one step back for the last change to the fight, and Ctrl+Z (Cmd+Z) does the same whenever no text field has focus.
 - `statValues.ts`: Reading values off a hero or monster for the side-car stat panels (see StatPanel.tsx).
+- `useBattleCall.ts`: dmOS's "Start battle" (the Encounter Builder, a scene, Dungeon Digger): this window opens its initiative table for the heroes and monsters dmOS named.
 - `useCombatantEdits.ts`: (no header)
 - `useConditionReminder.ts`: The condition reminder: a card that comes up for whoever's turn it is, when they have any conditions on them (a dying hero gets the death save window instead).
 - `useConditionTip.tsx`: (no header)

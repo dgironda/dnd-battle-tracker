@@ -21,11 +21,14 @@ export function usePlayerRolls(entries: InitiativeEntry[], values: Record<string
   const fromPlayers = useRef(new Set<string>());
   const [, redraw] = useState(0);
 
+  /* By who's in it, not by the list: dmOS pressing Start battle again with the
+     same heroes is the same table, and the party isn't asked twice. */
+  const waitingOn = entries.filter((e) => e.type === "hero").map((e) => e.id).join(" ");
   useEffect(() => {
     announcedAt.current = Date.now();
-    announceTable(true, entries.filter((e) => e.type === "hero").map((e) => e.id), announcedAt.current);
+    announceTable(true, waitingOn ? waitingOn.split(" ") : [], announcedAt.current);
     return () => announceTable(false, []);
-  }, [entries]);
+  }, [waitingOn]);
 
   // The DM's own boxes, said again as they change (a moment after the last
   // keystroke, so "17" isn't sent as "1" first): dmDM's line for that player

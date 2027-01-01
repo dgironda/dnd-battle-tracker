@@ -5,11 +5,19 @@
 // players roll, dmOS writes their totals back, and the open table fills them
 // into the boxes the DM hasn't typed in. Both are plain keys holding the
 // campaign they're for, so a table in one campaign never takes another's rolls.
+//
+// dmOS's "Start battle" comes the same way: the bridge leaves word of who's
+// fighting, and BattleTracker's window in dmOS opens the table for them.
 
+import type { Monster } from "../types/index";
 import { DEFAULT_CAMPAIGN_ID, isCampaignId, readActiveCampaign } from "./LocalStorage";
 
 export const TABLE_KEY = "dmosInitiativeTable";
 export const ROLLS_KEY = "dmosInitiativeRolls";
+export const BATTLE_KEY = "dmosStartBattle";
+
+/** How long BattleTracker's window has to open and find dmOS's "Start battle". */
+const CALL_FRESH_MS = 30_000;
 
 /** The table, as it last said: open or not, the heroes it's waiting on, and when. */
 export interface TableCall {
@@ -47,7 +55,7 @@ function write(key: string, value: object): void {
   }
 }
 
-const isIds = (value: unknown): value is string[] => Array.isArray(value) && value.length <= 60 && value.every((id) => typeof id === "string" && id.length <= 80);
+export const isIds = (value: unknown): value is string[] => Array.isArray(value) && value.length <= 60 && value.every((id) => typeof id === "string" && id.length <= 80);
 const isTotal = (value: unknown): value is number => typeof value === "number" && Number.isInteger(value) && value >= -10 && value <= 60;
 
 /**
@@ -85,4 +93,24 @@ export function readRollsParam(value: unknown): Record<string, number> | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   const entries = Object.entries(value as Record<string, unknown>);
   return entries.length <= 60 && entries.every(([id, total]) => id.length <= 80 && isTotal(total)) ? Object.fromEntries(entries) as Record<string, number> : null;
+}
+
+/** A battle dmOS asks for: these heroes (by id) against these monsters, or joining the fight that's on. */
+export interface BattleCall {
+  heroes: string[];
+  monsters: Monster[];
+}
+
+/** dmOS: start this battle. Left for the window to find, which may still be opening. */
+export function callBattle(campaignId: string, call: BattleCall): void {
+  write(BATTLE_KEY, { campaignId, at: Date.now(), ...call });
+}
+
+/** The battle dmOS has just asked for in this page's campaign, once: whoever takes it opens the table. */
+export function takeBattleCall(): BattleCall | null {
+  const v = readJson(BATTLE_KEY);
+  if (!v || v.campaignId !== campaignNow() || typeof v.at !== "number" || !isIds(v.heroes) || !Array.isArray(v.monsters)) return null;
+  localStorage.removeItem(BATTLE_KEY);
+  // The bridge checked each monster as it wrote them.
+  return Date.now() - v.at < CALL_FRESH_MS ? { heroes: v.heroes, monsters: v.monsters as Monster[] } : null;
 }

@@ -92,7 +92,7 @@ import { askForMore } from "./monsters/ask";
 import { bestiary } from "./monsters/bestiary";
 import { SHELF_KEY, type Edition } from "./monsters/shelf";
 import { getStatBlock, statBlockKey, type StatBlock } from "./utils/statBlocks";
-import { putRolls, readRollsParam, readTable, TABLE_KEY } from "./utils/initiativeCall";
+import { callBattle, isIds, putRolls, readRollsParam, readTable, TABLE_KEY } from "./utils/initiativeCall";
 import { planMonsterNames } from "./utils/monsterNaming";
 import { fetchSupporterState, type SupporterState } from "./utils/patreonSession";
 import { normalizeHero } from "./utils/roster";
@@ -110,7 +110,8 @@ import { byInitiative, nextTurn, passTurn, readiedLapsing } from "./utils/turnOr
 /* v14: monsters the DM added from books and files are in the bestiaries, each
    row says its `book`, a block says where it's `from`, bestiaryChanged tells of
    a change, and showMoreMonsters opens the window that adds them. */
-export const BRIDGE_VERSION = 14;
+/* v15: startBattle. */
+export const BRIDGE_VERSION = 15;
 
 /**
  * Always answered, whatever `allowed` says. dmOS is free for everyone now
@@ -190,6 +191,8 @@ function settingsEdition(): Edition {
 
 /** The most monsters one getStatBlocks answers for: far past any fight. */
 const MAX_BLOCKS = 100;
+/** Most monsters in a battle dmOS starts. */
+const MAX_FOES = 100;
 
 /** One monster's printed block, found as its stat panel finds it; null for one without, or that can't be read. */
 async function blockFor(monster: unknown): Promise<StatBlock | null> {
@@ -433,6 +436,26 @@ const METHODS: Record<string, (params: Params) => unknown> = {
   getStatBlocks: (params) => {
     if (!Array.isArray(params.monsters)) throw new Error("monsters must be a list of names and links.");
     return Promise.all(params.monsters.slice(0, MAX_BLOCKS).map(blockFor));
+  },
+
+  /**
+   * Have BattleTracker's window in dmOS open its initiative table for these
+   * heroes (ids) against these monsters (`[{ id, monster }]`, each already
+   * named), or to join the fight that's on. The ids are dmOS's, so it can
+   * tell its monsters in the fight. Nothing is started until the DM presses
+   * Start Battle there.
+   */
+  startBattle: (params) => {
+    const { heroes, monsters } = params;
+    if (!isIds(heroes)) throw new Error("heroes must be a list of hero ids.");
+    if (!Array.isArray(monsters) || monsters.length === 0 || monsters.length > MAX_FOES) throw new Error(`monsters must be a list of 1 to ${MAX_FOES}.`);
+    const foes = monsters.map((m: Params) => {
+      const id = text(m?.id, 80);
+      if (!id) throw new Error("Each monster needs an id.");
+      return { ...monsterParam(m), id };
+    });
+    callBattle(campaignParam(params), { heroes, monsters: foes });
+    return null;
   },
 
   /**

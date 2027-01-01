@@ -4,7 +4,8 @@ import type { InitiativeEntry } from "../components/BattleTracker/InitiativeTabl
 import { confirmDialog, notify } from "../utils/notify";
 import { ASK_FOR_GROUP_INITIATIVE } from "../utils/experiments";
 import { baseMonsterName, groupByKind } from "../utils/monsterNaming";
-import { monsterCombatant } from "../utils/newCombatant";
+import { heroAsTheyAre, monsterCombatant } from "../utils/newCombatant";
+import type { BattleCall } from "../utils/initiativeCall";
 import { track } from "../utils/telemetry";
 
 interface UseBattleManagerProps {
@@ -21,6 +22,10 @@ interface UseBattleManagerProps {
   removeMonstersFromRoster: (ids: string[]) => void;
   setCombatants: (combatants: Combatant[]) => void;
   setCurrentTurnIndex: (index: number) => void;
+  /** When the first turn began, for the turn timer. */
+  setLastRun: (startedAt: number) => void;
+  /** Puts newcomers into the fight that's on, the turn staying where it is. */
+  joinFight: (newcomers: Combatant[]) => void;
   /**
    * The fight currently on screen, read at the moment the new one commits.
    *
@@ -28,11 +33,14 @@ interface UseBattleManagerProps {
    * button — the next one is simply started over the top — so without this the
    * started/ended pair would show almost every battle as abandoned.
    */
-  getCurrentBattle: () => { rounds: number; combatants: number };
+  getCurrentBattle: () => { rounds: number; combatants: Combatant[] };
 }
 
+/** A fight still being fought: dmOS's "Start battle" joins it. One that's won but not yet ended makes way for the new one (dmOS's isFought). */
+const isFought = (combatants: readonly Combatant[]) => combatants.some((c) => c.type === "monster" && c.currHp > 0);
+
 /** A hero as they enter a new fight: at full health, nothing spent. */
-function heroCombatant(hero: Hero, initiative: number): Combatant {
+function restedHero(hero: Hero, initiative: number): Combatant {
   return {
     id: hero.id,
     name: hero.name,
@@ -77,6 +85,20 @@ const monsterEntry = (monster: Monster): InitiativeEntry => ({
   modifier: monster.init || 0,
 });
 
+/** The fight that dmOS's battle joins, if one is still being fought: nobody, for a battle of its own. */
+const fightToJoin = (call: BattleCall | undefined, combatants: readonly Combatant[]) => (call && isFought(combatants) ? combatants : []);
+
+/**
+ * Who's in the battle: everyone marked ready, or those dmOS named (`call`),
+ * less whoever is already in the fight they join. And how they come in: dmOS's
+ * always through the table, and as hurt as they are.
+ */
+function whoFights(call: BattleCall | undefined, heroes: Hero[], monsters: Monster[], inFight: readonly Combatant[], manual: boolean) {
+  if (!call) return { heroes: heroes.filter((h) => h.present), monsters: monsters.filter((m) => m.present), asTable: manual, heroCombatant: restedHero };
+  const already = new Set(inFight.map((c) => c.id));
+  return { heroes: heroes.filter((h) => call.heroes.includes(h.id) && !already.has(h.id)), monsters: call.monsters, asTable: true, heroCombatant: heroAsTheyAre };
+}
+
 export const useBattleManager = (props: UseBattleManagerProps) => {
   const {
     setRoundNumber,
@@ -88,14 +110,22 @@ export const useBattleManager = (props: UseBattleManagerProps) => {
     removeMonstersFromRoster,
     setCombatants,
     setCurrentTurnIndex,
+    setLastRun,
+    joinFight,
     getCurrentBattle,
   } = props;
 
-  const handleStartBattle = useCallback(async () => {
-    const presentHeroes = getHeroes().filter((h) => h.present);
-    const presentMonsters = getMonsters().filter((m) => m.present);
+  /**
+   * Start the Battle: everyone marked ready. Or, with `call`, the battle dmOS
+   * asked for: its own heroes and monsters, always in the table, and the
+   * heroes as they are now. If a fight is still on, they join it, and only
+   * heroes who aren't in it are asked.
+   */
+  const handleStartBattle = useCallback(async (call?: BattleCall) => {
+    const joining = () => fightToJoin(call, getCurrentBattle().combatants);
+    const { heroes: presentHeroes, monsters: presentMonsters, asTable, heroCombatant } = whoFights(call, getHeroes(), getMonsters(), joining(), manualInitiative);
 
-    if (presentHeroes.length === 0) {
+    if (presentHeroes.length + joining().length === 0) {
       await notify(
         "Mark at least one hero as ready for battle, then try again.",
         {
@@ -127,7 +157,7 @@ export const useBattleManager = (props: UseBattleManagerProps) => {
     let grouped = false;
 
     try {
-      if (manualInitiative) {
+      if (asTable) {
         initiatives = await askForInitiatives([
           ...presentHeroes.map((hero) => [heroEntry(hero)]),
           ...monsterGroups.map((group) => group.map(monsterEntry)),
@@ -187,9 +217,15 @@ export const useBattleManager = (props: UseBattleManagerProps) => {
       ...monsterGroups.flat().map((monster) => monsterCombatant(monster, initiatives[monster.id])),
     ];
 
+    if (joining().length > 0) {
+      joinFight(newCombatants);
+      return;
+    }
+
     // Only now is the battle real: pull the used monsters out of the manager
     // and swap in the new combatants.
     removeMonstersFromRoster(presentMonsters.map((m) => m.id));
+    setLastRun(Date.now());
     setRoundNumber(1);
     setCombatants(newCombatants.sort((a, b) => b.initiative - a.initiative));
     setCurrentTurnIndex(0);
@@ -198,10 +234,10 @@ export const useBattleManager = (props: UseBattleManagerProps) => {
        can be cancelled part-way through, and a "battle_started" for a fight
        nobody started would put a hole in every funnel built on it. */
     const outgoing = getCurrentBattle();
-    if (outgoing.combatants > 0) {
+    if (outgoing.combatants.length > 0) {
       track("battle_ended", {
         rounds: outgoing.rounds,
-        combatants: outgoing.combatants,
+        combatants: outgoing.combatants.length,
         ending: "replaced",
       });
     }
@@ -210,7 +246,7 @@ export const useBattleManager = (props: UseBattleManagerProps) => {
       monsters: presentMonsters.length,
       combatants: newCombatants.length,
       grouped_initiative: askedToGroup && grouped,
-      initiative_entry: manualInitiative ? "table" : "one_at_a_time",
+      initiative_entry: asTable ? "table" : "one_at_a_time",
     });
   }, [
     setRoundNumber,
@@ -222,6 +258,8 @@ export const useBattleManager = (props: UseBattleManagerProps) => {
     removeMonstersFromRoster,
     setCombatants,
     setCurrentTurnIndex,
+    setLastRun,
+    joinFight,
     getCurrentBattle,
   ]);
 

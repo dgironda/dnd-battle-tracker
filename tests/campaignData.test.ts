@@ -252,7 +252,7 @@ describe('the initiative paper', () => {
 
 describe('the bridge', () => {
   it('is version 14 (monsters the DM added), and still no longer hands out a Battle Link URL', () => {
-    expect(BRIDGE_VERSION).toBe(14);
+    expect(BRIDGE_VERSION).toBe(15);
     expect(handleRequest('getFightPaper', { campaignId: 'ember-keep' })).toEqual({
       error: 'Unknown method getFightPaper.',
     });
