@@ -21,7 +21,7 @@ Write with `writeKey` and `removeKey`: they stamp the campaign's part (party, fi
 
 **The turn.** `nextTurn` and `passTurn` (`utils/turnOrder.ts`) decide who's next, for the tracker (`useTurnFlow.ts`) and the bridge's `endTurn` alike.
 
-**dmOS changes something.** It calls a method in `src/bridge.ts`, which checks what it was given and writes the campaign's keys. An open tracker hears that as a storage event (fightSync, the rosters, the condition rules). `BRIDGE_VERSION` goes up, with its test, when a method changes shape.
+**dmOS changes something.** It calls a method in `src/bridge.ts`, which checks what it was given and writes the campaign's keys. An open tracker hears that as a storage event (fightSync, the rosters, the condition rules). `BRIDGE_VERSION` goes up, with its test, when a method changes shape. What a tracker hears it never saves back: that would stamp an old copy as the newest edit, over whatever dmOS sent next.
 
 **BattleTracker tells dmOS.** The bridge page hears every write as a storage event, waits a moment for a burst to settle, and posts `battleChanged`, `heroesChanged`, `rulesChanged` or `monstersChanged` with the part's stamp.
 

@@ -187,6 +187,14 @@ describe('taking dmOS’s copy', () => {
     expect(getCampaignData('ember-keep').fight).toMatchObject({ round: 2, turnIndex: 1, at: NOW() + 1 });
   });
 
+  it('takes a fight dmOS ended, which says 0 for no turn yet', () => {
+    putCampaignData('ember-keep', { fight: fight(NOW()) });
+    putCampaignData('ember-keep', { fight: { combatants: [], round: 0, turnIndex: 0, turnStartedAt: 0, log: [], at: NOW() + 1 } });
+
+    expect(getCampaignData('ember-keep').fight).toMatchObject({ combatants: [], round: 0, turnStartedAt: null, at: NOW() + 1 });
+    expect(JSON.parse(storage.getItem('campaign:ember-keep:battleSync')!).combatants).toEqual([]);
+  });
+
   it('writes the whole fight, and the one value an open tracker reloads from, last', () => {
     putCampaignData('ember-keep', { fight: fight(NOW(), { turnStartedAt: null }) });
 
