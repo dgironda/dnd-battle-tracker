@@ -92,7 +92,7 @@ import { askForMore } from "./monsters/ask";
 import { bestiary } from "./monsters/bestiary";
 import { SHELF_KEY, type Edition } from "./monsters/shelf";
 import { getStatBlock, statBlockKey, type StatBlock } from "./utils/statBlocks";
-import { callBattle, isIds, putRolls, readRollsParam, readTable, TABLE_KEY } from "./utils/initiativeCall";
+import { callBattle, callOffBattle, isIds, putRolls, readRollsParam, readTable, TABLE_KEY } from "./utils/initiativeCall";
 import { planMonsterNames } from "./utils/monsterNaming";
 import { fetchSupporterState, type SupporterState } from "./utils/patreonSession";
 import { normalizeHero } from "./utils/roster";
@@ -110,8 +110,8 @@ import { byInitiative, nextTurn, passTurn, readiedLapsing } from "./utils/turnOr
 /* v14: monsters the DM added from books and files are in the bestiaries, each
    row says its `book`, a block says where it's `from`, bestiaryChanged tells of
    a change, and showMoreMonsters opens the window that adds them. */
-/* v15: startBattle. */
-export const BRIDGE_VERSION = 15;
+/* v15: startBattle. v16: callOffBattle, and `dropped` when the DM cancels the initiative table. */
+export const BRIDGE_VERSION = 16;
 
 /**
  * Always answered, whatever `allowed` says. dmOS is free for everyone now
@@ -455,6 +455,13 @@ const METHODS: Record<string, (params: Params) => unknown> = {
       return { ...monsterParam(m), id };
     });
     callBattle(campaignParam(params), { heroes, monsters: foes });
+    return null;
+  },
+
+  /** Close the initiative table startBattle opened for these monsters (ids), if it's still up. A battle that has begun stays. */
+  callOffBattle: (params) => {
+    if (!isIds(params.monsters)) throw new Error("monsters must be a list of monster ids.");
+    callOffBattle(campaignParam(params), params.monsters);
     return null;
   },
 

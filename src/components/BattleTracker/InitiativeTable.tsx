@@ -61,7 +61,11 @@ export function InitiativeTable({ groups, onSubmit, onCancel }: InitiativeTableP
   /* Escape backs out of starting the battle, as it does from the single
      prompt. A click outside does not: here it would throw away a whole
      table of totals. */
-  useEscape(onCancel);
+  const cancel = () => {
+    players.giveUp();
+    onCancel();
+  };
+  useEscape(cancel);
 
   const raw = (id: string) => values[id] ?? "";
   const isBlank = (id: string) => parseInitiative(raw(id)) === null;
@@ -277,7 +281,7 @@ export function InitiativeTable({ groups, onSubmit, onCancel }: InitiativeTableP
           </button>
         </div>
 
-        <button type="button" className="initTableCancel" onClick={onCancel}>
+        <button type="button" className="initTableCancel" onClick={cancel}>
           Cancel battle
         </button>
       </div>

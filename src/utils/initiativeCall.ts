@@ -27,6 +27,8 @@ export interface TableCall {
   at: number;
   /** Heroes' boxes the DM typed or rolled in (not a player's own roll), by hero id: dmOS answers dmDM's ask with them as they change. */
   typed?: Record<string, number>;
+  /** The monsters (by id) of a table the DM cancelled: dmOS stops waiting on a battle that had them. */
+  dropped?: string[];
 }
 
 /** Players' totals from dmDM for the open table, by hero id. */
@@ -63,8 +65,8 @@ const isTotal = (value: unknown): value is number => typeof value === "number" &
  * campaign. Said again with the same `at` while it's open, as the DM types:
  * dmOS tells an update from a new opening by it.
  */
-export function announceTable(open: boolean, heroes: string[], at = Date.now(), typed: Record<string, number> = {}): void {
-  write(TABLE_KEY, { campaignId: campaignNow(), open, heroes, at, typed } satisfies TableCall);
+export function announceTable(open: boolean, heroes: string[], at = Date.now(), typed: Record<string, number> = {}, dropped: string[] = []): void {
+  write(TABLE_KEY, { campaignId: campaignNow(), open, heroes, at, typed, ...(dropped.length ? { dropped } : {}) } satisfies TableCall);
 }
 
 /** What the table last said, if it reads. */
@@ -72,7 +74,7 @@ export function readTable(): TableCall | null {
   const v = readJson(TABLE_KEY);
   if (!v || !isCampaignId(v.campaignId) || typeof v.open !== "boolean" || !isIds(v.heroes) || typeof v.at !== "number") return null;
   const typed = readRollsParam(v.typed);
-  return { campaignId: v.campaignId, open: v.open, heroes: v.heroes, at: v.at, ...(typed ? { typed } : {}) };
+  return { campaignId: v.campaignId, open: v.open, heroes: v.heroes, at: v.at, ...(typed ? { typed } : {}), ...(isIds(v.dropped) ? { dropped: v.dropped } : {}) };
 }
 
 /** dmOS: the players' totals so far, for the campaign's open table. */
@@ -104,6 +106,17 @@ export interface BattleCall {
 /** dmOS: start this battle. Left for the window to find, which may still be opening. */
 export function callBattle(campaignId: string, call: BattleCall): void {
   write(BATTLE_KEY, { campaignId, at: Date.now(), ...call });
+}
+
+/** dmOS: never mind the battle with these monsters (ids). */
+export function callOffBattle(campaignId: string, off: string[]): void {
+  write(BATTLE_KEY, { campaignId, at: Date.now(), off });
+}
+
+/** The monsters of the battle dmOS has just called off in this page's campaign, or null. */
+export function readCallOff(): string[] | null {
+  const v = readJson(BATTLE_KEY);
+  return v && v.campaignId === campaignNow() && isIds(v.off) ? v.off : null;
 }
 
 /** The battle dmOS has just asked for in this page's campaign, once: whoever takes it opens the table. */

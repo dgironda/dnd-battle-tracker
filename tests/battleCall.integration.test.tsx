@@ -166,3 +166,57 @@ describe('the turn timer', () => {
     await waitFor(() => expect(localStorage.getItem(key('turnStartedAt'))).toBe(String(at)));
   });
 });
+
+describe('called off', () => {
+  const gone = () => waitFor(() => expect(screen.queryByRole('dialog', { name: 'Roll for Initiative' })).toBeNull());
+  const callOff = (...monsters: string[]) => {
+    expect(handleRequest('callOffBattle', { campaignId: CAMPAIGN, monsters })).toEqual({ result: null });
+    act(() => void window.dispatchEvent(new StorageEvent('storage', { key: BATTLE_KEY })));
+  };
+  const openTable = async () => {
+    open([hero('ara', 'Ara')]);
+    press(['ara'], foe('m1', 'Mudling'), foe('m2', 'Ogre'));
+    await table();
+  };
+
+  it('cancelled at the table, or with Escape: dmOS hears which monsters it needn’t wait for', async () => {
+    await openTable();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel battle' }));
+    await gone();
+    expect(readTable()).toMatchObject({ open: false, dropped: ['m1', 'm2'] });
+    press(['ara'], foe('m3', 'Wolf'));
+    await table();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await gone();
+    expect(readTable()).toMatchObject({ open: false, dropped: ['m3'] });
+  });
+
+  it('started: nothing is dropped', async () => {
+    await openTable();
+    for (const name of ['Ara', 'Mudling', 'Ogre']) type(name, '9');
+    start();
+    await waitFor(() => expect(fight()).toHaveLength(3));
+    expect(readTable()!.open).toBe(false);
+    expect(readTable()).not.toHaveProperty('dropped');
+  });
+
+  it('called off in dmOS: the table with those monsters closes, and no other', async () => {
+    await openTable();
+    callOff('elsewhere');
+    expect(box('Mudling')).not.toBeNull();
+    callOff('m2');
+    await gone();
+    expect(readTable()!.open).toBe(false);
+    expect(fight()).toEqual([]);
+  });
+
+  it('called off before the window opened: no table. And never a fight that has begun', async () => {
+    ask(['ara'], [foe('m1', 'Mudling')]);
+    callOff('m1');
+    expect(takeBattleCall()).toBeNull();
+    open([hero('ara', 'Ara')], [fighter('ara', 'Ara', 18), fighter('m1', 'Mudling', 10, { type: 'monster' })]);
+    callOff('m1');
+    expect(fight()).toHaveLength(2);
+    expect(handleRequest('callOffBattle', { campaignId: CAMPAIGN, monsters: 'm1' })).toHaveProperty('error');
+  });
+});

@@ -8,7 +8,8 @@ Read at the start of a session; update before you finish. Newest first, one line
 
 ## Merged or ready, not live yet
 
-- dmOS's Start battle (branch `claude/project-thread-lcw3j6`, here and in dmOS): bridge v15's `startBattle` opens the initiative table here. Deploy this before dmOS. Waiting on the test thread.
+- dmOS's Start battle (merged) opens the initiative table here. Deploy this before dmOS.
+- Cancelling that table also clears the dungeon room, and Never mind there closes the table: bridge v16, branch `claude/project-thread-lcw3j6` here and in dmOS, tested Jan 1. Deploy before dmOS.
 
 ## Open, by feature (all live)
 
